@@ -1,8 +1,16 @@
 rules_version = '2';
 
-// Firestore security rules for LabAI Tracker, Sprint 01.
-// Every user must be signed in. A student reads and writes only their own
-// profile, loans and damage reports. Items can only change status fields.
+// Firestore security rules for LabAI Tracker, Sprint 02.
+//
+// Roles: every user has users/{uid}.role. A new profile can only be "student";
+// a user can never change their own role. The "staff" role is set by hand in
+// the Firebase console (Firestore > users > <uid> > role = "staff").
+//
+// Limits of the Spark plan (no Cloud Functions): the booking calendar lives in
+// units/{id}.bookings, which a student's client appends to in the same
+// transaction that creates the reservation. The rules check the shape of that
+// change (only `bookings` and `updatedAt`, at most one entry added) but cannot
+// prove the dates match the reservation. No card data is ever stored.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -14,41 +22,72 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
-    match /users/{uid} {
-      allow read, write: if isOwner(uid);
+    function isStaff() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'student') == 'staff';
     }
 
-    match /items/{itemId} {
+    function roleOf(data) {
+      return data.get('role', 'student');
+    }
+
+    // ---- users ----
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isStaff();
+      // A new profile is always a student.
+      allow create: if isOwner(uid) && roleOf(request.resource.data) == 'student';
+      // Nobody changes their own role from the app.
+      allow update: if isOwner(uid)
+        && roleOf(request.resource.data) == roleOf(resource.data);
+      allow delete: if false;
+    }
+
+    // ---- reservations (F4 to F7) ----
+    // Visible only to the student who booked and to staff.
+    match /reservations/{id} {
+      allow read: if isOwner(resource.data.userId) || isStaff();
+
+      // A student books for themselves: status "reserved", nothing paid,
+      // not handed over.
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.status == 'reserved'
+        && request.resource.data.payment.depositPaid == false
+        && request.resource.data.payment.schedule.size() >= 1
+        && request.resource.data.payment.schedule[0].paid == false
+        && !('handedOverBy' in request.resource.data)
+        && !('returnedBy' in request.resource.data);
+
+      // The owner cancels their own reserved booking, or any client marks a
+      // reserved booking expired. Only status fields may change.
+      allow update: if (isOwner(resource.data.userId) || isStaff())
+        && resource.data.status == 'reserved'
+        && request.resource.data.status in ['cancelled', 'expired']
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'statusChangedAt']);
+
+      // Staff: payments, handover (active) and return (returned).
+      allow update: if isStaff();
+      allow delete: if false;
+    }
+
+    // ---- units ----
+    match /units/{id} {
       allow read: if signedIn();
-      // Demo inventory is written on the first run. Sprint 02 limits this to staff.
-      allow create: if signedIn();
-      // Borrowing and returning change only these fields.
+      allow create, delete: if false;
+
+      // Students only touch the booking calendar: at most one entry added.
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['status', 'currentLoanId', 'updatedAt']);
-      allow delete: if false;
+             .hasOnly(['bookings', 'updatedAt'])
+        && request.resource.data.get('bookings', []).size()
+             <= resource.data.get('bookings', []).size() + 1;
+
+      // Staff also change the unit status on handover and return.
+      allow update: if isStaff();
     }
 
-    match /loans/{loanId} {
-      allow read: if isOwner(resource.data.userId);
-      allow create: if isOwner(request.resource.data.userId)
-        && request.resource.data.status == 'active';
-      allow update: if isOwner(resource.data.userId)
-        && request.resource.data.userId == resource.data.userId;
-      allow delete: if false;
-    }
-
-    match /damageReports/{reportId} {
-      allow read: if isOwner(resource.data.userId);
-      allow create: if isOwner(request.resource.data.userId)
-        && request.resource.data.description is string
-        && request.resource.data.description.size() >= 5;
-      allow update, delete: if false;
-    }
-
-    // Catalog (Sprint 02 redesign). Signed-in students can only read it.
-    // The documents are created by scripts/seed_catalog.mjs with admin
-    // credentials, which bypass these rules. Sprint 03 adds staff editing.
+    // ---- catalog: read only, written by scripts/seed_catalog.mjs ----
     match /categories/{id} {
       allow read: if signedIn();
       allow write: if false;
@@ -64,13 +103,24 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    match /units/{id} {
+    // ---- damage reports (F3, FR-13) ----
+    match /damageReports/{reportId} {
+      allow read: if isOwner(resource.data.userId) || isStaff();
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 5;
+      allow update, delete: if false;
+    }
+
+    // ---- Sprint 01 collections, kept readable for their owners only ----
+    match /items/{itemId} {
       allow read: if signedIn();
-      allow create, delete: if false;
-      // Borrowing and returning change only these fields.
-      allow update: if signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['status', 'updatedAt']);
+      allow write: if false;
+    }
+
+    match /loans/{loanId} {
+      allow read: if isOwner(resource.data.userId) || isStaff();
+      allow write: if false;
     }
   }
 }
