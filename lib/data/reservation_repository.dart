@@ -332,7 +332,7 @@ class ReservationRepository {
             i,
       ];
       var depositPaid = plan.depositPaid;
-      if (deposit && !depositPaid) {
+      if (deposit && !depositPaid && plan.depositAmount > 0) {
         depositPaid = true;
         records.add(PaymentRecord(
             kind: 'deposit', amount: plan.depositAmount, at: now, by: staffUid));

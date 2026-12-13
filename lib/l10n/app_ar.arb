@@ -267,5 +267,6 @@
   "notifPickupBody": "{name}: استلمه من مكتب المختبر حتى الساعة {hour}:00 وإلا ينتهي الحجز.",
   "notifReturnTomorrowBody": "موعد إرجاع {name} غدًا.",
   "notifReturnTodayBody": "موعد إرجاع {name} اليوم. تُحتسب أيام التأخير.",
-  "notifChannelName": "تذكيرات الحجز"
+  "notifChannelName": "تذكيرات الحجز",
+  "noDeposit": "بدون تأمين"
 }

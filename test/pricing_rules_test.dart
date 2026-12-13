@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:labai_tracker/domain/pricing_rules.dart';
+import 'package:labai_tracker/models/payment_plan.dart';
 
 void main() {
   const daily = 15;
@@ -12,14 +13,28 @@ void main() {
       expect(PricingRules.total(daily, 180), 2700);
     });
 
-    test('deposit is 20% of the device value', () {
-      expect(PricingRules.deposit(value), 800);
-      expect(PricingRules.deposit(2500), 500);
+    test('deposit tiers are student-friendly: 50 to 200 ILS', () {
+      expect(PricingRules.deposit(150), 50);
+      expect(PricingRules.deposit(600), 50);
+      expect(PricingRules.deposit(999), 50);
+      expect(PricingRules.deposit(1000), 100);
+      expect(PricingRules.deposit(2500), 100);
+      expect(PricingRules.deposit(value), 150);
+      expect(PricingRules.deposit(5999), 150);
+      expect(PricingRules.deposit(6000), 200);
+      expect(PricingRules.deposit(16000), 200);
     });
 
-    test('deposit is in whole shekels', () {
-      expect(PricingRules.deposit(1003), 201); // 200.6
-      expect(PricingRules.deposit(1002), 200); // 200.4
+    test('cheap accessories have no deposit', () {
+      expect(PricingRules.deposit(40), 0); // cable
+      expect(PricingRules.deposit(100), 0); // sensor
+      expect(PricingRules.deposit(149), 0);
+    });
+
+    test('the deposit never exceeds 200 ILS', () {
+      for (var v = 0; v < 100000; v += 137) {
+        expect(PricingRules.deposit(v), inInclusiveRange(0, 200));
+      }
     });
   });
 
@@ -83,15 +98,15 @@ void main() {
   });
 
   group('worked examples of the PRD', () {
-    test('60 days, cash: 900 + 800 = 1,700 at the office', () {
+    test('60 days, cash: 900 + 150 = 1,050 at the office', () {
       final q = PricingRules.quote(
           dailyPrice: daily,
           deviceValue: value,
           days: 60,
           method: PaymentMethod.cash);
       expect(q.total, 900);
-      expect(q.deposit, 800);
-      expect(q.dueAtHandover, 1700);
+      expect(q.deposit, 150);
+      expect(q.dueAtHandover, 1050);
       expect(q.schedule, [900]);
     });
 
@@ -103,7 +118,7 @@ void main() {
           method: PaymentMethod.visa,
           installments: 2);
       expect(q.schedule, [450, 450]);
-      expect(q.dueAtHandover, 450 + 800);
+      expect(q.dueAtHandover, 450 + 150);
       expect(q.dueLater, 450);
     });
 
@@ -116,7 +131,7 @@ void main() {
           installments: 6);
       expect(q.total, 2700);
       expect(q.schedule, [450, 450, 450, 450, 450, 450]);
-      expect(q.deposit, 800);
+      expect(q.deposit, 150);
     });
 
     test('10 installments for 60 days are refused', () {
@@ -130,6 +145,33 @@ void main() {
           throwsArgumentError);
     });
 
+    test('a cheap accessory has no deposit: only the rent is due', () {
+      final q = PricingRules.quote(
+          dailyPrice: 1,
+          deviceValue: 40,
+          days: 5,
+          method: PaymentMethod.cash);
+      expect(q.deposit, 0);
+      expect(q.dueAtHandover, 5);
+    });
+
+    test('a cheap accessory plan is ready for handover once rent is paid', () {
+      final q = PricingRules.quote(
+          dailyPrice: 1,
+          deviceValue: 40,
+          days: 5,
+          method: PaymentMethod.cash);
+      final plan = PaymentPlan.fromQuote(q);
+      expect(plan.readyForHandover, isFalse);
+      final paid = PaymentPlan(
+        method: plan.method,
+        totalAmount: plan.totalAmount,
+        depositAmount: plan.depositAmount,
+        schedule: const [Installment(number: 1, amount: 5, paid: true)],
+      );
+      expect(paid.readyForHandover, isTrue);
+    });
+
     test('7 days, Visa in 1 installment pays the rent at handover', () {
       final q = PricingRules.quote(
           dailyPrice: daily,
@@ -138,37 +180,37 @@ void main() {
           method: PaymentMethod.visa,
           installments: 1);
       expect(q.total, 105);
-      expect(q.dueAtHandover, 105 + 800);
+      expect(q.dueAtHandover, 105 + 150);
     });
   });
 
   group('deposit settlement (F7-8, F7-9)', () {
-    test('on time and undamaged: the whole 800 comes back', () {
+    test('on time and undamaged: the whole deposit comes back', () {
       final s = PricingRules.settle(
-          deposit: 800, dailyPrice: daily, lateDays: 0);
-      expect(s.refund, 800);
+          deposit: 150, dailyPrice: daily, lateDays: 0);
+      expect(s.refund, 150);
       expect(s.extraOwed, 0);
     });
 
-    test('2 late days at 15: refund 770', () {
+    test('2 late days at 15: refund 120', () {
       final s = PricingRules.settle(
-          deposit: 800, dailyPrice: daily, lateDays: 2);
+          deposit: 150, dailyPrice: daily, lateDays: 2);
       expect(s.lateFee, 30);
-      expect(s.refund, 770);
+      expect(s.refund, 120);
     });
 
     test('damage is deducted too', () {
       final s = PricingRules.settle(
-          deposit: 800, dailyPrice: daily, lateDays: 1, damageCharge: 200);
-      expect(s.deductions, 215);
-      expect(s.refund, 585);
+          deposit: 150, dailyPrice: daily, lateDays: 1, damageCharge: 100);
+      expect(s.deductions, 115);
+      expect(s.refund, 35);
     });
 
     test('deductions above the deposit leave refund 0 and an amount owed', () {
       final s = PricingRules.settle(
-          deposit: 800, dailyPrice: daily, lateDays: 0, damageCharge: 1000);
+          deposit: 150, dailyPrice: daily, lateDays: 0, damageCharge: 1000);
       expect(s.refund, 0);
-      expect(s.extraOwed, 200);
+      expect(s.extraOwed, 850);
     });
   });
 }

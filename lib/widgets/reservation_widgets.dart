@@ -156,8 +156,11 @@ class PaymentSummary extends StatelessWidget {
                     : l.installmentNumber(i.number, plan.schedule.length),
                 formatMoney(i.amount),
                 trailing: paid(i.paid)),
-          line(l.priceDeposit, formatMoney(plan.depositAmount),
-              trailing: paid(plan.depositPaid)),
+          if (plan.depositAmount > 0)
+            line(l.priceDeposit, formatMoney(plan.depositAmount),
+                trailing: paid(plan.depositPaid))
+          else
+            line(l.priceDeposit, l.noDeposit),
           if (plan.depositRefund != null) ...[
             const Divider(height: 16),
             line(l.depositRefunded, formatMoney(plan.depositRefund!), bold: true),

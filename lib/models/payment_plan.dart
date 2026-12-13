@@ -91,7 +91,8 @@ class PaymentPlan {
   int get dueAtHandover => schedule.first.amount + depositAmount;
 
   /// F5-3: the handover needs the first installment and the deposit.
-  bool get readyForHandover => schedule.first.paid && depositPaid;
+  bool get readyForHandover =>
+      schedule.first.paid && (depositAmount == 0 || depositPaid);
 
   int get paidRent =>
       schedule.where((i) => i.paid).fold(0, (acc, i) => acc + i.amount);

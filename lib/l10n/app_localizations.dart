@@ -1707,6 +1707,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking reminders'**
   String get notifChannelName;
+
+  /// No description provided for @noDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'No deposit'**
+  String get noDeposit;
 }
 
 class _AppLocalizationsDelegate

@@ -357,7 +357,9 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                           model.hasPrice
                               ? l.pricePerDayDeposit(
                                   formatMoney(model.dailyPrice!),
-                                  formatMoney(PricingRules.deposit(model.deviceValue!)))
+                                  PricingRules.deposit(model.deviceValue!) > 0
+                                      ? formatMoney(PricingRules.deposit(model.deviceValue!))
+                                      : l.noDeposit)
                               : l.errNoPrice,
                           style: const TextStyle(
                               color: AppColors.muted,
