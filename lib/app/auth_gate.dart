@@ -1,7 +1,5 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-import '../data/seed_data.dart';
 import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../screens/home_shell.dart';
@@ -9,7 +7,7 @@ import '../screens/profile_setup_screen.dart';
 import '../widgets/messages.dart';
 import 'services.dart';
 
-/// Signs in, seeds demo data on first run, then routes to the profile form
+/// Signs in anonymously, then routes to the profile form
 /// or to the main app.
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -29,7 +27,6 @@ class _AuthGateState extends State<AuthGate> {
 
   Future<String> _start() async {
     final uid = await Services.auth.ensureSignedIn();
-    await seedDemoItemsIfEmpty(FirebaseFirestore.instance);
     return uid;
   }
 

@@ -12,11 +12,15 @@ class BottomNavBar extends StatelessWidget {
     required this.index,
     required this.onSelect,
     required this.onScan,
+    this.staff = false,
   });
 
   final int index;
   final ValueChanged<int> onSelect;
   final VoidCallback onScan;
+
+  /// Staff get one more tab (index 4) before Profile.
+  final bool staff;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +65,12 @@ class BottomNavBar extends StatelessWidget {
                         label: context.l10n.navMyLoans,
                         on: index == 2,
                         onTap: () => onSelect(2)),
+                    if (staff)
+                      _Item(
+                          icon: Icons.badge_outlined,
+                          label: context.l10n.navStaff,
+                          on: index == 4,
+                          onTap: () => onSelect(4)),
                     _Item(
                         icon: Icons.person_outline,
                         label: context.l10n.navProfile,

@@ -615,4 +615,416 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moreActivity => 'الإعارات النشطة';
+
+  @override
+  String pricePerDayDeposit(String daily, String deposit) {
+    return '$daily لكل يوم · تأمين $deposit';
+  }
+
+  @override
+  String get errNoPrice => 'لم يُحدَّد سعر هذا الجهاز بعد. اسأل موظف المختبر.';
+
+  @override
+  String get reserveAction => 'احجز';
+
+  @override
+  String get overdueBlocksNote =>
+      'لديك استعارة متأخرة. أعدها إلى المكتب؛ لا يمكنك حجز أجهزة جديدة قبل ذلك.';
+
+  @override
+  String unitCodeLabel(String code) {
+    return 'الوحدة $code';
+  }
+
+  @override
+  String overdueDaysNote(int days, String date) {
+    return 'متأخر $days يوم · موعد الإرجاع $date';
+  }
+
+  @override
+  String returnAtOfficeBy(String date) {
+    return 'أعد الجهاز إلى المكتب حتى $date';
+  }
+
+  @override
+  String bookingRange(String start, String end, int days) {
+    return '$start – $end · $days يوم';
+  }
+
+  @override
+  String get tapToShowQr => 'اضغط لعرض رمز QR';
+
+  @override
+  String lateDaysNote(int days) {
+    return '$days أيام تأخير';
+  }
+
+  @override
+  String depositRefundedNote(String amount) {
+    return 'التأمين المُسترد: $amount';
+  }
+
+  @override
+  String get cancelBookingTitle => 'إلغاء هذا الحجز؟';
+
+  @override
+  String get cancelBookingBody => 'ستصبح الأيام متاحة لطلاب آخرين.';
+
+  @override
+  String get keepBooking => 'الإبقاء عليه';
+
+  @override
+  String get cancelBookingAction => 'إلغاء الحجز';
+
+  @override
+  String get bookingCancelled => 'تم إلغاء الحجز.';
+
+  @override
+  String get bookingConfirmedTitle => 'تم تأكيد الحجز';
+
+  @override
+  String get bookingTitle => 'الحجز';
+
+  @override
+  String get errReservationNotFound => 'لم يتم العثور على الحجز.';
+
+  @override
+  String get showQrAtOffice =>
+      'اعرض رمز QR هذا في مكتب المختبر لاستلام الجهاز.';
+
+  @override
+  String get bookingExpiredNote =>
+      'انتهى هذا الحجز لأنه لم يُستلم قبل الموعد النهائي. الأيام متاحة من جديد.';
+
+  @override
+  String get bookingCancelledNote => 'تم إلغاء هذا الحجز.';
+
+  @override
+  String get bookingActiveNote =>
+      'تم تسليمك الجهاز. أعده إلى المكتب حتى تاريخ الإرجاع.';
+
+  @override
+  String get bookingReturnedNote => 'تم إرجاع الجهاز. شكرًا لك!';
+
+  @override
+  String get pickupDayTitle => 'يوم الاستلام';
+
+  @override
+  String get returnDateLabel => 'تاريخ الإرجاع';
+
+  @override
+  String get durationTitle => 'المدة';
+
+  @override
+  String pickupDeadlineNote(int hour) {
+    return 'استلمه حتى الساعة $hour:00 من ذلك اليوم وإلا ينتهي الحجز.';
+  }
+
+  @override
+  String get paymentTitle => 'الدفع';
+
+  @override
+  String payAtOfficeNote(String amount) {
+    return 'ادفع $amount في المكتب قبل التسليم.';
+  }
+
+  @override
+  String get reserveTitle => 'حجز جهاز';
+
+  @override
+  String get fewerDays => 'يوم أقل';
+
+  @override
+  String get moreDays => 'يوم أكثر';
+
+  @override
+  String get pickReturnDate => 'اختر تاريخ الإرجاع';
+
+  @override
+  String bookingSummaryDates(String start, String end) {
+    return 'من $start إلى $end';
+  }
+
+  @override
+  String unitsFreeOnDays(int free, int total) {
+    return '$free من $total وحدات متاحة في هذه الأيام';
+  }
+
+  @override
+  String get noUnitFreeOnDays => 'لا توجد وحدة متاحة في هذه الأيام';
+
+  @override
+  String get tryOtherDays => 'جرّب يوم استلام آخر أو عددًا أقل من الأيام.';
+
+  @override
+  String get payCash => 'نقدًا';
+
+  @override
+  String get payVisa => 'فيزا';
+
+  @override
+  String get installmentsLabel => 'الدفعات';
+
+  @override
+  String installmentsCount(int n) {
+    return '$n دفعات';
+  }
+
+  @override
+  String installmentsRule(int max) {
+    return 'حتى $max (دفعة لكل 30 يومًا من الإيجار).';
+  }
+
+  @override
+  String priceRent(String daily, int days) {
+    return 'الإيجار ($daily × $days يوم)';
+  }
+
+  @override
+  String get priceDeposit => 'التأمين (قابل للاسترداد)';
+
+  @override
+  String get priceDueAtHandover => 'المطلوب دفعه في المكتب';
+
+  @override
+  String priceLaterInstallments(int count) {
+    return 'الدفعات اللاحقة ($count)';
+  }
+
+  @override
+  String get cashExplain =>
+      'نقدًا: كامل الإيجار مع التأمين في المكتب قبل التسليم.';
+
+  @override
+  String visaExplain(int count) {
+    return 'فيزا على $count دفعات: الدفعة الأولى والتأمين قبل التسليم، ويسجّل الموظف الباقي. التطبيق لا يحفظ بيانات البطاقة أبدًا.';
+  }
+
+  @override
+  String get confirmBooking => 'تأكيد الحجز';
+
+  @override
+  String get noCardNote => 'لا يتم أي دفع داخل التطبيق. الدفع في مكتب المختبر.';
+
+  @override
+  String get rentLabel => 'الإيجار';
+
+  @override
+  String installmentNumber(int number, int total) {
+    return 'الدفعة $number من $total';
+  }
+
+  @override
+  String get depositRefunded => 'التأمين المُسترد';
+
+  @override
+  String get statusCancelled => 'ملغى';
+
+  @override
+  String get statusExpired => 'منتهي';
+
+  @override
+  String get navStaff => 'الموظفون';
+
+  @override
+  String refundToStudent(String amount) {
+    return 'المبلغ المُسترد للطالب: $amount';
+  }
+
+  @override
+  String extraOwedNote(String amount) {
+    return 'التأمين لا يغطي كل شيء: متبقٍ $amount.';
+  }
+
+  @override
+  String returnDueSummary(String date) {
+    return 'موعد الإرجاع $date';
+  }
+
+  @override
+  String get settlementTitle => 'تسوية التأمين';
+
+  @override
+  String get damageChargeLabel => 'رسوم الضرر';
+
+  @override
+  String get staffNoteLabel => 'ملاحظة الموظف (اختياري)';
+
+  @override
+  String lateFeeLabel(int days, String daily) {
+    return 'أيام التأخير: $days × $daily';
+  }
+
+  @override
+  String unpaidRentNote(String amount) {
+    return 'ما زالت هناك دفعات إيجار غير مسددة: $amount. حصّلها قبل الإغلاق.';
+  }
+
+  @override
+  String get errNotReserved => 'هذا الحجز ليس بانتظار الاستلام (تمت معالجته).';
+
+  @override
+  String get errNotActive => 'هذا الحجز ليس استعارة نشطة.';
+
+  @override
+  String get errExpired =>
+      'انتهى هذا الحجز لأنه لم يُستلم قبل الساعة 21:00 من يومه الأول.';
+
+  @override
+  String get errNoUnitFree =>
+      'لا توجد وحدة متاحة في هذه الأيام. اختر أيامًا أخرى.';
+
+  @override
+  String errMaxOpen(int max) {
+    return 'لديك بالفعل $max حجوزات أو استعارات مفتوحة. أنهِ واحدًا قبل حجز آخر.';
+  }
+
+  @override
+  String get errHasOverdue => 'لديك استعارة متأخرة. أعدها قبل الحجز من جديد.';
+
+  @override
+  String get errStartInPast => 'لا يمكن أن يكون يوم الاستلام في الماضي.';
+
+  @override
+  String errStartTooFar(int days) {
+    return 'يمكنك الحجز قبل $days يومًا كحد أقصى.';
+  }
+
+  @override
+  String get errNoDays => 'اختر يومًا واحدًا على الأقل.';
+
+  @override
+  String get errBadInstallments => 'عدد الدفعات أكبر من المسموح لهذه المدة.';
+
+  @override
+  String get errPaymentNotRecorded => 'سجّل الدفع أولًا ثم سلّم الجهاز.';
+
+  @override
+  String get errWrongModel =>
+      'هذا الجهاز من موديل مختلف عن المحجوز. سلّم وحدة من الموديل المحجوز.';
+
+  @override
+  String get errUnitBusy => 'هذه الوحدة محجوزة لشخص آخر في تلك الأيام.';
+
+  @override
+  String get errUnitUnavailable =>
+      'هذه الوحدة مُعارة أو في الصيانة ولا يمكن تسليمها.';
+
+  @override
+  String get errCannotCancel => 'لم يعد بالإمكان إلغاء هذا الحجز.';
+
+  @override
+  String get paymentRecorded => 'تم تسجيل الدفع.';
+
+  @override
+  String get scanDeviceTitle => 'امسح الجهاز';
+
+  @override
+  String scanDeviceHint(String code) {
+    return 'امسح ملصق الجهاز الذي تسلّمه (المحجوز: $code).';
+  }
+
+  @override
+  String get handoverDone => 'تم التسليم';
+
+  @override
+  String handoverDoneSwapped(String code) {
+    return 'استلم الطالب الوحدة $code بدل المحجوزة. تم تحديث الحجز.';
+  }
+
+  @override
+  String handoverDoneBody(String code) {
+    return 'الوحدة $code أصبحت معارة للطالب.';
+  }
+
+  @override
+  String get handoverTitle => 'تسليم جهاز';
+
+  @override
+  String get studentLabel => 'الطالب';
+
+  @override
+  String get reservedUnitLabel => 'الوحدة المحجوزة';
+
+  @override
+  String get step1Payment => '١. الدفع';
+
+  @override
+  String get step2Device => '٢. الجهاز';
+
+  @override
+  String get step2Explain =>
+      'امسح ملصق الجهاز. يجب أن يكون الوحدة المحجوزة أو وحدة حرة من الموديل نفسه.';
+
+  @override
+  String recordPaymentButton(String amount) {
+    return 'تسجيل استلام الدفع ($amount)';
+  }
+
+  @override
+  String get scanDeviceButton => 'امسح الجهاز وسلّم';
+
+  @override
+  String get scanReservationQr => 'مسح QR';
+
+  @override
+  String tabPickups(int count) {
+    return 'الاستلام ($count)';
+  }
+
+  @override
+  String tabActive(int count) {
+    return 'نشطة ($count)';
+  }
+
+  @override
+  String tabOverdue(int count) {
+    return 'متأخرة ($count)';
+  }
+
+  @override
+  String get noPickups => 'لا توجد حجوزات بانتظار الاستلام.';
+
+  @override
+  String get noOverdue => 'لا توجد استعارات متأخرة.';
+
+  @override
+  String get pickupToday => 'استلام اليوم';
+
+  @override
+  String paymentPending(String amount) {
+    return 'لم يُسجَّل الدفع بعد: المطلوب $amount';
+  }
+
+  @override
+  String recordInstallment(int number, String amount) {
+    return 'تسجيل الدفعة $number ($amount)';
+  }
+
+  @override
+  String get notifPickupTitle => 'استلم جهازك اليوم';
+
+  @override
+  String get notifReturnTomorrowTitle => 'موعد الإرجاع غدًا';
+
+  @override
+  String get notifReturnTodayTitle => 'أعد جهازك اليوم';
+
+  @override
+  String notifPickupBody(String name, int hour) {
+    return '$name: استلمه من مكتب المختبر حتى الساعة $hour:00 وإلا ينتهي الحجز.';
+  }
+
+  @override
+  String notifReturnTomorrowBody(String name) {
+    return 'موعد إرجاع $name غدًا.';
+  }
+
+  @override
+  String notifReturnTodayBody(String name) {
+    return 'موعد إرجاع $name اليوم. تُحتسب أيام التأخير.';
+  }
+
+  @override
+  String get notifChannelName => 'تذكيرات الحجز';
 }

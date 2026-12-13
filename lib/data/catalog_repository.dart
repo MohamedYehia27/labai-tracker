@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../app/services.dart';
 import '../models/catalog.dart';
+import '../models/item_component.dart';
 
 /// Where the catalog comes from. The app uses [CatalogRepository]; widget
 /// tests plug in a fixed catalog.
@@ -94,4 +96,18 @@ class CatalogRepository implements CatalogSource {
     _lastError = null;
     _start();
   }
+}
+
+/// The expected contents of a model's box as return-checklist components.
+/// The English text is the stable key that damage reports and the return
+/// check match on; the other languages are only for display.
+Future<List<ItemComponent>> componentsOf(String modelId) async {
+  final source = Services.catalog;
+  final catalog = source.latest ?? await source.watch().first;
+  final model = catalog.model(modelId);
+  if (model == null) return const [];
+  return [
+    for (final t in model.boxContents)
+      ItemComponent(name: t.en, quantity: 1, nameI18n: t),
+  ];
 }

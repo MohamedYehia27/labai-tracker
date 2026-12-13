@@ -47,15 +47,29 @@ class DateRange {
 
 /// One entry of a unit's `bookings` array.
 class Booking {
-  const Booking({required this.reservationId, required this.range});
+  const Booking({
+    required this.reservationId,
+    required this.range,
+    this.pickedUp = false,
+  });
 
   final String reservationId;
   final DateRange range;
+
+  /// True once the staff handed the device over; such a booking blocks its
+  /// days until the device is returned, even after the pickup deadline.
+  final bool pickedUp;
+
+  Booking copyWith({bool? pickedUp}) => Booking(
+      reservationId: reservationId,
+      range: range,
+      pickedUp: pickedUp ?? this.pickedUp);
 
   Map<String, dynamic> toMap() => {
         'reservationId': reservationId,
         'start': dateKey(range.start),
         'end': dateKey(range.end),
+        'pickedUp': pickedUp,
       };
 
   factory Booking.fromMap(Map<String, dynamic> m) => Booking(
@@ -63,6 +77,7 @@ class Booking {
         range: DateRange.fromKeys(
             m['start'] as String? ?? '1970-01-01',
             m['end'] as String? ?? '1970-01-01'),
+        pickedUp: m['pickedUp'] as bool? ?? false,
       );
 }
 
@@ -163,8 +178,8 @@ class ReservationRules {
   /// A booking entry on a unit that still blocks days. Entries of reserved
   /// reservations that were never picked up stop blocking at the deadline
   /// (F6-2), without waiting for anybody to clean them up.
-  static bool isBookingLive(Booking booking, bool pickedUp, DateTime now) {
-    if (pickedUp) return true;
+  static bool isBookingLive(Booking booking, DateTime now) {
+    if (booking.pickedUp) return true;
     return !isExpired(
         status: ReservationStatus.reserved,
         startDate: booking.range.start,
@@ -201,16 +216,13 @@ class ReservationRules {
   /// [ignoreReservationId] skips the reservation that is being moved.
   static bool isUnitFree({
     required List<Booking> bookings,
-    required Set<String> pickedUpIds,
     required DateRange range,
     required DateTime now,
     String? ignoreReservationId,
   }) {
     for (final b in bookings) {
       if (b.reservationId == ignoreReservationId) continue;
-      if (!isBookingLive(b, pickedUpIds.contains(b.reservationId), now)) {
-        continue;
-      }
+      if (!isBookingLive(b, now)) continue;
       if (b.range.overlaps(range)) return false;
     }
     return true;
@@ -219,14 +231,12 @@ class ReservationRules {
   /// First free unit for [range], or null. [candidates] are tried in order.
   static String? allocateUnit({
     required Map<String, List<Booking>> bookingsByUnit,
-    required Set<String> pickedUpIds,
     required DateRange range,
     required DateTime now,
   }) {
     for (final entry in bookingsByUnit.entries) {
       if (isUnitFree(
           bookings: entry.value,
-          pickedUpIds: pickedUpIds,
           range: range,
           now: now)) {
         return entry.key;

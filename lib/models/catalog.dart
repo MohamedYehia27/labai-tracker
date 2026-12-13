@@ -1,12 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../domain/reservation_rules.dart';
 import 'localized_text.dart';
 
 /// Catalog data model: category -> many models -> many physical units.
 /// Firestore collections: `categories`, `models`, `units`, `branches`.
 /// Availability ("6 of 8 free") is always computed from the units.
 
-enum UnitStatus { available, loaned, reserved, maintenance }
+enum UnitStatus { available, loaned, reserved, maintenance, inReview }
 
 extension UnitStatusX on UnitStatus {
   String get key => name;
@@ -16,6 +17,7 @@ extension UnitStatusX on UnitStatus {
         UnitStatus.loaned => 'On loan',
         UnitStatus.reserved => 'Reserved',
         UnitStatus.maintenance => 'Maintenance',
+        UnitStatus.inReview => 'In review',
       };
 
   static UnitStatus fromKey(Object? key) => UnitStatus.values.firstWhere(
@@ -93,6 +95,8 @@ class EquipmentModel {
     this.boxContents = const [],
     this.imageUrl,
     this.order = 0,
+    this.dailyPrice,
+    this.deviceValue,
   });
 
   final String id;
@@ -109,6 +113,13 @@ class EquipmentModel {
   final List<LText> boxContents;
   final String? imageUrl;
   final int order;
+
+  /// F7: rent per day and device value in whole shekels (₪). Null until the
+  /// prices are loaded into Firestore (scripts/set_prices.mjs).
+  final int? dailyPrice;
+  final int? deviceValue;
+
+  bool get hasPrice => (dailyPrice ?? 0) > 0 && deviceValue != null;
 
   factory EquipmentModel.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? const <String, dynamic>{};
@@ -128,6 +139,8 @@ class EquipmentModel {
       boxContents: texts(d['boxContents']),
       imageUrl: d['imageUrl'] as String?,
       order: (d['order'] as num?)?.toInt() ?? 0,
+      dailyPrice: (d['dailyPrice'] as num?)?.toInt(),
+      deviceValue: (d['deviceValue'] as num?)?.toInt(),
     );
   }
 
@@ -141,8 +154,14 @@ class EquipmentModel {
         'boxContents': boxContents.map((t) => t.toMap()).toList(),
         'imageUrl': imageUrl,
         'order': order,
+        if (dailyPrice != null) 'dailyPrice': dailyPrice,
+        if (deviceValue != null) 'deviceValue': deviceValue,
       };
 }
+
+List<Booking> parseBookings(Object? raw) => ((raw as List?) ?? const [])
+    .map((e) => Booking.fromMap(Map<String, dynamic>.from(e as Map)))
+    .toList();
 
 class EquipmentUnit {
   const EquipmentUnit({
@@ -152,6 +171,8 @@ class EquipmentUnit {
     required this.branchId,
     required this.status,
     required this.qrCode,
+    this.bookings = const [],
+    this.currentReservationId,
   });
 
   final String id;
@@ -161,7 +182,16 @@ class EquipmentUnit {
   final UnitStatus status;
   final String qrCode;
 
+  /// F4-8: booked day ranges of this unit (only reservation id and dates,
+  /// no personal data).
+  final List<Booking> bookings;
+  final String? currentReservationId;
+
   bool get isFree => status == UnitStatus.available;
+
+  /// Units in maintenance or review are never offered for a booking.
+  bool get isBookable =>
+      status != UnitStatus.maintenance && status != UnitStatus.inReview;
 
   factory EquipmentUnit.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? const <String, dynamic>{};
@@ -172,6 +202,8 @@ class EquipmentUnit {
       branchId: d['branchId'] as String? ?? '',
       status: UnitStatusX.fromKey(d['status']),
       qrCode: d['qrCode'] as String? ?? doc.id,
+      bookings: parseBookings(d['bookings']),
+      currentReservationId: d['currentReservationId'] as String?,
     );
   }
 

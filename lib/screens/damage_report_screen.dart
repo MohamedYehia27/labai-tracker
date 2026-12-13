@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../data/catalog_repository.dart';
 import '../domain/format.dart';
 import '../domain/loan_rules.dart';
 import '../l10n/l10n.dart';
-import '../models/item.dart';
-import '../models/loan.dart';
+import '../models/item_component.dart';
+import '../models/reservation.dart';
 import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
 import '../widgets/primary_cta_button.dart';
@@ -14,9 +15,9 @@ import '../widgets/primary_cta_button.dart';
 /// damaged at pickup, within 24 hours. A reported component is not charged
 /// to the student at return.
 class DamageReportScreen extends StatefulWidget {
-  const DamageReportScreen({super.key, required this.loan});
+  const DamageReportScreen({super.key, required this.reservation});
 
-  final Loan loan;
+  final Reservation reservation;
 
   @override
   State<DamageReportScreen> createState() => _DamageReportScreenState();
@@ -25,8 +26,7 @@ class DamageReportScreen extends StatefulWidget {
 class _DamageReportScreenState extends State<DamageReportScreen> {
   final _formKey = GlobalKey<FormState>();
   final _description = TextEditingController();
-  late final Future<Item?> _item =
-      Services.items.watchItem(widget.loan.itemId).first;
+  late final Future<List<ItemComponent>> _components = componentsOf(widget.reservation.modelId);
   String? _component;
   bool _busy = false;
 
@@ -41,7 +41,7 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
     setState(() => _busy = true);
     try {
       await Services.damage.report(
-        loan: widget.loan,
+        reservation: widget.reservation,
         componentName: _component!,
         description: _description.text,
       );
@@ -57,14 +57,14 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final deadline =
-        widget.loan.borrowedAt.add(LoanRules.damageReportWindow);
+    final deadline = (widget.reservation.handedOverAt ?? DateTime.now())
+        .add(LoanRules.damageReportWindow);
     final l = context.l10n;
     final lang = context.lang;
     return Scaffold(
       appBar: AppBar(title: Text(l.reportDamageAction)),
-      body: FutureBuilder<Item?>(
-        future: _item,
+      body: FutureBuilder<List<ItemComponent>>(
+        future: _components,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return EmptyState(
@@ -74,8 +74,8 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
           }
-          final item = snapshot.data;
-          if (item == null) {
+          final components = snapshot.data ?? const <ItemComponent>[];
+          if (components.isEmpty) {
             return EmptyState(
                 icon: Icons.error_outline, message: l.itemNotFound);
           }
@@ -84,7 +84,7 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                Text('${item.titleFor(lang)} · ${item.code}',
+                Text('${widget.reservation.titleFor(lang)} · ${widget.reservation.unitCode}',
                     style: Theme.of(context).textTheme.titleMedium),
                 Text(l.canReportUntil(formatDateTime(deadline, lang)),
                     style: const TextStyle(
@@ -94,7 +94,7 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
                   initialValue: _component,
                   decoration: InputDecoration(labelText: l.componentLabel),
                   items: [
-                    for (final c in item.components)
+                    for (final c in components)
                       DropdownMenuItem(
                           value: c.name, child: Text(c.labelFor(lang))),
                   ],

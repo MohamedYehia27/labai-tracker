@@ -1047,6 +1047,666 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Active loans'**
   String get moreActivity;
+
+  /// No description provided for @pricePerDayDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'{daily} per day · deposit {deposit}'**
+  String pricePerDayDeposit(String daily, String deposit);
+
+  /// No description provided for @errNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of this device is not set yet. Please ask the lab staff.'**
+  String get errNoPrice;
+
+  /// No description provided for @reserveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve'**
+  String get reserveAction;
+
+  /// No description provided for @overdueBlocksNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an overdue loan. Return it at the office; you cannot book new items until then.'**
+  String get overdueBlocksNote;
+
+  /// No description provided for @unitCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit {code}'**
+  String unitCodeLabel(String code);
+
+  /// No description provided for @overdueDaysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days overdue · was due {date}'**
+  String overdueDaysNote(int days, String date);
+
+  /// No description provided for @returnAtOfficeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Return at the office by {date}'**
+  String returnAtOfficeBy(String date);
+
+  /// No description provided for @bookingRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end} · {days} days'**
+  String bookingRange(String start, String end, int days);
+
+  /// No description provided for @tapToShowQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to show your QR'**
+  String get tapToShowQr;
+
+  /// No description provided for @lateDaysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} late days'**
+  String lateDaysNote(int days);
+
+  /// No description provided for @depositRefundedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit refunded: {amount}'**
+  String depositRefundedNote(String amount);
+
+  /// No description provided for @cancelBookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get cancelBookingTitle;
+
+  /// No description provided for @cancelBookingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The days will be free for other students.'**
+  String get cancelBookingBody;
+
+  /// No description provided for @keepBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get keepBooking;
+
+  /// No description provided for @cancelBookingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get cancelBookingAction;
+
+  /// No description provided for @bookingCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled.'**
+  String get bookingCancelled;
+
+  /// No description provided for @bookingConfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking confirmed'**
+  String get bookingConfirmedTitle;
+
+  /// No description provided for @bookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get bookingTitle;
+
+  /// No description provided for @errReservationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking not found.'**
+  String get errReservationNotFound;
+
+  /// No description provided for @showQrAtOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this QR at the lab office to pick up the device.'**
+  String get showQrAtOffice;
+
+  /// No description provided for @bookingExpiredNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking expired: it was not picked up before the deadline. The days are free again.'**
+  String get bookingExpiredNote;
+
+  /// No description provided for @bookingCancelledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking was cancelled.'**
+  String get bookingCancelledNote;
+
+  /// No description provided for @bookingActiveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The device was handed over to you. Return it at the office by the return date.'**
+  String get bookingActiveNote;
+
+  /// No description provided for @bookingReturnedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The device was returned. Thank you!'**
+  String get bookingReturnedNote;
+
+  /// No description provided for @pickupDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup day'**
+  String get pickupDayTitle;
+
+  /// No description provided for @returnDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Return date'**
+  String get returnDateLabel;
+
+  /// No description provided for @durationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get durationTitle;
+
+  /// No description provided for @pickupDeadlineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick it up by {hour}:00 on that day, or the booking expires.'**
+  String pickupDeadlineNote(int hour);
+
+  /// No description provided for @paymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentTitle;
+
+  /// No description provided for @payAtOfficeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} at the office before the handover.'**
+  String payAtOfficeNote(String amount);
+
+  /// No description provided for @reserveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a device'**
+  String get reserveTitle;
+
+  /// No description provided for @fewerDays.
+  ///
+  /// In en, this message translates to:
+  /// **'One day less'**
+  String get fewerDays;
+
+  /// No description provided for @moreDays.
+  ///
+  /// In en, this message translates to:
+  /// **'One day more'**
+  String get moreDays;
+
+  /// No description provided for @pickReturnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick return date'**
+  String get pickReturnDate;
+
+  /// No description provided for @bookingSummaryDates.
+  ///
+  /// In en, this message translates to:
+  /// **'From {start} to {end}'**
+  String bookingSummaryDates(String start, String end);
+
+  /// No description provided for @unitsFreeOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{free} of {total} units free on these days'**
+  String unitsFreeOnDays(int free, int total);
+
+  /// No description provided for @noUnitFreeOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No unit is free on these days'**
+  String get noUnitFreeOnDays;
+
+  /// No description provided for @tryOtherDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another pickup day or fewer days.'**
+  String get tryOtherDays;
+
+  /// No description provided for @payCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get payCash;
+
+  /// No description provided for @payVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa'**
+  String get payVisa;
+
+  /// No description provided for @installmentsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Installments'**
+  String get installmentsLabel;
+
+  /// No description provided for @installmentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} installments'**
+  String installmentsCount(int n);
+
+  /// No description provided for @installmentsRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max} (one per 30 days of rental).'**
+  String installmentsRule(int max);
+
+  /// No description provided for @priceRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent ({daily} × {days} days)'**
+  String priceRent(String daily, int days);
+
+  /// No description provided for @priceDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit (refundable)'**
+  String get priceDeposit;
+
+  /// No description provided for @priceDueAtHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay at the office'**
+  String get priceDueAtHandover;
+
+  /// No description provided for @priceLaterInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Later installments ({count})'**
+  String priceLaterInstallments(int count);
+
+  /// No description provided for @cashExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash: the whole rent plus the deposit at the office before the handover.'**
+  String get cashExplain;
+
+  /// No description provided for @visaExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa in {count} installments: the first installment and the deposit before the handover; the staff records the rest. The app never stores card data.'**
+  String visaExplain(int count);
+
+  /// No description provided for @confirmBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get confirmBooking;
+
+  /// No description provided for @noCardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment is made in the app. You pay at the lab office.'**
+  String get noCardNote;
+
+  /// No description provided for @rentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get rentLabel;
+
+  /// No description provided for @installmentNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment {number} of {total}'**
+  String installmentNumber(int number, int total);
+
+  /// No description provided for @depositRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit refunded'**
+  String get depositRefunded;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get statusExpired;
+
+  /// No description provided for @navStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get navStaff;
+
+  /// No description provided for @refundToStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund to the student: {amount}'**
+  String refundToStudent(String amount);
+
+  /// No description provided for @extraOwedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit does not cover everything: {amount} still owed.'**
+  String extraOwedNote(String amount);
+
+  /// No description provided for @returnDueSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Due back on {date}'**
+  String returnDueSummary(String date);
+
+  /// No description provided for @settlementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit settlement'**
+  String get settlementTitle;
+
+  /// No description provided for @damageChargeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage charge'**
+  String get damageChargeLabel;
+
+  /// No description provided for @staffNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff note (optional)'**
+  String get staffNoteLabel;
+
+  /// No description provided for @lateFeeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Late days: {days} × {daily}'**
+  String lateFeeLabel(int days, String daily);
+
+  /// No description provided for @unpaidRentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid rent installments remain: {amount}. Collect them before closing.'**
+  String unpaidRentNote(String amount);
+
+  /// No description provided for @errNotReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is not waiting for pickup (already handled).'**
+  String get errNotReserved;
+
+  /// No description provided for @errNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking is not an active loan.'**
+  String get errNotActive;
+
+  /// No description provided for @errExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking expired because it was not picked up before 21:00 on its first day.'**
+  String get errExpired;
+
+  /// No description provided for @errNoUnitFree.
+  ///
+  /// In en, this message translates to:
+  /// **'No unit is free on these days. Choose other days.'**
+  String get errNoUnitFree;
+
+  /// No description provided for @errMaxOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {max} open bookings or loans. Finish one before booking another.'**
+  String errMaxOpen(int max);
+
+  /// No description provided for @errHasOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an overdue loan. Return it before booking again.'**
+  String get errHasOverdue;
+
+  /// No description provided for @errStartInPast.
+  ///
+  /// In en, this message translates to:
+  /// **'The pickup day cannot be in the past.'**
+  String get errStartInPast;
+
+  /// No description provided for @errStartTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'You can book at most {days} days ahead.'**
+  String errStartTooFar(int days);
+
+  /// No description provided for @errNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one day.'**
+  String get errNoDays;
+
+  /// No description provided for @errBadInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many installments for this rental length.'**
+  String get errBadInstallments;
+
+  /// No description provided for @errPaymentNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the payment first, then hand over the device.'**
+  String get errPaymentNotRecorded;
+
+  /// No description provided for @errWrongModel.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is a different model than the one booked. Hand over a unit of the booked model.'**
+  String get errWrongModel;
+
+  /// No description provided for @errUnitBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'This unit is booked by someone else on those days.'**
+  String get errUnitBusy;
+
+  /// No description provided for @errUnitUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This unit is on loan or in maintenance and cannot be handed over.'**
+  String get errUnitUnavailable;
+
+  /// No description provided for @errCannotCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking can no longer be cancelled.'**
+  String get errCannotCancel;
+
+  /// No description provided for @paymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded.'**
+  String get paymentRecorded;
+
+  /// No description provided for @scanDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the device'**
+  String get scanDeviceTitle;
+
+  /// No description provided for @scanDeviceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the sticker of the device you hand over (reserved: {code}).'**
+  String scanDeviceHint(String code);
+
+  /// No description provided for @handoverDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get handoverDone;
+
+  /// No description provided for @handoverDoneSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'The student received unit {code} instead of the reserved one. The booking was updated.'**
+  String handoverDoneSwapped(String code);
+
+  /// No description provided for @handoverDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit {code} is now on loan to the student.'**
+  String handoverDoneBody(String code);
+
+  /// No description provided for @handoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover'**
+  String get handoverTitle;
+
+  /// No description provided for @studentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get studentLabel;
+
+  /// No description provided for @reservedUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved unit'**
+  String get reservedUnitLabel;
+
+  /// No description provided for @step1Payment.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Payment'**
+  String get step1Payment;
+
+  /// No description provided for @step2Device.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Device'**
+  String get step2Device;
+
+  /// No description provided for @step2Explain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the device sticker. It must be the reserved unit or a free unit of the same model.'**
+  String get step2Explain;
+
+  /// No description provided for @recordPaymentButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment received ({amount})'**
+  String recordPaymentButton(String amount);
+
+  /// No description provided for @scanDeviceButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan device and hand over'**
+  String get scanDeviceButton;
+
+  /// No description provided for @scanReservationQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR'**
+  String get scanReservationQr;
+
+  /// No description provided for @tabPickups.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickups ({count})'**
+  String tabPickups(int count);
+
+  /// No description provided for @tabActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ({count})'**
+  String tabActive(int count);
+
+  /// No description provided for @tabOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue ({count})'**
+  String tabOverdue(int count);
+
+  /// No description provided for @noPickups.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings waiting for pickup.'**
+  String get noPickups;
+
+  /// No description provided for @noOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'No overdue loans.'**
+  String get noOverdue;
+
+  /// No description provided for @pickupToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup today'**
+  String get pickupToday;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not recorded yet: {amount} due'**
+  String paymentPending(String amount);
+
+  /// No description provided for @recordInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record installment {number} ({amount})'**
+  String recordInstallment(int number, String amount);
+
+  /// No description provided for @notifPickupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up your device today'**
+  String get notifPickupTitle;
+
+  /// No description provided for @notifReturnTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Return due tomorrow'**
+  String get notifReturnTomorrowTitle;
+
+  /// No description provided for @notifReturnTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Return your device today'**
+  String get notifReturnTodayTitle;
+
+  /// No description provided for @notifPickupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: pick it up at the lab office by {hour}:00 or the booking expires.'**
+  String notifPickupBody(String name, int hour);
+
+  /// No description provided for @notifReturnTomorrowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due back tomorrow.'**
+  String notifReturnTomorrowBody(String name);
+
+  /// No description provided for @notifReturnTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due back today. Late days are charged.'**
+  String notifReturnTodayBody(String name);
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking reminders'**
+  String get notifChannelName;
 }
 
 class _AppLocalizationsDelegate

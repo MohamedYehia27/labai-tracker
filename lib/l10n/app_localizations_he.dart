@@ -597,4 +597,414 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get moreActivity => 'השאלות פעילות';
+
+  @override
+  String pricePerDayDeposit(String daily, String deposit) {
+    return '$daily ליום · פיקדון $deposit';
+  }
+
+  @override
+  String get errNoPrice => 'המחיר של המכשיר עדיין לא נקבע. פנו לצוות המעבדה.';
+
+  @override
+  String get reserveAction => 'הזמנה';
+
+  @override
+  String get overdueBlocksNote =>
+      'יש לכם השאלה באיחור. החזירו אותה במשרד; לא ניתן להזמין ציוד חדש עד אז.';
+
+  @override
+  String unitCodeLabel(String code) {
+    return 'יחידה $code';
+  }
+
+  @override
+  String overdueDaysNote(int days, String date) {
+    return 'באיחור של $days ימים · היה אמור לחזור ב-$date';
+  }
+
+  @override
+  String returnAtOfficeBy(String date) {
+    return 'החזירו למשרד עד $date';
+  }
+
+  @override
+  String bookingRange(String start, String end, int days) {
+    return '$start – $end · $days ימים';
+  }
+
+  @override
+  String get tapToShowQr => 'הקישו להצגת קוד ה-QR';
+
+  @override
+  String lateDaysNote(int days) {
+    return '$days ימי איחור';
+  }
+
+  @override
+  String depositRefundedNote(String amount) {
+    return 'פיקדון שהוחזר: $amount';
+  }
+
+  @override
+  String get cancelBookingTitle => 'לבטל את ההזמנה?';
+
+  @override
+  String get cancelBookingBody => 'הימים יתפנו לסטודנטים אחרים.';
+
+  @override
+  String get keepBooking => 'להשאיר';
+
+  @override
+  String get cancelBookingAction => 'ביטול הזמנה';
+
+  @override
+  String get bookingCancelled => 'ההזמנה בוטלה.';
+
+  @override
+  String get bookingConfirmedTitle => 'ההזמנה אושרה';
+
+  @override
+  String get bookingTitle => 'הזמנה';
+
+  @override
+  String get errReservationNotFound => 'ההזמנה לא נמצאה.';
+
+  @override
+  String get showQrAtOffice => 'הציגו את קוד ה-QR במשרד המעבדה לקבלת המכשיר.';
+
+  @override
+  String get bookingExpiredNote =>
+      'ההזמנה פגה: לא נאספה לפני המועד האחרון. הימים התפנו.';
+
+  @override
+  String get bookingCancelledNote => 'ההזמנה בוטלה.';
+
+  @override
+  String get bookingActiveNote =>
+      'המכשיר נמסר לכם. החזירו אותו למשרד עד תאריך ההחזרה.';
+
+  @override
+  String get bookingReturnedNote => 'המכשיר הוחזר. תודה!';
+
+  @override
+  String get pickupDayTitle => 'יום האיסוף';
+
+  @override
+  String get returnDateLabel => 'תאריך החזרה';
+
+  @override
+  String get durationTitle => 'משך';
+
+  @override
+  String pickupDeadlineNote(int hour) {
+    return 'יש לאסוף עד $hour:00 באותו יום, אחרת ההזמנה פגה.';
+  }
+
+  @override
+  String get paymentTitle => 'תשלום';
+
+  @override
+  String payAtOfficeNote(String amount) {
+    return 'יש לשלם $amount במשרד לפני המסירה.';
+  }
+
+  @override
+  String get reserveTitle => 'הזמנת מכשיר';
+
+  @override
+  String get fewerDays => 'יום פחות';
+
+  @override
+  String get moreDays => 'יום נוסף';
+
+  @override
+  String get pickReturnDate => 'בחירת תאריך החזרה';
+
+  @override
+  String bookingSummaryDates(String start, String end) {
+    return 'מ-$start עד $end';
+  }
+
+  @override
+  String unitsFreeOnDays(int free, int total) {
+    return '$free מתוך $total יחידות פנויות בימים אלה';
+  }
+
+  @override
+  String get noUnitFreeOnDays => 'אין יחידה פנויה בימים אלה';
+
+  @override
+  String get tryOtherDays => 'נסו יום איסוף אחר או פחות ימים.';
+
+  @override
+  String get payCash => 'מזומן';
+
+  @override
+  String get payVisa => 'ויזה';
+
+  @override
+  String get installmentsLabel => 'תשלומים';
+
+  @override
+  String installmentsCount(int n) {
+    return '$n תשלומים';
+  }
+
+  @override
+  String installmentsRule(int max) {
+    return 'עד $max (אחד לכל 30 ימי השכרה).';
+  }
+
+  @override
+  String priceRent(String daily, int days) {
+    return 'שכירות ($daily × $days ימים)';
+  }
+
+  @override
+  String get priceDeposit => 'פיקדון (מוחזר)';
+
+  @override
+  String get priceDueAtHandover => 'לתשלום במשרד';
+
+  @override
+  String priceLaterInstallments(int count) {
+    return 'תשלומים נוספים ($count)';
+  }
+
+  @override
+  String get cashExplain => 'מזומן: כל השכירות והפיקדון במשרד לפני המסירה.';
+
+  @override
+  String visaExplain(int count) {
+    return 'ויזה ב-$count תשלומים: התשלום הראשון והפיקדון לפני המסירה; הצוות מתעד את השאר. האפליקציה אינה שומרת פרטי כרטיס.';
+  }
+
+  @override
+  String get confirmBooking => 'אישור הזמנה';
+
+  @override
+  String get noCardNote => 'לא מבוצע תשלום באפליקציה. משלמים במשרד המעבדה.';
+
+  @override
+  String get rentLabel => 'שכירות';
+
+  @override
+  String installmentNumber(int number, int total) {
+    return 'תשלום $number מתוך $total';
+  }
+
+  @override
+  String get depositRefunded => 'פיקדון שהוחזר';
+
+  @override
+  String get statusCancelled => 'בוטלה';
+
+  @override
+  String get statusExpired => 'פגה';
+
+  @override
+  String get navStaff => 'צוות';
+
+  @override
+  String refundToStudent(String amount) {
+    return 'החזר לסטודנט: $amount';
+  }
+
+  @override
+  String extraOwedNote(String amount) {
+    return 'הפיקדון לא מכסה הכול: נותר חוב של $amount.';
+  }
+
+  @override
+  String returnDueSummary(String date) {
+    return 'מועד ההחזרה $date';
+  }
+
+  @override
+  String get settlementTitle => 'סגירת פיקדון';
+
+  @override
+  String get damageChargeLabel => 'חיוב נזק';
+
+  @override
+  String get staffNoteLabel => 'הערת צוות (אופציונלי)';
+
+  @override
+  String lateFeeLabel(int days, String daily) {
+    return 'ימי איחור: $days × $daily';
+  }
+
+  @override
+  String unpaidRentNote(String amount) {
+    return 'נותרו תשלומי שכירות שלא שולמו: $amount. יש לגבות לפני הסגירה.';
+  }
+
+  @override
+  String get errNotReserved => 'ההזמנה לא ממתינה לאיסוף (כבר טופלה).';
+
+  @override
+  String get errNotActive => 'ההזמנה אינה השאלה פעילה.';
+
+  @override
+  String get errExpired => 'ההזמנה פגה כי לא נאספה עד 21:00 ביום הראשון.';
+
+  @override
+  String get errNoUnitFree => 'אין יחידה פנויה בימים אלה. בחרו ימים אחרים.';
+
+  @override
+  String errMaxOpen(int max) {
+    return 'יש לכם כבר $max הזמנות או השאלות פתוחות. סיימו אחת לפני הזמנה נוספת.';
+  }
+
+  @override
+  String get errHasOverdue =>
+      'יש לכם השאלה באיחור. החזירו אותה לפני הזמנה חדשה.';
+
+  @override
+  String get errStartInPast => 'יום האיסוף לא יכול להיות בעבר.';
+
+  @override
+  String errStartTooFar(int days) {
+    return 'אפשר להזמין עד $days ימים מראש.';
+  }
+
+  @override
+  String get errNoDays => 'בחרו לפחות יום אחד.';
+
+  @override
+  String get errBadInstallments => 'יותר מדי תשלומים לאורך השכירות הזה.';
+
+  @override
+  String get errPaymentNotRecorded =>
+      'יש לתעד את התשלום קודם ואז למסור את המכשיר.';
+
+  @override
+  String get errWrongModel =>
+      'המכשיר מדגם אחר מזה שהוזמן. יש למסור יחידה מהדגם שהוזמן.';
+
+  @override
+  String get errUnitBusy => 'היחידה הזו מוזמנת לאחר בימים אלה.';
+
+  @override
+  String get errUnitUnavailable =>
+      'היחידה מושאלת או בתחזוקה ואי אפשר למסור אותה.';
+
+  @override
+  String get errCannotCancel => 'כבר אי אפשר לבטל את ההזמנה.';
+
+  @override
+  String get paymentRecorded => 'התשלום תועד.';
+
+  @override
+  String get scanDeviceTitle => 'סריקת המכשיר';
+
+  @override
+  String scanDeviceHint(String code) {
+    return 'סרקו את המדבקה של המכשיר שנמסר (שמור: $code).';
+  }
+
+  @override
+  String get handoverDone => 'נמסר';
+
+  @override
+  String handoverDoneSwapped(String code) {
+    return 'הסטודנט קיבל את היחידה $code במקום השמורה. ההזמנה עודכנה.';
+  }
+
+  @override
+  String handoverDoneBody(String code) {
+    return 'היחידה $code מושאלת כעת לסטודנט.';
+  }
+
+  @override
+  String get handoverTitle => 'מסירת מכשיר';
+
+  @override
+  String get studentLabel => 'סטודנט';
+
+  @override
+  String get reservedUnitLabel => 'היחידה השמורה';
+
+  @override
+  String get step1Payment => '1. תשלום';
+
+  @override
+  String get step2Device => '2. מכשיר';
+
+  @override
+  String get step2Explain =>
+      'סרקו את מדבקת המכשיר. חייב להיות היחידה השמורה או יחידה פנויה מאותו דגם.';
+
+  @override
+  String recordPaymentButton(String amount) {
+    return 'תיעוד קבלת תשלום ($amount)';
+  }
+
+  @override
+  String get scanDeviceButton => 'סריקת המכשיר ומסירה';
+
+  @override
+  String get scanReservationQr => 'סריקת QR';
+
+  @override
+  String tabPickups(int count) {
+    return 'איסופים ($count)';
+  }
+
+  @override
+  String tabActive(int count) {
+    return 'פעילות ($count)';
+  }
+
+  @override
+  String tabOverdue(int count) {
+    return 'באיחור ($count)';
+  }
+
+  @override
+  String get noPickups => 'אין הזמנות הממתינות לאיסוף.';
+
+  @override
+  String get noOverdue => 'אין השאלות באיחור.';
+
+  @override
+  String get pickupToday => 'איסוף היום';
+
+  @override
+  String paymentPending(String amount) {
+    return 'התשלום טרם תועד: $amount לתשלום';
+  }
+
+  @override
+  String recordInstallment(int number, String amount) {
+    return 'תיעוד תשלום $number ($amount)';
+  }
+
+  @override
+  String get notifPickupTitle => 'היום אוספים את המכשיר';
+
+  @override
+  String get notifReturnTomorrowTitle => 'ההחזרה מחר';
+
+  @override
+  String get notifReturnTodayTitle => 'היום מחזירים את המכשיר';
+
+  @override
+  String notifPickupBody(String name, int hour) {
+    return '$name: יש לאסוף ממשרד המעבדה עד $hour:00, אחרת ההזמנה פגה.';
+  }
+
+  @override
+  String notifReturnTomorrowBody(String name) {
+    return '$name אמור לחזור מחר.';
+  }
+
+  @override
+  String notifReturnTodayBody(String name) {
+    return '$name אמור לחזור היום. ימי איחור מחויבים.';
+  }
+
+  @override
+  String get notifChannelName => 'תזכורות להזמנות';
 }

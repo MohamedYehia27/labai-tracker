@@ -1,27 +1,36 @@
 import 'package:flutter/material.dart';
 
-import '../data/loan_repository.dart';
+import '../data/reservation_repository.dart';
+import '../domain/reservation_rules.dart';
 import '../l10n/l10n.dart';
-import '../domain/loan_rules.dart';
-import '../l10n/labels.dart';
-import '../models/enums.dart';
 import '../theme/app_colors.dart';
 
 /// Turns any error into a short message in the chosen language (NFR-15).
 String friendlyError(BuildContext context, Object error) {
   final l = context.l10n;
-  if (error is LoanException) {
+  if (error is ReservationException) {
     return switch (error.error) {
-      LoanError.itemNotFound => l.errItemNotFound,
-      LoanError.itemOnLoan => l.errItemOnLoan,
-      LoanError.loanNotFound => l.errLoanNotFound,
-      LoanError.loanReturned => l.errLoanReturned,
-      LoanError.reportWindowClosed => l.errReportWindowClosed,
-      LoanError.alreadyReported => l.errAlreadyReported,
-      LoanError.notAvailable => l.errNotAvailable(
-          error.status?.text(l) ?? l.statusBroken),
-      LoanError.needsApproval => l.errNeedsApproval,
-      LoanError.maxLoans => l.errMaxLoans(LoanRules.maxActiveLoans),
+      ReservationError.unitNotFound => l.errItemNotFound,
+      ReservationError.reservationNotFound => l.errReservationNotFound,
+      ReservationError.notReserved => l.errNotReserved,
+      ReservationError.notActive => l.errNotActive,
+      ReservationError.expired => l.errExpired,
+      ReservationError.noUnitFree => l.errNoUnitFree,
+      ReservationError.maxOpen => l.errMaxOpen(ReservationRules.maxOpen),
+      ReservationError.hasOverdue => l.errHasOverdue,
+      ReservationError.startInPast => l.errStartInPast,
+      ReservationError.startTooFar =>
+        l.errStartTooFar(ReservationRules.maxDaysAhead),
+      ReservationError.noDays => l.errNoDays,
+      ReservationError.noPrice => l.errNoPrice,
+      ReservationError.badInstallments => l.errBadInstallments,
+      ReservationError.paymentNotRecorded => l.errPaymentNotRecorded,
+      ReservationError.wrongModel => l.errWrongModel,
+      ReservationError.unitBusy => l.errUnitBusy,
+      ReservationError.unitUnavailable => l.errUnitUnavailable,
+      ReservationError.cannotCancel => l.errCannotCancel,
+      ReservationError.reportWindowClosed => l.errReportWindowClosed,
+      ReservationError.alreadyReported => l.errAlreadyReported,
     };
   }
   final text = error.toString();
@@ -30,17 +39,6 @@ String friendlyError(BuildContext context, Object error) {
     return l.errNetwork;
   }
   return l.errGeneric;
-}
-
-/// Translated explanation of why a borrow is refused.
-String borrowBlockMessage(
-    BuildContext context, BorrowBlock block, ItemStatus status) {
-  final l = context.l10n;
-  return switch (block) {
-    BorrowBlock.notAvailable => l.errNotAvailable(status.text(l)),
-    BorrowBlock.needsApproval => l.errNeedsApproval,
-    BorrowBlock.maxLoans => l.errMaxLoans(LoanRules.maxActiveLoans),
-  };
 }
 
 void showMessage(BuildContext context, String message, {bool error = false}) {

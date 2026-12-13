@@ -106,7 +106,6 @@ void main() {
       expect(
           ReservationRules.isUnitFree(
               bookings: [booking],
-              pickedUpIds: {},
               range: wanted,
               now: d(2026, 12, 20, 20)),
           isFalse);
@@ -116,7 +115,6 @@ void main() {
       expect(
           ReservationRules.isUnitFree(
               bookings: [booking],
-              pickedUpIds: {},
               range: wanted,
               now: d(2026, 12, 20, 21, 1)),
           isTrue);
@@ -125,8 +123,7 @@ void main() {
     test('a picked-up booking keeps blocking', () {
       expect(
           ReservationRules.isUnitFree(
-              bookings: [booking],
-              pickedUpIds: {'r1'},
+              bookings: [booking.copyWith(pickedUp: true)],
               range: wanted,
               now: d(2026, 12, 21, 12)),
           isFalse);
@@ -136,7 +133,6 @@ void main() {
       expect(
           ReservationRules.isUnitFree(
               bookings: [booking],
-              pickedUpIds: {},
               range: wanted,
               now: d(2026, 12, 20, 10),
               ignoreReservationId: 'r1'),
@@ -147,7 +143,6 @@ void main() {
       final busy = [booking];
       final id = ReservationRules.allocateUnit(
         bookingsByUnit: {'U-01': busy, 'U-02': const [], 'U-03': const []},
-        pickedUpIds: {},
         range: wanted,
         now: d(2026, 12, 20, 10),
       );
@@ -155,7 +150,6 @@ void main() {
       expect(
           ReservationRules.allocateUnit(
               bookingsByUnit: {'U-01': busy},
-              pickedUpIds: {},
               range: wanted,
               now: d(2026, 12, 20, 10)),
           isNull);

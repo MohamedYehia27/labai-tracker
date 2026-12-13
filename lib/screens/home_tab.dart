@@ -4,7 +4,7 @@ import '../app/services.dart';
 import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/catalog.dart';
-import '../models/loan.dart';
+import '../models/reservation.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/catalog_builder.dart';
@@ -24,7 +24,7 @@ class HomeTab extends StatelessWidget {
   final AppUser user;
 
   /// The student's loans; defaults to the live Firestore stream.
-  final Stream<List<Loan>>? loansStream;
+  final Stream<List<Reservation>>? loansStream;
 
   static String _greeting(AppLocalizations l) {
     final h = DateTime.now().hour;
@@ -207,7 +207,7 @@ class _Shell extends StatelessWidget {
   });
 
   final AppUser user;
-  final Stream<List<Loan>>? loansStream;
+  final Stream<List<Reservation>>? loansStream;
   final String greeting;
   final String searchHint;
   final int? free;
@@ -304,8 +304,8 @@ class _Shell extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              StreamBuilder<List<Loan>>(
-                stream: loansStream ?? Services.loans.watchMyLoans(user.uid),
+              StreamBuilder<List<Reservation>>(
+                stream: loansStream ?? Services.reservations.watchMine(user.uid),
                 builder: (context, loans) {
                   final active =
                       loans.data?.where((l) => l.isActive).length ?? 0;

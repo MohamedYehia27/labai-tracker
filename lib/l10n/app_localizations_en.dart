@@ -600,4 +600,423 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreActivity => 'Active loans';
+
+  @override
+  String pricePerDayDeposit(String daily, String deposit) {
+    return '$daily per day · deposit $deposit';
+  }
+
+  @override
+  String get errNoPrice =>
+      'The price of this device is not set yet. Please ask the lab staff.';
+
+  @override
+  String get reserveAction => 'Reserve';
+
+  @override
+  String get overdueBlocksNote =>
+      'You have an overdue loan. Return it at the office; you cannot book new items until then.';
+
+  @override
+  String unitCodeLabel(String code) {
+    return 'Unit $code';
+  }
+
+  @override
+  String overdueDaysNote(int days, String date) {
+    return '$days days overdue · was due $date';
+  }
+
+  @override
+  String returnAtOfficeBy(String date) {
+    return 'Return at the office by $date';
+  }
+
+  @override
+  String bookingRange(String start, String end, int days) {
+    return '$start – $end · $days days';
+  }
+
+  @override
+  String get tapToShowQr => 'Tap to show your QR';
+
+  @override
+  String lateDaysNote(int days) {
+    return '$days late days';
+  }
+
+  @override
+  String depositRefundedNote(String amount) {
+    return 'Deposit refunded: $amount';
+  }
+
+  @override
+  String get cancelBookingTitle => 'Cancel this booking?';
+
+  @override
+  String get cancelBookingBody => 'The days will be free for other students.';
+
+  @override
+  String get keepBooking => 'Keep it';
+
+  @override
+  String get cancelBookingAction => 'Cancel booking';
+
+  @override
+  String get bookingCancelled => 'Booking cancelled.';
+
+  @override
+  String get bookingConfirmedTitle => 'Booking confirmed';
+
+  @override
+  String get bookingTitle => 'Booking';
+
+  @override
+  String get errReservationNotFound => 'Booking not found.';
+
+  @override
+  String get showQrAtOffice =>
+      'Show this QR at the lab office to pick up the device.';
+
+  @override
+  String get bookingExpiredNote =>
+      'This booking expired: it was not picked up before the deadline. The days are free again.';
+
+  @override
+  String get bookingCancelledNote => 'This booking was cancelled.';
+
+  @override
+  String get bookingActiveNote =>
+      'The device was handed over to you. Return it at the office by the return date.';
+
+  @override
+  String get bookingReturnedNote => 'The device was returned. Thank you!';
+
+  @override
+  String get pickupDayTitle => 'Pickup day';
+
+  @override
+  String get returnDateLabel => 'Return date';
+
+  @override
+  String get durationTitle => 'Duration';
+
+  @override
+  String pickupDeadlineNote(int hour) {
+    return 'Pick it up by $hour:00 on that day, or the booking expires.';
+  }
+
+  @override
+  String get paymentTitle => 'Payment';
+
+  @override
+  String payAtOfficeNote(String amount) {
+    return 'Pay $amount at the office before the handover.';
+  }
+
+  @override
+  String get reserveTitle => 'Reserve a device';
+
+  @override
+  String get fewerDays => 'One day less';
+
+  @override
+  String get moreDays => 'One day more';
+
+  @override
+  String get pickReturnDate => 'Pick return date';
+
+  @override
+  String bookingSummaryDates(String start, String end) {
+    return 'From $start to $end';
+  }
+
+  @override
+  String unitsFreeOnDays(int free, int total) {
+    return '$free of $total units free on these days';
+  }
+
+  @override
+  String get noUnitFreeOnDays => 'No unit is free on these days';
+
+  @override
+  String get tryOtherDays => 'Try another pickup day or fewer days.';
+
+  @override
+  String get payCash => 'Cash';
+
+  @override
+  String get payVisa => 'Visa';
+
+  @override
+  String get installmentsLabel => 'Installments';
+
+  @override
+  String installmentsCount(int n) {
+    return '$n installments';
+  }
+
+  @override
+  String installmentsRule(int max) {
+    return 'Up to $max (one per 30 days of rental).';
+  }
+
+  @override
+  String priceRent(String daily, int days) {
+    return 'Rent ($daily × $days days)';
+  }
+
+  @override
+  String get priceDeposit => 'Deposit (refundable)';
+
+  @override
+  String get priceDueAtHandover => 'To pay at the office';
+
+  @override
+  String priceLaterInstallments(int count) {
+    return 'Later installments ($count)';
+  }
+
+  @override
+  String get cashExplain =>
+      'Cash: the whole rent plus the deposit at the office before the handover.';
+
+  @override
+  String visaExplain(int count) {
+    return 'Visa in $count installments: the first installment and the deposit before the handover; the staff records the rest. The app never stores card data.';
+  }
+
+  @override
+  String get confirmBooking => 'Confirm booking';
+
+  @override
+  String get noCardNote =>
+      'No payment is made in the app. You pay at the lab office.';
+
+  @override
+  String get rentLabel => 'Rent';
+
+  @override
+  String installmentNumber(int number, int total) {
+    return 'Installment $number of $total';
+  }
+
+  @override
+  String get depositRefunded => 'Deposit refunded';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusExpired => 'Expired';
+
+  @override
+  String get navStaff => 'Staff';
+
+  @override
+  String refundToStudent(String amount) {
+    return 'Refund to the student: $amount';
+  }
+
+  @override
+  String extraOwedNote(String amount) {
+    return 'The deposit does not cover everything: $amount still owed.';
+  }
+
+  @override
+  String returnDueSummary(String date) {
+    return 'Due back on $date';
+  }
+
+  @override
+  String get settlementTitle => 'Deposit settlement';
+
+  @override
+  String get damageChargeLabel => 'Damage charge';
+
+  @override
+  String get staffNoteLabel => 'Staff note (optional)';
+
+  @override
+  String lateFeeLabel(int days, String daily) {
+    return 'Late days: $days × $daily';
+  }
+
+  @override
+  String unpaidRentNote(String amount) {
+    return 'Unpaid rent installments remain: $amount. Collect them before closing.';
+  }
+
+  @override
+  String get errNotReserved =>
+      'This booking is not waiting for pickup (already handled).';
+
+  @override
+  String get errNotActive => 'This booking is not an active loan.';
+
+  @override
+  String get errExpired =>
+      'This booking expired because it was not picked up before 21:00 on its first day.';
+
+  @override
+  String get errNoUnitFree =>
+      'No unit is free on these days. Choose other days.';
+
+  @override
+  String errMaxOpen(int max) {
+    return 'You already have $max open bookings or loans. Finish one before booking another.';
+  }
+
+  @override
+  String get errHasOverdue =>
+      'You have an overdue loan. Return it before booking again.';
+
+  @override
+  String get errStartInPast => 'The pickup day cannot be in the past.';
+
+  @override
+  String errStartTooFar(int days) {
+    return 'You can book at most $days days ahead.';
+  }
+
+  @override
+  String get errNoDays => 'Choose at least one day.';
+
+  @override
+  String get errBadInstallments =>
+      'Too many installments for this rental length.';
+
+  @override
+  String get errPaymentNotRecorded =>
+      'Record the payment first, then hand over the device.';
+
+  @override
+  String get errWrongModel =>
+      'This device is a different model than the one booked. Hand over a unit of the booked model.';
+
+  @override
+  String get errUnitBusy =>
+      'This unit is booked by someone else on those days.';
+
+  @override
+  String get errUnitUnavailable =>
+      'This unit is on loan or in maintenance and cannot be handed over.';
+
+  @override
+  String get errCannotCancel => 'This booking can no longer be cancelled.';
+
+  @override
+  String get paymentRecorded => 'Payment recorded.';
+
+  @override
+  String get scanDeviceTitle => 'Scan the device';
+
+  @override
+  String scanDeviceHint(String code) {
+    return 'Scan the sticker of the device you hand over (reserved: $code).';
+  }
+
+  @override
+  String get handoverDone => 'Handed over';
+
+  @override
+  String handoverDoneSwapped(String code) {
+    return 'The student received unit $code instead of the reserved one. The booking was updated.';
+  }
+
+  @override
+  String handoverDoneBody(String code) {
+    return 'Unit $code is now on loan to the student.';
+  }
+
+  @override
+  String get handoverTitle => 'Handover';
+
+  @override
+  String get studentLabel => 'Student';
+
+  @override
+  String get reservedUnitLabel => 'Reserved unit';
+
+  @override
+  String get step1Payment => '1. Payment';
+
+  @override
+  String get step2Device => '2. Device';
+
+  @override
+  String get step2Explain =>
+      'Scan the device sticker. It must be the reserved unit or a free unit of the same model.';
+
+  @override
+  String recordPaymentButton(String amount) {
+    return 'Record payment received ($amount)';
+  }
+
+  @override
+  String get scanDeviceButton => 'Scan device and hand over';
+
+  @override
+  String get scanReservationQr => 'Scan QR';
+
+  @override
+  String tabPickups(int count) {
+    return 'Pickups ($count)';
+  }
+
+  @override
+  String tabActive(int count) {
+    return 'Active ($count)';
+  }
+
+  @override
+  String tabOverdue(int count) {
+    return 'Overdue ($count)';
+  }
+
+  @override
+  String get noPickups => 'No bookings waiting for pickup.';
+
+  @override
+  String get noOverdue => 'No overdue loans.';
+
+  @override
+  String get pickupToday => 'Pickup today';
+
+  @override
+  String paymentPending(String amount) {
+    return 'Payment not recorded yet: $amount due';
+  }
+
+  @override
+  String recordInstallment(int number, String amount) {
+    return 'Record installment $number ($amount)';
+  }
+
+  @override
+  String get notifPickupTitle => 'Pick up your device today';
+
+  @override
+  String get notifReturnTomorrowTitle => 'Return due tomorrow';
+
+  @override
+  String get notifReturnTodayTitle => 'Return your device today';
+
+  @override
+  String notifPickupBody(String name, int hour) {
+    return '$name: pick it up at the lab office by $hour:00 or the booking expires.';
+  }
+
+  @override
+  String notifReturnTomorrowBody(String name) {
+    return '$name is due back tomorrow.';
+  }
+
+  @override
+  String notifReturnTodayBody(String name) {
+    return '$name is due back today. Late days are charged.';
+  }
+
+  @override
+  String get notifChannelName => 'Booking reminders';
 }

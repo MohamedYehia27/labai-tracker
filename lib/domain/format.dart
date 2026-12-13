@@ -24,3 +24,18 @@ String formatRemaining(AppLocalizations l, DateTime dueAt, DateTime now) {
       : l.minutesCount(diff.inMinutes.abs());
   return diff.isNegative ? l.overdueBy(amount) : l.inTime(amount);
 }
+
+/// "27 Nov" for a calendar day (the date part only), digits 0-9.
+String formatDay(DateTime d, String lang) =>
+    westernDigits(DateFormat('d MMM', lang).format(d));
+
+/// "27 Nov 2026".
+String formatDayYear(DateTime d, String lang) =>
+    westernDigits(DateFormat('d MMM y', lang).format(d));
+
+/// "Sun" for a calendar day.
+String formatWeekday(DateTime d, String lang) =>
+    DateFormat('E', lang).format(d);
+
+/// Money in whole shekels: "1,700 ₪".
+String formatMoney(int amount) => '${NumberFormat('#,###', 'en').format(amount)} ₪';

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../app/services.dart';
 import '../l10n/l10n.dart';
 import '../models/app_user.dart';
-import '../models/loan.dart';
+import '../models/reservation.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/stat_chip.dart';
@@ -74,10 +74,10 @@ class ProfileScreen extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-          child: StreamBuilder<List<Loan>>(
-            stream: Services.loans.watchMyLoans(user.uid),
+          child: StreamBuilder<List<Reservation>>(
+            stream: Services.reservations.watchMine(user.uid),
             builder: (context, snapshot) {
-              final loans = snapshot.data ?? const <Loan>[];
+              final loans = snapshot.data ?? const <Reservation>[];
               final active = loans.where((l) => l.isActive).length;
               final returned =
                   loans.where((l) => l.returnedAt != null).length;

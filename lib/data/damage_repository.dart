@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../domain/loan_rules.dart';
-import '../models/loan.dart';
-import 'loan_repository.dart';
+import '../models/reservation.dart';
+import 'reservation_repository.dart';
 
 /// FR-13: reports of damage or missing components found right after pickup.
 /// Firestore collection `damageReports`.
@@ -15,51 +15,39 @@ class DamageRepository {
   CollectionReference<Map<String, dynamic>> get _reports =>
       _db.collection('damageReports');
 
-  /// Component names already reported for this loan.
-  Stream<Set<String>> watchReportedComponents({
-    required String uid,
-    required String loanId,
-  }) {
-    return _reports
-        .where('userId', isEqualTo: uid)
-        .where('loanId', isEqualTo: loanId)
-        .snapshots()
-        .map((s) => s.docs
-            .map((d) => d.data()['componentName'] as String? ?? '')
-            .toSet());
-  }
-
+  /// Component names the student reported for this reservation.
   Future<Set<String>> reportedComponents({
-    required String uid,
-    required String loanId,
+    required String reservationId,
+    String? uid,
   }) async {
-    final query = await _reports
-        .where('userId', isEqualTo: uid)
-        .where('loanId', isEqualTo: loanId)
-        .get();
-    return query.docs
+    Query<Map<String, dynamic>> query =
+        _reports.where('reservationId', isEqualTo: reservationId);
+    if (uid != null) query = query.where('userId', isEqualTo: uid);
+    final result = await query.get();
+    return result.docs
         .map((d) => d.data()['componentName'] as String? ?? '')
         .toSet();
   }
 
   Future<void> report({
-    required Loan loan,
+    required Reservation reservation,
     required String componentName,
     required String description,
   }) async {
-    if (!LoanRules.canReportDamage(loan.borrowedAt, DateTime.now())) {
-      throw LoanException(LoanError.reportWindowClosed);
+    final handedOverAt = reservation.handedOverAt;
+    if (handedOverAt == null ||
+        !LoanRules.canReportDamage(handedOverAt, DateTime.now())) {
+      throw ReservationException(ReservationError.reportWindowClosed);
     }
-    final existing =
-        await reportedComponents(uid: loan.userId, loanId: loan.id);
+    final existing = await reportedComponents(
+        reservationId: reservation.id, uid: reservation.userId);
     if (existing.contains(componentName)) {
-      throw LoanException(LoanError.alreadyReported);
+      throw ReservationException(ReservationError.alreadyReported);
     }
     await _reports.add({
-      'loanId': loan.id,
-      'itemId': loan.itemId,
-      'itemCode': loan.itemCode,
-      'userId': loan.userId,
+      'reservationId': reservation.id,
+      'unitId': reservation.unitId,
+      'userId': reservation.userId,
       'componentName': componentName,
       'description': description.trim(),
       'kind': 'pre_existing',

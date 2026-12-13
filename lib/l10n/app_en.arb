@@ -427,5 +427,400 @@
   "studentNumber": "Student number",
   "studentNoInvalid": "A student number has 6 to 9 digits",
   "saveContinue": "Save and continue",
-  "moreActivity": "Active loans"
+  "moreActivity": "Active loans",
+  "pricePerDayDeposit": "{daily} per day · deposit {deposit}",
+  "@pricePerDayDeposit": {
+    "placeholders": {
+      "daily": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "errNoPrice": "The price of this device is not set yet. Please ask the lab staff.",
+  "reserveAction": "Reserve",
+  "overdueBlocksNote": "You have an overdue loan. Return it at the office; you cannot book new items until then.",
+  "unitCodeLabel": "Unit {code}",
+  "@unitCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueDaysNote": "{days} days overdue · was due {date}",
+  "@overdueDaysNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "returnAtOfficeBy": "Return at the office by {date}",
+  "@returnAtOfficeBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingRange": "{start} – {end} · {days} days",
+  "@bookingRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "tapToShowQr": "Tap to show your QR",
+  "lateDaysNote": "{days} late days",
+  "@lateDaysNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "depositRefundedNote": "Deposit refunded: {amount}",
+  "@depositRefundedNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelBookingTitle": "Cancel this booking?",
+  "cancelBookingBody": "The days will be free for other students.",
+  "keepBooking": "Keep it",
+  "cancelBookingAction": "Cancel booking",
+  "bookingCancelled": "Booking cancelled.",
+  "bookingConfirmedTitle": "Booking confirmed",
+  "bookingTitle": "Booking",
+  "errReservationNotFound": "Booking not found.",
+  "showQrAtOffice": "Show this QR at the lab office to pick up the device.",
+  "bookingExpiredNote": "This booking expired: it was not picked up before the deadline. The days are free again.",
+  "bookingCancelledNote": "This booking was cancelled.",
+  "bookingActiveNote": "The device was handed over to you. Return it at the office by the return date.",
+  "bookingReturnedNote": "The device was returned. Thank you!",
+  "pickupDayTitle": "Pickup day",
+  "returnDateLabel": "Return date",
+  "durationTitle": "Duration",
+  "pickupDeadlineNote": "Pick it up by {hour}:00 on that day, or the booking expires.",
+  "@pickupDeadlineNote": {
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTitle": "Payment",
+  "payAtOfficeNote": "Pay {amount} at the office before the handover.",
+  "@payAtOfficeNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveTitle": "Reserve a device",
+  "fewerDays": "One day less",
+  "moreDays": "One day more",
+  "pickReturnDate": "Pick return date",
+  "bookingSummaryDates": "From {start} to {end}",
+  "@bookingSummaryDates": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsFreeOnDays": "{free} of {total} units free on these days",
+  "@unitsFreeOnDays": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noUnitFreeOnDays": "No unit is free on these days",
+  "tryOtherDays": "Try another pickup day or fewer days.",
+  "payCash": "Cash",
+  "payVisa": "Visa",
+  "installmentsLabel": "Installments",
+  "installmentsCount": "{n} installments",
+  "@installmentsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "installmentsRule": "Up to {max} (one per 30 days of rental).",
+  "@installmentsRule": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "priceRent": "Rent ({daily} × {days} days)",
+  "@priceRent": {
+    "placeholders": {
+      "daily": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "priceDeposit": "Deposit (refundable)",
+  "priceDueAtHandover": "To pay at the office",
+  "priceLaterInstallments": "Later installments ({count})",
+  "@priceLaterInstallments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cashExplain": "Cash: the whole rent plus the deposit at the office before the handover.",
+  "visaExplain": "Visa in {count} installments: the first installment and the deposit before the handover; the staff records the rest. The app never stores card data.",
+  "@visaExplain": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmBooking": "Confirm booking",
+  "noCardNote": "No payment is made in the app. You pay at the lab office.",
+  "rentLabel": "Rent",
+  "installmentNumber": "Installment {number} of {total}",
+  "@installmentNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "depositRefunded": "Deposit refunded",
+  "statusCancelled": "Cancelled",
+  "statusExpired": "Expired",
+  "navStaff": "Staff",
+  "refundToStudent": "Refund to the student: {amount}",
+  "@refundToStudent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "extraOwedNote": "The deposit does not cover everything: {amount} still owed.",
+  "@extraOwedNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "returnDueSummary": "Due back on {date}",
+  "@returnDueSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementTitle": "Deposit settlement",
+  "damageChargeLabel": "Damage charge",
+  "staffNoteLabel": "Staff note (optional)",
+  "lateFeeLabel": "Late days: {days} × {daily}",
+  "@lateFeeLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "daily": {
+        "type": "String"
+      }
+    }
+  },
+  "unpaidRentNote": "Unpaid rent installments remain: {amount}. Collect them before closing.",
+  "@unpaidRentNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errNotReserved": "This booking is not waiting for pickup (already handled).",
+  "errNotActive": "This booking is not an active loan.",
+  "errExpired": "This booking expired because it was not picked up before 21:00 on its first day.",
+  "errNoUnitFree": "No unit is free on these days. Choose other days.",
+  "errMaxOpen": "You already have {max} open bookings or loans. Finish one before booking another.",
+  "@errMaxOpen": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "errHasOverdue": "You have an overdue loan. Return it before booking again.",
+  "errStartInPast": "The pickup day cannot be in the past.",
+  "errStartTooFar": "You can book at most {days} days ahead.",
+  "@errStartTooFar": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errNoDays": "Choose at least one day.",
+  "errBadInstallments": "Too many installments for this rental length.",
+  "errPaymentNotRecorded": "Record the payment first, then hand over the device.",
+  "errWrongModel": "This device is a different model than the one booked. Hand over a unit of the booked model.",
+  "errUnitBusy": "This unit is booked by someone else on those days.",
+  "errUnitUnavailable": "This unit is on loan or in maintenance and cannot be handed over.",
+  "errCannotCancel": "This booking can no longer be cancelled.",
+  "paymentRecorded": "Payment recorded.",
+  "scanDeviceTitle": "Scan the device",
+  "scanDeviceHint": "Scan the sticker of the device you hand over (reserved: {code}).",
+  "@scanDeviceHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverDone": "Handed over",
+  "handoverDoneSwapped": "The student received unit {code} instead of the reserved one. The booking was updated.",
+  "@handoverDoneSwapped": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverDoneBody": "Unit {code} is now on loan to the student.",
+  "@handoverDoneBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverTitle": "Handover",
+  "studentLabel": "Student",
+  "reservedUnitLabel": "Reserved unit",
+  "step1Payment": "1. Payment",
+  "step2Device": "2. Device",
+  "step2Explain": "Scan the device sticker. It must be the reserved unit or a free unit of the same model.",
+  "recordPaymentButton": "Record payment received ({amount})",
+  "@recordPaymentButton": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "scanDeviceButton": "Scan device and hand over",
+  "scanReservationQr": "Scan QR",
+  "tabPickups": "Pickups ({count})",
+  "@tabPickups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabActive": "Active ({count})",
+  "@tabActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabOverdue": "Overdue ({count})",
+  "@tabOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noPickups": "No bookings waiting for pickup.",
+  "noOverdue": "No overdue loans.",
+  "pickupToday": "Pickup today",
+  "paymentPending": "Payment not recorded yet: {amount} due",
+  "@paymentPending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recordInstallment": "Record installment {number} ({amount})",
+  "@recordInstallment": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPickupTitle": "Pick up your device today",
+  "notifReturnTomorrowTitle": "Return due tomorrow",
+  "notifReturnTodayTitle": "Return your device today",
+  "notifPickupBody": "{name}: pick it up at the lab office by {hour}:00 or the booking expires.",
+  "@notifPickupBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "notifReturnTomorrowBody": "{name} is due back tomorrow.",
+  "@notifReturnTomorrowBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReturnTodayBody": "{name} is due back today. Late days are charged.",
+  "@notifReturnTodayBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChannelName": "Booking reminders"
 }

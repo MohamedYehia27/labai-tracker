@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../domain/format.dart';
+import '../domain/pricing_rules.dart';
 import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/catalog.dart';
-import '../models/enums.dart';
-import '../domain/loan_rules.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/catalog_builder.dart';
@@ -15,7 +14,7 @@ import '../widgets/messages.dart';
 import '../widgets/primary_cta_button.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/status_badge.dart';
-import 'scan_flow.dart';
+import 'reserve_screen.dart';
 
 /// Equipment details: hero, configuration choice, pickup branches, box
 /// contents checked by the AI on return, similar models and the borrow CTA.
@@ -31,12 +30,6 @@ class ModelDetailsScreen extends StatefulWidget {
 
 class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
   int _config = 0;
-
-  static ItemCategory _loanCategory(String categoryId) => switch (categoryId) {
-        'laptops' => ItemCategory.laptop,
-        'workstations' => ItemCategory.workstation,
-        _ => ItemCategory.kit,
-      };
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +67,6 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
     final configFilter = model.configurations.isEmpty ? null : selected.name;
     final free = catalog.free(model.id);
     final total = catalog.total(model.id);
-    final loanPeriod = LoanRules.loanDuration(_loanCategory(model.categoryId));
     final l = context.l10n;
     final lang = context.lang;
 
@@ -357,11 +349,16 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.schedule_rounded,
+                    const Icon(Icons.payments_outlined,
                         size: 18, color: AppColors.muted),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(l.loanPeriod(formatDuration(l, loanPeriod)),
+                      child: Text(
+                          model.hasPrice
+                              ? l.pricePerDayDeposit(
+                                  formatMoney(model.dailyPrice!),
+                                  formatMoney(PricingRules.deposit(model.deviceValue!)))
+                              : l.errNoPrice,
                           style: const TextStyle(
                               color: AppColors.muted,
                               fontWeight: FontWeight.w700,
@@ -371,9 +368,14 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                 ),
                 const SizedBox(height: 10),
                 PrimaryCtaButton(
-                  label: l.scanToBorrow,
-                  icon: Icons.qr_code_scanner,
-                  onPressed: () => openScanFlow(context, widget.user),
+                  label: l.reserveAction,
+                  icon: Icons.event_available_rounded,
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => ReserveScreen(
+                        user: widget.user,
+                        modelId: model.id,
+                        configName: configFilter),
+                  )),
                 ),
               ],
             ),
