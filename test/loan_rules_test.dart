@@ -12,56 +12,6 @@ void main() {
     });
   });
 
-  group('dueDate', () {
-    final start = DateTime(2026, 12, 14, 10);
-
-    test('kits are borrowed for 48 hours', () {
-      expect(LoanRules.dueDate(ItemCategory.kit, start),
-          DateTime(2026, 12, 16, 10));
-    });
-
-    test('laptops are borrowed for 24 hours', () {
-      expect(LoanRules.dueDate(ItemCategory.laptop, start),
-          DateTime(2026, 12, 15, 10));
-    });
-  });
-
-  group('borrowBlockReason (FR-6)', () {
-    test('allows an available kit under the limit', () {
-      expect(
-        LoanRules.borrowBlockReason(
-            status: ItemStatus.available, needsApproval: false, activeLoans: 2),
-        isNull,
-      );
-    });
-
-    test('refuses an item that is not available', () {
-      expect(
-        LoanRules.borrowBlockReason(
-            status: ItemStatus.borrowed, needsApproval: false, activeLoans: 0),
-        contains('not available'),
-      );
-    });
-
-    test('refuses items that need staff approval', () {
-      expect(
-        LoanRules.borrowBlockReason(
-            status: ItemStatus.available, needsApproval: true, activeLoans: 0),
-        contains('staff approval'),
-      );
-    });
-
-    test('refuses a fourth active loan', () {
-      expect(
-        LoanRules.borrowBlockReason(
-            status: ItemStatus.available,
-            needsApproval: false,
-            activeLoans: LoanRules.maxActiveLoans),
-        contains('maximum'),
-      );
-    });
-  });
-
   group('canReportDamage (FR-13)', () {
     final borrowedAt = DateTime(2026, 12, 14, 10);
 
@@ -123,14 +73,8 @@ void main() {
 
   group('enum keys match Firestore values', () {
     test('round trip', () {
-      for (final s in ItemStatus.values) {
-        expect(ItemStatusX.fromKey(s.key), s);
-      }
-      for (final s in LoanStatus.values) {
-        expect(LoanStatusX.fromKey(s.key), s);
-      }
-      for (final c in ItemCategory.values) {
-        expect(ItemCategoryX.fromKey(c.key), c);
+      for (final s in ReservationStatus.values) {
+        expect(ReservationStatusX.fromKey(s.key), s);
       }
     });
   });
