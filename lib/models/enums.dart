@@ -6,7 +6,7 @@ enum ItemCategory { kit, laptop, workstation }
 
 enum ItemStatus { available, borrowed, inReview, broken }
 
-enum LoanStatus { active, inReview, closed }
+enum LoanStatus { active, inReview, closed, reserved }
 
 extension ItemCategoryX on ItemCategory {
   String get key => switch (this) {
@@ -53,12 +53,14 @@ extension LoanStatusX on LoanStatus {
         LoanStatus.active => 'active',
         LoanStatus.inReview => 'in_review',
         LoanStatus.closed => 'closed',
+        LoanStatus.reserved => 'reserved',
       };
 
   String get label => switch (this) {
         LoanStatus.active => 'Active',
         LoanStatus.inReview => 'In staff review',
         LoanStatus.closed => 'Returned',
+        LoanStatus.reserved => 'Reserved',
       };
 
   static LoanStatus fromKey(Object? key) => LoanStatus.values.firstWhere(

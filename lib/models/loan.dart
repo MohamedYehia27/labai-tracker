@@ -18,6 +18,8 @@ class Loan {
     this.returnedAt,
     this.missingComponents = const [],
     this.chargedComponents = const [],
+    this.pickupBranch,
+    this.holdUntil,
   });
 
   final String id;
@@ -38,6 +40,11 @@ class Loan {
   /// Missing components that were not reported within 24 hours (FR-13).
   final List<String> chargedComponents;
 
+  /// Only for reserved loans: where to pick the item up and until when it is
+  /// held. TODO: the reservation flow that creates these arrives later.
+  final String? pickupBranch;
+  final DateTime? holdUntil;
+
   bool get isActive => status == LoanStatus.active;
 
   factory Loan.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -56,6 +63,8 @@ class Loan {
       returnedAt: _toDate(data['returnedAt']),
       missingComponents: _toStrings(data['missingComponents']),
       chargedComponents: _toStrings(data['chargedComponents']),
+      pickupBranch: data['pickupBranch'] as String?,
+      holdUntil: _toDate(data['holdUntil']),
     );
   }
 
