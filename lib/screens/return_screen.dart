@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../app/services.dart';
 import '../domain/format.dart';
 import '../domain/loan_rules.dart';
+import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/item.dart';
 import '../models/loan.dart';
@@ -53,6 +54,14 @@ class _ReturnScreenState extends State<ReturnScreen> {
     return data.reported.contains(name) ? _Box.check : _Box.ok;
   }
 
+  /// Display names for component keys, in the current language.
+  String _names(_ReturnData data, List<String> keys, String lang) => keys
+      .map((k) => data.item.components
+          .where((c) => c.name == k)
+          .map((c) => c.labelFor(lang))
+          .firstOrNull ?? k)
+      .join(', ');
+
   Future<void> _submit(_ReturnData data) async {
     setState(() => _busy = true);
     try {
@@ -73,24 +82,23 @@ class _ReturnScreenState extends State<ReturnScreen> {
               size: 40,
               color: AppColors.teal),
           title: Text(outcome.complete
-              ? 'Return complete'
-              : 'Sent to staff review'),
+              ? context.l10n.returnComplete
+              : context.l10n.sentToReview),
           content: Text(outcome.complete
-              ? 'All components were confirmed. The loan is closed and the '
-                  'item is available again.'
-              : 'Components not confirmed: ${outcome.missing.join(', ')}.\n'
-                  '${outcome.charged.isEmpty ? 'All of them were reported as existing damage, so they will not be charged to you.' : 'A staff member will check the item and decide.'}'),
+              ? context.l10n.returnCompleteBody
+              : '${context.l10n.notConfirmed(_names(data, outcome.missing, context.lang))}\n'
+                  '${outcome.charged.isEmpty ? context.l10n.allReportedNote : context.l10n.staffWillDecide}'),
           actions: [
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Close'),
+              child: Text(context.l10n.close),
             ),
           ],
         ),
       );
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
-      if (mounted) showMessage(context, friendlyError(e), error: true);
+      if (mounted) showMessage(context, friendlyError(context, e), error: true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -102,8 +110,9 @@ class _ReturnScreenState extends State<ReturnScreen> {
       backgroundColor: AppColors.ink,
       appBar: AppBar(
         foregroundColor: Colors.white,
-        title: const Text('AI return check',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+        title: Text(context.l10n.aiReturnTitle,
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.w800)),
       ),
       body: FutureBuilder<_ReturnData>(
         future: _data,
@@ -111,7 +120,7 @@ class _ReturnScreenState extends State<ReturnScreen> {
           if (snapshot.hasError) {
             return EmptyState(
                 icon: Icons.error_outline_rounded,
-                message: friendlyError(snapshot.error!));
+                message: friendlyError(context, snapshot.error!));
           }
           if (!snapshot.hasData) {
             return const Padding(
@@ -133,29 +142,31 @@ class _ReturnScreenState extends State<ReturnScreen> {
 
   Widget _body(BuildContext context, _ReturnData data) {
     final loan = widget.loan;
+    final l = context.l10n;
+    final lang = context.lang;
     final comps = data.item.components;
     final found = comps.where((c) => _confirmed.contains(c.name)).length;
     final total = comps.length;
     final all = found == total;
     final title = all
-        ? 'All set'
+        ? l.scoreAllSet
         : found / (total == 0 ? 1 : total) >= 0.75
-            ? 'Almost there'
-            : 'Items missing';
+            ? l.scoreAlmost
+            : l.scoreMissing;
     final overdue = LoanRules.isOverdue(loan.dueAt, DateTime.now());
 
     return ListView(
-      padding: EdgeInsets.fromLTRB(
+      padding: EdgeInsetsDirectional.fromSTEB(
           20, 4, 20, MediaQuery.paddingOf(context).bottom + 24),
       children: [
-        Text('${loan.itemName} · ${loan.itemCode}',
+        Text('${loan.titleFor(lang)} · ${loan.itemCode}',
             style: const TextStyle(
                 color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
         const SizedBox(height: 2),
         Text(
-            'Borrowed ${formatDateTime(loan.borrowedAt)} · '
-            'due ${formatDateTime(loan.dueAt)}'
-            '${overdue ? ' · overdue' : ''}',
+            l.borrowedDue(formatDateTime(loan.borrowedAt, lang),
+                    formatDateTime(loan.dueAt, lang)) +
+                (overdue ? ' · ${l.overdueNote}' : ''),
             style: const TextStyle(
                 color: AppColors.aiMuted,
                 fontWeight: FontWeight.w600,
@@ -170,10 +181,11 @@ class _ReturnScreenState extends State<ReturnScreen> {
           clipBehavior: Clip.antiAlias,
           child: CustomPaint(
             painter: _DetectionPainter([
-              for (final c in comps) (c.name, _state(data, c.name)),
-            ]),
+              for (final c in comps)
+                (c.labelFor(lang), _state(data, c.name)),
+            ], l.boxMissing, context.isRtl ? TextDirection.rtl : TextDirection.ltr),
             child: Align(
-              alignment: Alignment.topLeft,
+              alignment: AlignmentDirectional.topStart,
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Container(
@@ -183,8 +195,8 @@ class _ReturnScreenState extends State<ReturnScreen> {
                     color: Colors.black.withValues(alpha: 0.35),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Text('Manual check · photo detection coming soon',
-                      style: TextStyle(
+                  child: Text(l.manualCheckBadge,
+                      style: const TextStyle(
                           color: Colors.white,
                           fontSize: 11,
                           fontWeight: FontWeight.w700)),
@@ -216,8 +228,8 @@ class _ReturnScreenState extends State<ReturnScreen> {
                                 fontSize: 22, fontWeight: FontWeight.w800)),
                         Text(
                             all
-                                ? 'Every component is confirmed.'
-                                : 'Tick each component you are returning.',
+                                ? l.allConfirmed
+                                : l.tickEach,
                             style: const TextStyle(
                                 color: AppColors.muted,
                                 fontWeight: FontWeight.w600,
@@ -230,7 +242,7 @@ class _ReturnScreenState extends State<ReturnScreen> {
               const SizedBox(height: 12),
               for (final c in comps)
                 _ComponentRow(
-                  name: '${c.name} × ${c.quantity}',
+                  name: '${c.labelFor(lang)} × ${c.quantity}',
                   state: _state(data, c.name),
                   enabled: !_busy,
                   onTap: () => setState(() {
@@ -244,16 +256,15 @@ class _ReturnScreenState extends State<ReturnScreen> {
                   color: AppColors.sand.withValues(alpha: 0.45),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Row(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.info_outline_rounded, size: 20),
-                    SizedBox(width: 10),
+                    const Icon(Icons.info_outline_rounded, size: 20),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Anything you reported as existing damage within the '
-                        '24-hour window is not charged to you.',
-                        style: TextStyle(
+                        l.graceInfo,
+                        style: const TextStyle(
                             fontWeight: FontWeight.w600, fontSize: 13, height: 1.35),
                       ),
                     ),
@@ -274,14 +285,14 @@ class _ReturnScreenState extends State<ReturnScreen> {
                   side: const BorderSide(color: AppColors.aiMuted),
                 ),
                 onPressed: _busy ? null : () => setState(_confirmed.clear),
-                child: const Text('Reset checks'),
+                child: Text(l.resetChecks),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               flex: 2,
               child: PrimaryCtaButton(
-                label: all ? 'Confirm return' : 'Report & return',
+                label: all ? l.confirmReturn : l.reportAndReturn,
                 icon: Icons.assignment_return_outlined,
                 busy: _busy,
                 onPressed: () => _submit(data),
@@ -316,14 +327,15 @@ class _ComponentRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final (label, color) = switch (state) {
-      _Box.ok => ('OK', AppColors.available),
-      _Box.check => ('Needs check', AppColors.lowStock),
-      _Box.missing => ('Missing', AppColors.unavailable),
+      _Box.ok => (l.boxOk, AppColors.available),
+      _Box.check => (l.boxNeedsCheck, AppColors.lowStock),
+      _Box.missing => (l.boxMissing, AppColors.unavailable),
     };
     return Semantics(
       button: true,
-      label: '$name, $label. Tap to change.',
+      label: l.tapToChange(name, label),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: enabled ? onTap : null,
@@ -400,9 +412,11 @@ class _RingPainter extends CustomPainter {
 
 /// Draws one detection box per component on the preview card.
 class _DetectionPainter extends CustomPainter {
-  _DetectionPainter(this.boxes);
+  _DetectionPainter(this.boxes, this.missingText, this.textDirection);
 
   final List<(String, _Box)> boxes;
+  final String missingText;
+  final TextDirection textDirection;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -450,7 +464,7 @@ class _DetectionPainter extends CustomPainter {
       canvas.drawRRect(
           rrect, Paint()..color = color.withValues(alpha: 0.10));
 
-      final text = state == _Box.missing ? 'Missing' : label;
+      final text = state == _Box.missing ? missingText : label;
       final tp = TextPainter(
         text: TextSpan(
           text: text,
@@ -461,7 +475,9 @@ class _DetectionPainter extends CustomPainter {
         ),
         maxLines: 1,
         ellipsis: '…',
-        textDirection: TextDirection.ltr,
+        // The preview geometry is not mirrored (it stands for a photo); only
+        // the label text follows the language.
+        textDirection: textDirection,
       )..layout(maxWidth: math.max(10, cellW - 16));
       final tag = Rect.fromLTWH(
           rect.left, rect.top - 2, tp.width + 12, tp.height + 6);

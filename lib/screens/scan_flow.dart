@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app/services.dart';
 import '../domain/loan_rules.dart';
+import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/loan.dart';
 import '../widgets/messages.dart';
@@ -27,7 +28,7 @@ Future<void> routeScannedCode(
     final item = await Services.items.findByCode(code);
     if (!context.mounted) return;
     if (item == null) {
-      showMessage(context, 'The code $code is not recognised.', error: true);
+      showMessage(context, context.l10n.codeNotRecognised(code), error: true);
       return;
     }
     final loans = await Services.loans.watchMyLoans(user.uid).first;
@@ -40,6 +41,6 @@ Future<void> routeScannedCode(
         : BorrowConfirmScreen(user: user, item: item);
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => next));
   } catch (e) {
-    if (context.mounted) showMessage(context, friendlyError(e), error: true);
+    if (context.mounted) showMessage(context, friendlyError(context, e), error: true);
   }
 }

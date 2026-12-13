@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
 import '../widgets/primary_cta_button.dart';
@@ -36,10 +37,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
       await Services.auth.saveProfile(
         uid: widget.uid,
         fullName: _name.text,
-        studentNo: _studentNo.text,
+        studentNo: westernDigits(_studentNo.text),
+        language: Services.locale.code,
       );
     } catch (e) {
-      if (mounted) showMessage(context, friendlyError(e), error: true);
+      if (mounted) showMessage(context, friendlyError(context, e), error: true);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -47,36 +49,41 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Welcome to LabAI Tracker')),
+      appBar: AppBar(title: Text(l.welcomeTitle)),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Text('Before your first loan, fill in your details.',
-                style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600)),
+            Text(l.fillDetails,
+                style: const TextStyle(
+                    color: AppColors.muted, fontWeight: FontWeight.w600)),
             const SizedBox(height: 20),
             TextFormField(
               controller: _name,
-              decoration: const InputDecoration(labelText: 'Full name'),
+              decoration: InputDecoration(labelText: l.fullName),
               textInputAction: TextInputAction.next,
               validator: (v) => (v == null || v.trim().length < 2)
-                  ? 'Enter your full name'
+                  ? l.enterFullName
                   : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _studentNo,
-              decoration: const InputDecoration(labelText: 'Student number'),
+              decoration: InputDecoration(labelText: l.studentNumber),
+              textDirection: TextDirection.ltr,
+              textAlign: TextAlign.start,
               keyboardType: TextInputType.number,
-              validator: (v) => RegExp(r'^\d{6,9}$').hasMatch(v?.trim() ?? '')
-                  ? null
-                  : 'A student number has 6 to 9 digits',
+              validator: (v) =>
+                  RegExp(r'^[0-9]{6,9}$').hasMatch(westernDigits(v?.trim() ?? ''))
+                      ? null
+                      : l.studentNoInvalid,
             ),
             const SizedBox(height: 24),
             PrimaryCtaButton(
-              label: 'Save and continue',
+              label: l.saveContinue,
               icon: Icons.arrow_forward_rounded,
               busy: _saving,
               onPressed: _save,

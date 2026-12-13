@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+
 import '../theme/app_colors.dart';
 
 /// Floating dark navigation bar with a raised coral QR-scan button in the
@@ -45,33 +47,33 @@ class BottomNavBar extends StatelessWidget {
                   children: [
                     _Item(
                         icon: Icons.home_outlined,
-                        label: 'Home',
+                        label: context.l10n.navHome,
                         on: index == 0,
                         onTap: () => onSelect(0)),
                     _Item(
                         icon: Icons.grid_view_outlined,
-                        label: 'Catalog',
+                        label: context.l10n.navCatalog,
                         on: index == 1,
                         onTap: () => onSelect(1)),
                     const Expanded(child: SizedBox()),
                     _Item(
                         icon: Icons.assignment_outlined,
-                        label: 'My loans',
+                        label: context.l10n.navMyLoans,
                         on: index == 2,
                         onTap: () => onSelect(2)),
                     _Item(
                         icon: Icons.person_outline,
-                        label: 'Profile',
+                        label: context.l10n.navProfile,
                         on: index == 3,
                         onTap: () => onSelect(3)),
                   ],
                 ),
               ),
-              Positioned(
+              PositionedDirectional(
                 top: 0,
                 child: Semantics(
                   button: true,
-                  label: 'Scan QR code',
+                  label: context.l10n.scanQr,
                   child: Material(
                     color: AppColors.terracotta,
                     shape: const CircleBorder(

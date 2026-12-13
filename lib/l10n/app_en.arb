@@ -1,0 +1,431 @@
+{
+  "@@locale": "en",
+  "appTitle": "LabAI Tracker",
+  "close": "Close",
+  "cancel": "Cancel",
+  "continueAction": "Continue",
+  "tryAgain": "Try again",
+  "back": "Back",
+  "clearSearch": "Clear search",
+  "errPermission": "Permission denied. Check the Firestore security rules.",
+  "errNetwork": "No connection to the server. Check your internet and try again.",
+  "errGeneric": "Something went wrong. Please try again in a moment.",
+  "errItemNotFound": "This item was not found in the system.",
+  "errItemOnLoan": "This item is on loan right now.",
+  "errLoanNotFound": "Loan not found.",
+  "errLoanReturned": "This loan was already returned.",
+  "errReportWindowClosed": "The 24-hour reporting window has closed. Please contact the lab staff.",
+  "errAlreadyReported": "A report for this component was already sent for this loan.",
+  "errNotAvailable": "This item is not available right now. Its status: {status}.",
+  "@errNotAvailable": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "errNeedsApproval": "This item needs staff approval. Borrowing with approval arrives in the next sprint, for now please ask the lab staff.",
+  "errMaxLoans": "You reached the maximum of {max} active loans. Return an item before borrowing a new one.",
+  "@errMaxLoans": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "statusAvailable": "Available",
+  "statusBorrowed": "Borrowed",
+  "statusInReview": "In review",
+  "statusBroken": "Broken",
+  "loanActive": "Active",
+  "loanInReview": "In staff review",
+  "loanReturned": "Returned",
+  "loanReserved": "Reserved",
+  "catalogEmpty": "The catalog is empty. Debug builds fill it with sample equipment on the first run.",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "hiUser": "Hi, {name}",
+  "@hiUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHintLoading": "Search items: laptops, Pi, sensors…",
+  "searchHint": "Search {count} items: laptops, Pi, sensors…",
+  "@searchHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noNotifications": "No new notifications.",
+  "notifications": "Notifications",
+  "categoriesTitle": "Categories",
+  "laptopsAvailable": "Laptops available",
+  "seeAll": "See all {models}",
+  "@seeAll": {
+    "placeholders": {
+      "models": {
+        "type": "String"
+      }
+    }
+  },
+  "kitsBoards": "Kits & boards",
+  "statAvailableNow": "Available now",
+  "statLabBranches": "Lab branches",
+  "statYourLoans": "Your loans",
+  "modelsCount": "{count, plural, =1{1 model} other{{count} models}}",
+  "@modelsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitsCount": "{count, plural, =1{1 unit} other{{count} units}}",
+  "@unitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursCount": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@hoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesCount": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@minutesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "freeNowCount": "{count} free now",
+  "@freeNowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogTitle": "Catalog",
+  "loadingTitle": "Loading…",
+  "searchByHint": "Search by name, spec or tag",
+  "filterAll": "All",
+  "filterFreeNow": "Free now",
+  "filterMacos": "macOS",
+  "filterWindows": "Windows",
+  "filterLinux": "Linux",
+  "noMatches": "No models match your search or filters.",
+  "clearFilters": "Clear filters",
+  "freeOf": "{free} of {total} free",
+  "@freeOf": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ofTotalFree": "of {total} free",
+  "@ofTotalFree": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseConfig": "Choose configuration",
+  "pickupTitle": "Where to pick it up",
+  "branchFree": "{count} free",
+  "@branchFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noUnitsConfig": "No units of this configuration yet.",
+  "inTheBox": "In the box · checked by AI on return",
+  "similarModels": "Similar models",
+  "loanPeriod": "Loan period {duration}",
+  "@loanPeriod": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "scanToBorrow": "Scan QR to borrow",
+  "scanQr": "Scan QR code",
+  "modelNotFound": "Model not found.",
+  "defaultConfigName": "Standard",
+  "navHome": "Home",
+  "navCatalog": "Catalog",
+  "navMyLoans": "My loans",
+  "navProfile": "Profile",
+  "statActive": "Active",
+  "statReadyPickup": "Ready to pick up",
+  "statReturnedOnTime": "Returned on time",
+  "activeLoansHeading": "Active loans ({count})",
+  "@activeLoansHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reservedHeading": "Reserved ({count})",
+  "@reservedHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyHeading": "History ({count})",
+  "@historyHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noActiveLoans": "No active loans.",
+  "noLoansYet": "No loans yet. Start from the catalog or scan an item code.",
+  "overdue": "Overdue",
+  "dueToday": "Due today",
+  "timeLeft": "{duration} left",
+  "@timeLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "inTime": "in {duration}",
+  "@inTime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueBy": "{duration} overdue",
+  "@overdueBy": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "returnBy": "Return by {date}, {remaining}",
+  "@returnBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "startAiReturn": "Start AI return check",
+  "returnItem": "Return item",
+  "reportDamageAction": "Report existing damage",
+  "reportWindowClosedNote": "The 24-hour window for reporting existing damage has closed.",
+  "pickUpAt": "Pick up at {branch}",
+  "@pickUpAt": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "heldUntil": "held until {date}",
+  "@heldUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "borrowedOn": "Borrowed {date}",
+  "@borrowedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "returnedOn": "Returned {date}",
+  "@returnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missingList": "Missing: {list}",
+  "@missingList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Code {code}",
+  "@codeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "studentNo": "Student no. {no}",
+  "@studentNo": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "yourActivity": "Your activity",
+  "returnedStat": "Returned",
+  "aboutApp": "LabAI Tracker · Kinneret Academic College. Borrow with a QR scan, return with a photo check.",
+  "languageRow": "Language",
+  "chooseLanguage": "Choose your language",
+  "aiReturnTitle": "AI return check",
+  "borrowedDue": "Borrowed {borrowed} · due {due}",
+  "@borrowedDue": {
+    "placeholders": {
+      "borrowed": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueNote": "overdue",
+  "manualCheckBadge": "Manual check · photo detection coming soon",
+  "scoreAllSet": "All set",
+  "scoreAlmost": "Almost there",
+  "scoreMissing": "Items missing",
+  "tickEach": "Tick each component you are returning.",
+  "allConfirmed": "Every component is confirmed.",
+  "boxOk": "OK",
+  "boxNeedsCheck": "Needs check",
+  "boxMissing": "Missing",
+  "tapToChange": "{name}, {state}. Tap to change.",
+  "@tapToChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "graceInfo": "Anything you reported as existing damage within the 24-hour window is not charged to you.",
+  "resetChecks": "Reset checks",
+  "confirmReturn": "Confirm return",
+  "reportAndReturn": "Report & return",
+  "returnComplete": "Return complete",
+  "sentToReview": "Sent to staff review",
+  "returnCompleteBody": "All components were confirmed. The loan is closed and the item is available again.",
+  "notConfirmed": "Components not confirmed: {list}.",
+  "@notConfirmed": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "allReportedNote": "All of them were reported as existing damage, so they will not be charged to you.",
+  "staffWillDecide": "A staff member will check the item and decide.",
+  "confirmLoanTitle": "Confirm loan",
+  "returnByLabel": "Return by: {date}",
+  "@returnByLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checkIncludes": "Before you confirm, check that the item includes:",
+  "loanRecorded": "Loan recorded",
+  "loanRecordedBody": "{name}, code {code}.\nReturn by {due}.\nFound a missing or damaged component? Report it in My loans within 24 hours from now.",
+  "@loanRecordedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "canReportUntil": "You can report until {date}.",
+  "@canReportUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "componentLabel": "Component",
+  "chooseComponent": "Choose a component",
+  "whatFound": "What did you find?",
+  "whatFoundHint": "For example: one sensor is missing, the cable is torn",
+  "describeProblem": "Describe the problem, at least 5 characters",
+  "sendReport": "Send report",
+  "reportSaved": "Report saved. This component will not be charged to you on return.",
+  "itemNotFound": "Item not found.",
+  "scanCodeTitle": "Scan code",
+  "enterCodeTitle": "Enter item code",
+  "itemCodeLabel": "Item code",
+  "itemCodeHint": "For example A-03",
+  "pointCamera": "Point the camera at the code on the item",
+  "enterManually": "Enter code manually",
+  "codeNotRecognised": "The code {code} is not recognised.",
+  "@codeNotRecognised": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "Welcome to LabAI Tracker",
+  "fillDetails": "Before your first loan, fill in your details.",
+  "fullName": "Full name",
+  "enterFullName": "Enter your full name",
+  "studentNumber": "Student number",
+  "studentNoInvalid": "A student number has 6 to 9 digits",
+  "saveContinue": "Save and continue",
+  "moreActivity": "Active loans"
+}

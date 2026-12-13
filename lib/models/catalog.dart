@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'localized_text.dart';
+
 /// Catalog data model: category -> many models -> many physical units.
 /// Firestore collections: `categories`, `models`, `units`, `branches`.
 /// Availability ("6 of 8 free") is always computed from the units.
@@ -33,7 +35,7 @@ class EquipmentCategory {
   });
 
   final String id;
-  final String name;
+  final LText name;
   final String iconKey;
 
   /// Icon and illustration colour.
@@ -47,7 +49,7 @@ class EquipmentCategory {
     final d = doc.data() ?? const <String, dynamic>{};
     return EquipmentCategory(
       id: doc.id,
-      name: d['name'] as String? ?? doc.id,
+      name: LText.fromRaw(d['name']),
       iconKey: d['iconKey'] as String? ?? 'board',
       colorHex: d['colorHex'] as String? ?? '#246C67',
       tintHex: d['tintHex'] as String?,
@@ -56,7 +58,7 @@ class EquipmentCategory {
   }
 
   Map<String, dynamic> toMap() => {
-        'name': name,
+        'name': name.toMap(),
         'iconKey': iconKey,
         'colorHex': colorHex,
         'tintHex': tintHex,
@@ -97,33 +99,33 @@ class EquipmentModel {
   final String categoryId;
   final String name;
   final String specs;
-  final List<String> tags;
+  final List<LText> tags;
 
   /// "win", "mac", "linux" or empty for non-computers.
   final String os;
   final List<ModelConfiguration> configurations;
 
   /// What the box should contain; used by the return check.
-  final List<String> boxContents;
+  final List<LText> boxContents;
   final String? imageUrl;
   final int order;
 
   factory EquipmentModel.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? const <String, dynamic>{};
-    List<String> strings(Object? v) =>
-        (v as List?)?.map((e) => e.toString()).toList() ?? const [];
+    List<LText> texts(Object? v) =>
+        (v as List?)?.map(LText.fromRaw).toList() ?? const [];
     return EquipmentModel(
       id: doc.id,
       categoryId: d['categoryId'] as String? ?? '',
       name: d['name'] as String? ?? doc.id,
       specs: d['specs'] as String? ?? '',
-      tags: strings(d['tags']),
+      tags: texts(d['tags']),
       os: d['os'] as String? ?? '',
       configurations: ((d['configurations'] as List?) ?? const [])
           .map((e) =>
               ModelConfiguration.fromMap(Map<String, dynamic>.from(e as Map)))
           .toList(),
-      boxContents: strings(d['boxContents']),
+      boxContents: texts(d['boxContents']),
       imageUrl: d['imageUrl'] as String?,
       order: (d['order'] as num?)?.toInt() ?? 0,
     );
@@ -133,10 +135,10 @@ class EquipmentModel {
         'categoryId': categoryId,
         'name': name,
         'specs': specs,
-        'tags': tags,
+        'tags': tags.map((t) => t.toMap()).toList(),
         'os': os,
         'configurations': configurations.map((c) => c.toMap()).toList(),
-        'boxContents': boxContents,
+        'boxContents': boxContents.map((t) => t.toMap()).toList(),
         'imageUrl': imageUrl,
         'order': order,
       };
@@ -191,22 +193,25 @@ class Branch {
   });
 
   final String id;
-  final String name;
-  final String hours;
-  final String location;
+  final LText name;
+  final LText hours;
+  final LText location;
 
   factory Branch.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? const <String, dynamic>{};
     return Branch(
       id: doc.id,
-      name: d['name'] as String? ?? doc.id,
-      hours: d['hours'] as String? ?? '',
-      location: d['location'] as String? ?? '',
+      name: LText.fromRaw(d['name']),
+      hours: LText.fromRaw(d['hours']),
+      location: LText.fromRaw(d['location']),
     );
   }
 
-  Map<String, dynamic> toMap() =>
-      {'name': name, 'hours': hours, 'location': location};
+  Map<String, dynamic> toMap() => {
+        'name': name.toMap(),
+        'hours': hours.toMap(),
+        'location': location.toMap(),
+      };
 }
 
 /// An immutable snapshot of the whole catalog with computed availability.

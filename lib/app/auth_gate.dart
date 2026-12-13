@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../data/catalog_seed.dart';
 import '../data/seed_data.dart';
+import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../screens/home_shell.dart';
 import '../screens/profile_setup_screen.dart';
@@ -47,8 +48,8 @@ class _AuthGateState extends State<AuthGate> {
           return Scaffold(
             body: EmptyState(
               icon: Icons.cloud_off_outlined,
-              message: friendlyError(snapshot.error!),
-              actionLabel: 'Try again',
+              message: friendlyError(context, snapshot.error!),
+              actionLabel: context.l10n.tryAgain,
               onAction: () => setState(() => _bootstrap = _start()),
             ),
           );
@@ -69,6 +70,13 @@ class _AuthGateState extends State<AuthGate> {
             }
             final user = profile.data;
             if (user == null) return ProfileSetupScreen(uid: uid);
+            // Keep the profile's language in step with the device choice.
+            Services.locale.attachProfile(
+                (code) => Services.auth.saveLanguage(uid, code));
+            if (user.language != Services.locale.code) {
+              WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => Services.locale.syncRemote());
+            }
             return HomeShell(user: user);
           },
         );

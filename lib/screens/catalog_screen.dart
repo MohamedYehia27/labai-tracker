@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/catalog.dart';
+import '../models/localized_text.dart';
 import '../theme/app_colors.dart';
 import '../widgets/catalog_builder.dart';
 import '../widgets/equipment_card.dart';
@@ -32,8 +34,8 @@ class CatalogScreen extends StatefulWidget {
 }
 
 class _CatalogScreenState extends State<CatalogScreen> {
-  static const _all = 'All';
-  static const _freeNow = 'Free now';
+  static const _all = 'all';
+  static const _freeNow = 'free';
 
   final _search = TextEditingController();
   String _filter = _all;
@@ -45,33 +47,56 @@ class _CatalogScreenState extends State<CatalogScreen> {
     super.dispose();
   }
 
-  List<String> _options(Catalog catalog) {
+  /// Filter chips. Keys are stable (not translated); labels follow the language.
+  List<FilterOption> _options(Catalog catalog) {
+    final l = context.l10n;
+    final lang = context.lang;
+    final all = FilterOption(_all, l.filterAll);
+    final free = FilterOption(_freeNow, l.filterFreeNow);
     if (widget.categoryId == null) {
-      return [_all, ...catalog.categories.map((c) => c.name), _freeNow];
+      return [
+        all,
+        for (final c in catalog.categories)
+          FilterOption('cat:${c.id}', c.name.of(lang)),
+        free,
+      ];
     }
+    final models = catalog.modelsOf(widget.categoryId!);
     if (widget.categoryId == 'laptops') {
-      return [_all, 'AI / GPU', 'macOS', 'Windows', 'Linux', _freeNow];
+      final gpu = models
+          .expand((m) => m.tags)
+          .where((t) => t.en == 'AI / GPU')
+          .firstOrNull;
+      return [
+        all,
+        FilterOption('tag:AI / GPU', gpu?.of(lang) ?? 'AI / GPU'),
+        FilterOption('os:mac', l.filterMacos),
+        FilterOption('os:win', l.filterWindows),
+        FilterOption('os:linux', l.filterLinux),
+        free,
+      ];
     }
-    final tags = <String>{
-      for (final m in catalog.modelsOf(widget.categoryId!)) ...m.tags,
+    final tags = <String, LText>{
+      for (final m in models)
+        for (final t in m.tags) t.en: t,
     };
-    return [_all, ...tags.take(4), _freeNow];
+    return [
+      all,
+      for (final t in tags.values.take(4))
+        FilterOption('tag:${t.en}', t.of(lang)),
+      free,
+    ];
   }
 
   bool _matchesFilter(Catalog catalog, EquipmentModel m) {
-    switch (_filter) {
-      case _all:
-        return true;
-      case 'macOS':
-        return m.os == 'mac';
-      case 'Windows':
-        return m.os == 'win';
-      case 'Linux':
-        return m.os == 'linux';
-      default:
-        if (m.tags.contains(_filter)) return true;
-        return catalog.category(m.categoryId)?.name == _filter;
+    if (_filter == _all) return true;
+    if (_filter.startsWith('os:')) return m.os == _filter.substring(3);
+    if (_filter.startsWith('tag:')) {
+      final tag = _filter.substring(4);
+      return m.tags.any((t) => t.en == tag);
     }
+    if (_filter.startsWith('cat:')) return m.categoryId == _filter.substring(4);
+    return true;
   }
 
   List<EquipmentModel> _visible(Catalog catalog) {
@@ -79,13 +104,16 @@ class _CatalogScreenState extends State<CatalogScreen> {
         ? catalog.models
         : catalog.modelsOf(widget.categoryId!);
     final q = _search.text.trim().toLowerCase();
+    final lang = context.lang;
     return base.where((m) {
       if (!_matchesFilter(catalog, m)) return false;
       if (_freeOnly && catalog.free(m.id) == 0) return false;
       if (q.isEmpty) return true;
       return m.name.toLowerCase().contains(q) ||
           m.specs.toLowerCase().contains(q) ||
-          m.tags.any((t) => t.toLowerCase().contains(q));
+          m.tags.any((t) =>
+              t.of(lang).toLowerCase().contains(q) ||
+              t.en.toLowerCase().contains(q));
     }).toList();
   }
 
@@ -109,9 +137,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
       bottom: false,
       child: CatalogBuilder(
         loading: _page(
-          title: widget.categoryId == null ? 'Catalog' : 'Loading…',
+          title: widget.categoryId == null
+              ? context.l10n.catalogTitle
+              : context.l10n.loadingTitle,
           subtitle: '',
-          chips: const [_all],
+          chips: [FilterOption(_all, context.l10n.filterAll)],
           body: const SkeletonList(count: 6),
         ),
         builder: (context, catalog) {
@@ -125,16 +155,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
           final free = scope.fold(0, (n, m) => n + catalog.free(m.id));
           final visible = _visible(catalog);
           return _page(
-            title: category?.name ?? 'Catalog',
-            subtitle: '${scope.length} models · $units units · $free free now',
+            title: category?.name.of(context.lang) ?? context.l10n.catalogTitle,
+            subtitle:
+                '${context.l10n.modelsCount(scope.length)} · ${context.l10n.unitsCount(units)} · ${context.l10n.freeNowCount(free)}',
             chips: _options(catalog),
             body: visible.isEmpty
                 ? Padding(
-                    padding: const EdgeInsets.only(top: 40),
+                    padding: const EdgeInsetsDirectional.only(top: 40),
                     child: EmptyState(
                       icon: Icons.search_off_rounded,
-                      message: 'No models match your search or filters.',
-                      actionLabel: 'Clear filters',
+                      message: context.l10n.noMatches,
+                      actionLabel: context.l10n.clearFilters,
                       onAction: _clear,
                     ),
                   )
@@ -166,14 +197,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
   Widget _page({
     required String title,
     required String subtitle,
-    required List<String> chips,
+    required List<FilterOption> chips,
     required Widget body,
   }) {
     final selected = {_filter, if (_freeOnly) _freeNow};
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: ListView(
-        padding: EdgeInsets.only(bottom: widget.embedded ? 130 : 32),
+        padding: EdgeInsetsDirectional.only(bottom: widget.embedded ? 130 : 32),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -186,9 +217,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     child: InkWell(
                       customBorder: const CircleBorder(),
                       onTap: () => Navigator.of(context).maybePop(),
-                      child: const Tooltip(
-                        message: 'Back',
-                        child: SizedBox.square(
+                      child: Tooltip(
+                        message: context.l10n.back,
+                        child: const SizedBox.square(
                           dimension: 48,
                           child: Icon(Icons.arrow_back_rounded),
                         ),
@@ -223,12 +254,12 @@ class _CatalogScreenState extends State<CatalogScreen> {
               onChanged: (_) => setState(() {}),
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Search by name, spec or tag',
+                hintText: context.l10n.searchByHint,
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _search.text.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Clear search',
+                        tooltip: context.l10n.clearSearch,
                         icon: const Icon(Icons.close_rounded),
                         onPressed: () => setState(_search.clear),
                       ),

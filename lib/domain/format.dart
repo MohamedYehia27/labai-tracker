@@ -1,19 +1,26 @@
-/// Date formatting without extra packages: "27 Nov · 16:00".
-String formatDateTime(DateTime d) {
-  const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-  ];
-  String two(int n) => n.toString().padLeft(2, '0');
-  return '${d.day} ${months[d.month - 1]} · ${two(d.hour)}:${two(d.minute)}';
+import 'package:intl/intl.dart';
+
+import '../l10n/l10n.dart';
+
+/// "27 Nov · 16:00" in the given language, always with digits 0-9.
+String formatDateTime(DateTime d, String lang) {
+  final date = DateFormat('d MMM', lang).format(d);
+  final time = DateFormat('HH:mm', lang).format(d);
+  return westernDigits('$date · $time');
 }
 
-/// "in 5 hours" / "3 hours overdue".
-String formatRemaining(DateTime dueAt, DateTime now) {
+/// Translated length of time, such as "5 hours" or "30 minutes".
+String formatDuration(AppLocalizations l, Duration d) {
+  if (d.inDays >= 1 && d.inHours % 24 == 0) return l.daysCount(d.inDays);
+  if (d.inHours >= 1) return l.hoursCount(d.inHours);
+  return l.minutesCount(d.inMinutes);
+}
+
+/// "in 5 hours" / "3 hours overdue", translated.
+String formatRemaining(AppLocalizations l, DateTime dueAt, DateTime now) {
   final diff = dueAt.difference(now);
-  final hours = diff.inHours.abs();
-  final minutes = diff.inMinutes.abs();
-  String unit(int n, String word) => '$n $word${n == 1 ? '' : 's'}';
-  final amount = hours >= 1 ? unit(hours, 'hour') : unit(minutes, 'minute');
-  return diff.isNegative ? '$amount overdue' : 'in $amount';
+  final amount = diff.inHours.abs() >= 1
+      ? l.hoursCount(diff.inHours.abs())
+      : l.minutesCount(diff.inMinutes.abs());
+  return diff.isNegative ? l.overdueBy(amount) : l.inTime(amount);
 }

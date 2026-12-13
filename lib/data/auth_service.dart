@@ -27,18 +27,32 @@ class AuthService {
       .collection('users')
       .doc(uid)
       .snapshots()
-      .map((doc) => doc.exists ? AppUser.fromDoc(doc) : null);
+      .map((doc) {
+        // A doc that only holds `language` is not a finished profile.
+        final named = (doc.data()?['fullName'] as String? ?? '').isNotEmpty;
+        return doc.exists && named ? AppUser.fromDoc(doc) : null;
+      });
 
   Future<void> saveProfile({
     required String uid,
     required String fullName,
     required String studentNo,
+    String? language,
   }) {
     return _db.collection('users').doc(uid).set({
       'fullName': fullName.trim(),
       'studentNo': studentNo.trim(),
       'role': 'student',
+      if (language != null) 'language': language,
       'createdAt': FieldValue.serverTimestamp(),
     });
+  }
+
+  /// Stores the chosen app language on the profile (creates the doc if needed).
+  Future<void> saveLanguage(String uid, String language) {
+    return _db
+        .collection('users')
+        .doc(uid)
+        .set({'language': language}, SetOptions(merge: true));
   }
 }

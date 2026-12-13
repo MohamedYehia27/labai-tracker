@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+import '../l10n/labels.dart';
 import '../models/enums.dart';
 import '../theme/app_colors.dart';
 import 'status_badge.dart';
@@ -18,6 +20,6 @@ class StatusChip extends StatelessWidget {
       ItemStatus.inReview => AppColors.onTint,
       ItemStatus.broken => AppColors.unavailable,
     };
-    return StatusBadge(label: status.label, color: color);
+    return StatusBadge(label: status.text(context.l10n), color: color);
   }
 }

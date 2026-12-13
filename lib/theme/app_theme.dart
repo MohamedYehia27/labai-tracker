@@ -3,7 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-/// Material 3 theme: Plus Jakarta Sans, violet primary, coral CTA.
+/// Material 3 theme, teal primary and terracotta call-to-action.
+/// Font per language: Plus Jakarta Sans (en), IBM Plex Sans Arabic (ar),
+/// Rubik (he).
 class AppTheme {
   AppTheme._();
 
@@ -12,7 +14,13 @@ class AppTheme {
   static const double chipRadius = 12;
   static const double headerRadius = 32;
 
-  static ThemeData light() {
+  static TextTheme _fontFor(String lang, TextTheme base) => switch (lang) {
+        'ar' => GoogleFonts.ibmPlexSansArabicTextTheme(base),
+        'he' => GoogleFonts.rubikTextTheme(base),
+        _ => GoogleFonts.plusJakartaSansTextTheme(base),
+      };
+
+  static ThemeData light([String lang = 'en']) {
     const scheme = ColorScheme(
       brightness: Brightness.light,
       primary: AppColors.teal,
@@ -41,8 +49,13 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.background,
     );
-    final text = GoogleFonts.plusJakartaSansTextTheme(base.textTheme)
-        .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink);
+    // Arabic and Hebrew glyphs are taller; a little more line height keeps
+    // accents and descenders from being clipped.
+    final text = _fontFor(lang, base.textTheme).apply(
+      bodyColor: AppColors.ink,
+      displayColor: AppColors.ink,
+      heightFactor: lang == 'en' ? 1.0 : 1.12,
+    );
 
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(

@@ -4,9 +4,18 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/catalog.dart';
 
+/// Where the catalog comes from. The app uses [CatalogRepository]; widget
+/// tests plug in a fixed catalog.
+abstract interface class CatalogSource {
+  Catalog? get latest;
+  Object? get lastError;
+  Stream<Catalog> watch();
+  Future<void> retry();
+}
+
 /// Live catalog: listens to categories, models, units and branches once and
 /// publishes a combined [Catalog] every time any of them changes.
-class CatalogRepository {
+class CatalogRepository implements CatalogSource {
   CatalogRepository({FirebaseFirestore? db})
       : _db = db ?? FirebaseFirestore.instance;
 
@@ -25,11 +34,14 @@ class CatalogRepository {
   Object? _lastError;
 
   /// The most recent catalog, so a new listener can paint immediately.
+  @override
   Catalog? get latest => _latest;
 
   /// The last stream error, if the listeners failed (e.g. permission denied).
+  @override
   Object? get lastError => _lastError;
 
+  @override
   Stream<Catalog> watch() {
     _start();
     return _controller.stream;
@@ -71,6 +83,7 @@ class CatalogRepository {
   }
 
   /// Restarts the listeners, e.g. after a permission error was fixed.
+  @override
   Future<void> retry() async {
     for (final s in _subs) {
       await s.cancel();

@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/catalog.dart';
+import '../models/localized_text.dart';
+import 'translations.dart';
 
 /// Debug-only sample catalog: categories, models, units and branches.
 /// Written once, when the `categories` collection is empty.
@@ -33,10 +35,11 @@ Future<void> seedCatalogIfEmpty(FirebaseFirestore db) async {
       categoryId: s.category,
       name: s.name,
       specs: s.specs,
-      tags: s.tags,
+      tags: s.tags.map(tr).toList(),
       os: s.os,
       configurations: s.configs,
-      boxContents: s.box.isEmpty ? _defaultBox(s.category) : s.box,
+      boxContents:
+          (s.box.isEmpty ? _defaultBox(s.category) : s.box).map(tr).toList(),
       order: order++,
     );
     put('models', s.id, model.toMap());
@@ -98,54 +101,48 @@ const _legacyUnits = <String, List<String>>{
   'rtx-4090-workstation': ['W-01'],
 };
 
-const _branches = <Branch>[
+LText _l(String en, String ar, String he) => LText({'en': en, 'ar': ar, 'he': he});
+
+final _branches = <Branch>[
   Branch(
     id: 'eng-lab',
-    name: 'Engineering lab · Bldg 3',
-    hours: 'Open until 18:00',
-    location: 'Building 3, ground floor',
+    name: _l('Engineering lab · Bldg 3', 'مختبر الهندسة · مبنى 3', 'מעבדת הנדסה · בניין 3'),
+    hours: _l('Open until 18:00', 'مفتوح حتى 18:00', 'פתוח עד 18:00'),
+    location: _l('Building 3, ground floor', 'المبنى 3، الطابق الأرضي', 'בניין 3, קומת קרקע'),
   ),
   Branch(
     id: 'library',
-    name: 'Library counter',
-    hours: 'Open until 20:00',
-    location: 'Main library, entrance hall',
+    name: _l('Library counter', 'كاونتر المكتبة', 'דלפק הספרייה'),
+    hours: _l('Open until 20:00', 'مفتوح حتى 20:00', 'פתוח עד 20:00'),
+    location: _l('Main library, entrance hall', 'المكتبة الرئيسية، قاعة المدخل', 'הספרייה המרכזית, אולם הכניסה'),
   ),
   Branch(
     id: 'cs-112',
-    name: 'CS building · Room 112',
-    hours: 'Open until 16:00',
-    location: 'CS building, first floor',
+    name: _l('CS building · Room 112', 'مبنى الحاسوب · غرفة 112', 'בניין מחשבים · חדר 112'),
+    hours: _l('Open until 16:00', 'مفتوح حتى 16:00', 'פתוח עד 16:00'),
+    location: _l('CS building, first floor', 'مبنى الحاسوب، الطابق الأول', 'בניין מחשבים, קומה ראשונה'),
   ),
 ];
 
-const _categories = <EquipmentCategory>[
+final _categories = <EquipmentCategory>[
   EquipmentCategory(
-      id: 'laptops', name: 'Laptops', iconKey: 'laptop', colorHex: '#246C67',
-      tintHex: '#E3F0EE', order: 0),
+      id: 'laptops', name: _l('Laptops', 'حواسيب محمولة', 'מחשבים ניידים'),
+      iconKey: 'laptop', colorHex: '#246C67', tintHex: '#E3F0EE', order: 0),
   EquipmentCategory(
-      id: 'workstations',
-      name: 'Workstations',
-      iconKey: 'desktop',
-      colorHex: '#3A6E80',
-      tintHex: '#E4EFF2',
-      order: 1),
+      id: 'workstations', name: _l('Workstations', 'محطات عمل', 'תחנות עבודה'),
+      iconKey: 'desktop', colorHex: '#3A6E80', tintHex: '#E4EFF2', order: 1),
   EquipmentCategory(
-      id: 'boards', name: 'Dev boards', iconKey: 'board', colorHex: '#4B6F2E',
-      tintHex: '#EAF2E2', order: 2),
+      id: 'boards', name: _l('Dev boards', 'لوحات تطوير', 'לוחות פיתוח'),
+      iconKey: 'board', colorHex: '#4B6F2E', tintHex: '#EAF2E2', order: 2),
   EquipmentCategory(
-      id: 'sensors', name: 'Sensors', iconKey: 'sensor', colorHex: '#A4573A',
-      tintHex: '#F7EAE3', order: 3),
+      id: 'sensors', name: _l('Sensors', 'حساسات', 'חיישנים'),
+      iconKey: 'sensor', colorHex: '#A4573A', tintHex: '#F7EAE3', order: 3),
   EquipmentCategory(
-      id: 'measurement',
-      name: 'Measurement',
-      iconKey: 'meter',
-      colorHex: '#935049',
-      tintHex: '#F4E9E8',
-      order: 4),
+      id: 'measurement', name: _l('Measurement', 'أجهزة قياس', 'מכשירי מדידה'),
+      iconKey: 'meter', colorHex: '#935049', tintHex: '#F4E9E8', order: 4),
   EquipmentCategory(
-      id: 'cables', name: 'Cables & power', iconKey: 'cable', colorHex: '#7A6125',
-      tintHex: '#F6EEDB', order: 5),
+      id: 'cables', name: _l('Cables & power', 'كابلات وطاقة', 'כבלים וחשמל'),
+      iconKey: 'cable', colorHex: '#7A6125', tintHex: '#F6EEDB', order: 5),
 ];
 
 class _Spec {

@@ -14,6 +14,9 @@ class ReturnOutcome {
   bool get complete => missing.isEmpty;
 }
 
+/// Why a borrow is refused. The UI turns each reason into a translated message.
+enum BorrowBlock { notAvailable, needsApproval, maxLoans }
+
 /// Business rules for borrowing and returning. Pure Dart, no Firebase,
 /// so every rule here is covered by unit tests.
 class LoanRules {
@@ -47,6 +50,18 @@ class LoanRules {
   }
 
   /// FR-6: returns why a borrow is refused, or null when it is allowed.
+  static BorrowBlock? borrowBlock({
+    required ItemStatus status,
+    required bool needsApproval,
+    required int activeLoans,
+  }) {
+    if (status != ItemStatus.available) return BorrowBlock.notAvailable;
+    if (needsApproval) return BorrowBlock.needsApproval;
+    if (activeLoans >= maxActiveLoans) return BorrowBlock.maxLoans;
+    return null;
+  }
+
+  /// English text of [borrowBlock] (for logs and tests; the UI uses ARB texts).
   static String? borrowBlockReason({
     required ItemStatus status,
     required bool needsApproval,

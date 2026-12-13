@@ -8,14 +8,32 @@ import '../models/item.dart';
 import '../models/item_component.dart';
 import '../models/loan.dart';
 
-/// A rule violation that the UI shows to the student as is.
-class LoanException implements Exception {
-  LoanException(this.message);
+/// Rule violations the UI shows to the student, in the chosen language.
+enum LoanError {
+  itemNotFound,
+  itemOnLoan,
+  loanNotFound,
+  loanReturned,
+  reportWindowClosed,
+  alreadyReported,
+  notAvailable,
+  needsApproval,
+  maxLoans,
+}
 
+class LoanException implements Exception {
+  LoanException(this.error, {this.status, this.message = ''});
+
+  final LoanError error;
+
+  /// Item status, for [LoanError.notAvailable].
+  final ItemStatus? status;
+
+  /// English text, for logs only.
   final String message;
 
   @override
-  String toString() => message;
+  String toString() => message.isEmpty ? error.name : message;
 }
 
 class LoanRepository {
@@ -67,12 +85,21 @@ class LoanRepository {
   /// cannot both borrow it (NFR-12).
   Future<Loan> borrow({required Item item, required AppUser user}) async {
     final activeLoans = await countActive(user.uid);
-    final reason = LoanRules.borrowBlockReason(
+    final block = LoanRules.borrowBlock(
       status: item.status,
       needsApproval: item.needsApproval,
       activeLoans: activeLoans,
     );
-    if (reason != null) throw LoanException(reason);
+    if (block != null) {
+      throw LoanException(
+        switch (block) {
+          BorrowBlock.notAvailable => LoanError.notAvailable,
+          BorrowBlock.needsApproval => LoanError.needsApproval,
+          BorrowBlock.maxLoans => LoanError.maxLoans,
+        },
+        status: item.status,
+      );
+    }
 
     final loanRef = _loans.doc();
     final syncUnit = await _hasUnit(item.id);
@@ -81,15 +108,16 @@ class LoanRepository {
 
     await _db.runTransaction((tx) async {
       final snapshot = await tx.get(_item(item.id));
-      if (!snapshot.exists) throw LoanException('This item was not found in the system.');
+      if (!snapshot.exists) throw LoanException(LoanError.itemNotFound);
       final fresh = Item.fromDoc(snapshot);
       if (fresh.status != ItemStatus.available) {
-        throw LoanException('This item is on loan right now.');
+        throw LoanException(LoanError.itemOnLoan);
       }
       tx.set(loanRef, {
         'itemId': item.id,
         'itemCode': item.code,
         'itemName': item.name,
+        if (!item.nameI18n.isEmpty) 'itemNameI18n': item.nameI18n.toMap(),
         'category': item.category.key,
         'userId': user.uid,
         'userName': user.fullName,
@@ -118,6 +146,7 @@ class LoanRepository {
       itemId: item.id,
       itemCode: item.code,
       itemName: item.name,
+      itemNameI18n: item.nameI18n,
       category: item.category,
       userId: user.uid,
       userName: user.fullName,
@@ -146,9 +175,9 @@ class LoanRepository {
 
     await _db.runTransaction((tx) async {
       final snapshot = await tx.get(loanRef);
-      if (!snapshot.exists) throw LoanException('Loan not found.');
+      if (!snapshot.exists) throw LoanException(LoanError.loanNotFound);
       if (!Loan.fromDoc(snapshot).isActive) {
-        throw LoanException('This loan was already returned.');
+        throw LoanException(LoanError.loanReturned);
       }
       tx.update(loanRef, {
         'status':

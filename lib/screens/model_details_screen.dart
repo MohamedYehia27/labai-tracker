@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../domain/format.dart';
+import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/catalog.dart';
 import '../models/enums.dart';
@@ -52,8 +54,9 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
         builder: (context, catalog) {
           final model = catalog.model(widget.modelId);
           if (model == null) {
-            return const EmptyState(
-                icon: Icons.search_off_rounded, message: 'Model not found.');
+            return EmptyState(
+                icon: Icons.search_off_rounded,
+                message: context.l10n.modelNotFound);
           }
           return _content(context, catalog, model);
         },
@@ -65,13 +68,15 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
     final category = catalog.category(model.categoryId);
     final color = category.color;
     final configs = model.configurations.isEmpty
-        ? [ModelConfiguration(name: 'Standard', specs: model.specs)]
+        ? [ModelConfiguration(name: context.l10n.defaultConfigName, specs: model.specs)]
         : model.configurations;
     final selected = configs[_config.clamp(0, configs.length - 1)];
     final configFilter = model.configurations.isEmpty ? null : selected.name;
     final free = catalog.free(model.id);
     final total = catalog.total(model.id);
-    final hours = LoanRules.loanDuration(_loanCategory(model.categoryId)).inHours;
+    final loanPeriod = LoanRules.loanDuration(_loanCategory(model.categoryId));
+    final l = context.l10n;
+    final lang = context.lang;
 
     final branchRows = [
       for (final b in catalog.branches)
@@ -105,7 +110,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
     return Stack(
       children: [
         ListView(
-          padding: const EdgeInsets.only(bottom: 170),
+          padding: const EdgeInsetsDirectional.only(bottom: 170),
           children: [
             Container(
               padding: EdgeInsets.fromLTRB(
@@ -124,9 +129,9 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                     child: InkWell(
                       customBorder: const CircleBorder(),
                       onTap: () => Navigator.of(context).maybePop(),
-                      child: const Tooltip(
-                        message: 'Back',
-                        child: SizedBox.square(
+                      child: Tooltip(
+                        message: l.back,
+                        child: const SizedBox.square(
                           dimension: 48,
                           child:
                               Icon(Icons.arrow_back_rounded, color: Colors.white),
@@ -153,7 +158,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  Text((category?.name ?? '').toUpperCase(),
+                  Text((category?.name.of(lang) ?? '').toUpperCase(),
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.9),
                           fontSize: 12,
@@ -178,12 +183,12 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       StatusBadge(
-                          label: '$free of $total free',
+                          label: l.freeOf(free, total),
                           color: AppColors.sand,
                           filled: true),
                       for (final t in model.tags)
                         StatusBadge(
-                            label: t,
+                            label: t.of(lang),
                             color: Colors.white,
                             foreground: Colors.white),
                     ],
@@ -196,7 +201,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const _Title('Choose configuration'),
+                  _Title(l.chooseConfig),
                   const SizedBox(height: 12),
                   LayoutBuilder(builder: (context, c) {
                     final w = configs.length == 1
@@ -225,11 +230,11 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                     );
                   }),
                   const SizedBox(height: 28),
-                  const _Title('Where to pick it up'),
+                  _Title(l.pickupTitle),
                   const SizedBox(height: 12),
                   if (branchRows.isEmpty)
-                    const Text('No units of this configuration yet.',
-                        style: TextStyle(color: AppColors.muted)),
+                    Text(l.noUnitsConfig,
+                        style: const TextStyle(color: AppColors.muted)),
                   for (final r in branchRows)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -253,11 +258,11 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(r.branch.name,
+                                    Text(r.branch.name.of(lang),
                                         style: const TextStyle(
                                             fontWeight: FontWeight.w800)),
                                     Text(
-                                        [r.branch.hours, r.branch.location]
+                                        [r.branch.hours.of(lang), r.branch.location.of(lang)]
                                             .where((s) => s.isNotEmpty)
                                             .join(' · '),
                                         style: const TextStyle(
@@ -268,7 +273,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Text('${r.free} free',
+                              Text(l.branchFree(r.free),
                                   style: TextStyle(
                                       color: freeColor(r.free, r.total),
                                       fontWeight: FontWeight.w800)),
@@ -278,7 +283,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                       ),
                     ),
                   const SizedBox(height: 18),
-                  const _Title('In the box · checked by AI on return'),
+                  _Title(l.inTheBox),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
@@ -292,7 +297,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                             color: chipColors[i % chipColors.length],
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text(model.boxContents[i],
+                          child: Text(model.boxContents[i].of(lang),
                               style: const TextStyle(
                                   fontWeight: FontWeight.w700, fontSize: 13)),
                         ),
@@ -300,7 +305,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                   ),
                   if (similar.isNotEmpty) ...[
                     const SizedBox(height: 28),
-                    const _Title('Similar models'),
+                    _Title(l.similarModels),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
@@ -328,9 +333,9 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
             ),
           ],
         ),
-        Positioned(
-          left: 0,
-          right: 0,
+        PositionedDirectional(
+          start: 0,
+          end: 0,
           bottom: 0,
           child: Container(
             padding: EdgeInsets.fromLTRB(
@@ -356,7 +361,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                         size: 18, color: AppColors.muted),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text('Loan period $hours hours',
+                      child: Text(l.loanPeriod(formatDuration(l, loanPeriod)),
                           style: const TextStyle(
                               color: AppColors.muted,
                               fontWeight: FontWeight.w700,
@@ -366,7 +371,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                 ),
                 const SizedBox(height: 10),
                 PrimaryCtaButton(
-                  label: 'Scan QR to borrow',
+                  label: l.scanToBorrow,
                   icon: Icons.qr_code_scanner,
                   onPressed: () => openScanFlow(context, widget.user),
                 ),
@@ -413,7 +418,8 @@ class _ConfigCard extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: selected,
-        label: '${config.name}, ${config.specs}, $free of $total free',
+        label:
+            '${config.name}, ${config.specs}, ${context.l10n.freeOf(free, total)}',
         child: Material(
           color: selected ? AppColors.tint : AppColors.surface,
           borderRadius: BorderRadius.circular(18),

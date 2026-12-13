@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/catalog.dart';
 import '../models/loan.dart';
@@ -15,18 +16,21 @@ import '../widgets/stat_chip.dart';
 import 'catalog_screen.dart';
 import 'model_details_screen.dart';
 
-/// Home: violet header with greeting, search and stats; categories grid;
+/// Home: teal header with greeting, search and stats; categories grid;
 /// available laptops; kits and boards.
 class HomeTab extends StatelessWidget {
-  const HomeTab({super.key, required this.user});
+  const HomeTab({super.key, required this.user, this.loansStream});
 
   final AppUser user;
 
-  static String _greeting() {
+  /// The student's loans; defaults to the live Firestore stream.
+  final Stream<List<Loan>>? loansStream;
+
+  static String _greeting(AppLocalizations l) {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Good morning';
-    if (h < 18) return 'Good afternoon';
-    return 'Good evening';
+    if (h < 12) return l.greetingMorning;
+    if (h < 18) return l.greetingAfternoon;
+    return l.greetingEvening;
   }
 
   void _openModel(BuildContext context, EquipmentModel m) =>
@@ -49,8 +53,9 @@ class HomeTab extends StatelessWidget {
     return CatalogBuilder(
       loading: _Shell(
         user: user,
-        greeting: _greeting(),
-        searchHint: 'Search items: laptops, Pi, sensors…',
+        loansStream: loansStream,
+        greeting: _greeting(context.l10n),
+        searchHint: context.l10n.searchHintLoading,
         free: null,
         branches: null,
         onSearch: () {},
@@ -78,18 +83,19 @@ class HomeTab extends StatelessWidget {
         ];
         return _Shell(
           user: user,
-          greeting: _greeting(),
-          searchHint: 'Search ${catalog.totalUnits} items: laptops, Pi, sensors…',
+          loansStream: loansStream,
+          greeting: _greeting(context.l10n),
+          searchHint: context.l10n.searchHint(catalog.totalUnits),
           free: catalog.freeNow,
           branches: catalog.branches.length,
           onSearch: () => _openCatalog(context, search: true),
-          onNotifications: () => showMessage(context, 'No new notifications.'),
+          onNotifications: () => showMessage(context, context.l10n.noNotifications),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const _SectionTitle('Categories'),
+                _SectionTitle(context.l10n.categoriesTitle),
                 const SizedBox(height: 12),
                 GridView.count(
                   crossAxisCount: 3,
@@ -112,11 +118,11 @@ class HomeTab extends StatelessWidget {
                   const SizedBox(height: 28),
                   Row(
                     children: [
-                      const Expanded(child: _SectionTitle('Laptops available')),
+                      Expanded(child: _SectionTitle(context.l10n.laptopsAvailable)),
                       TextButton(
                         onPressed: () =>
                             _openCatalog(context, categoryId: 'laptops'),
-                        child: Text('See all ${laptops.length} models'),
+                        child: Text(context.l10n.seeAll(context.l10n.modelsCount(laptops.length))),
                       ),
                     ],
                   ),
@@ -143,7 +149,7 @@ class HomeTab extends StatelessWidget {
                 ],
                 if (kits.isNotEmpty) ...[
                   const SizedBox(height: 28),
-                  const _SectionTitle('Kits & boards'),
+                  _SectionTitle(context.l10n.kitsBoards),
                   const SizedBox(height: 12),
                   GridView.builder(
                     shrinkWrap: true,
@@ -190,6 +196,7 @@ class _SectionTitle extends StatelessWidget {
 class _Shell extends StatelessWidget {
   const _Shell({
     required this.user,
+    required this.loansStream,
     required this.greeting,
     required this.searchHint,
     required this.free,
@@ -200,6 +207,7 @@ class _Shell extends StatelessWidget {
   });
 
   final AppUser user;
+  final Stream<List<Loan>>? loansStream;
   final String greeting;
   final String searchHint;
   final int? free;
@@ -234,7 +242,7 @@ class _Shell extends StatelessWidget {
                             style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.9),
                                 fontWeight: FontWeight.w600)),
-                        Text('Hi, ${user.firstName}',
+                        Text(context.l10n.hiUser(user.firstName),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -246,7 +254,7 @@ class _Shell extends StatelessWidget {
                   ),
                   Semantics(
                     button: true,
-                    label: 'Notifications',
+                    label: context.l10n.notifications,
                     child: Material(
                       color: AppColors.tealDark,
                       shape: const CircleBorder(),
@@ -297,7 +305,7 @@ class _Shell extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               StreamBuilder<List<Loan>>(
-                stream: Services.loans.watchMyLoans(user.uid),
+                stream: loansStream ?? Services.loans.watchMyLoans(user.uid),
                 builder: (context, loans) {
                   final active =
                       loans.data?.where((l) => l.isActive).length ?? 0;
@@ -306,17 +314,17 @@ class _Shell extends StatelessWidget {
                       Expanded(
                           child: StatChip(
                               value: free?.toString() ?? '–',
-                              label: 'Available now')),
+                              label: context.l10n.statAvailableNow)),
                       const SizedBox(width: 10),
                       Expanded(
                           child: StatChip(
                               value: branches?.toString() ?? '–',
-                              label: 'Lab branches')),
+                              label: context.l10n.statLabBranches)),
                       const SizedBox(width: 10),
                       Expanded(
                           child: StatChip(
                               value: '$active',
-                              label: 'Your loans',
+                              label: context.l10n.statYourLoans,
                               lime: true)),
                     ],
                   );

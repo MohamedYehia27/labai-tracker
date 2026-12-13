@@ -32,3 +32,4 @@ ios/Runner/GeneratedPluginRegistrant.*
 service-account*.json
 firebase-debug.log
 .firebase/
+backup/

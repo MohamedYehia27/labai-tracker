@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'enums.dart';
+import 'localized_text.dart';
 
 /// A borrowing record. Firestore collection `loans`.
 class Loan {
@@ -20,12 +21,16 @@ class Loan {
     this.chargedComponents = const [],
     this.pickupBranch,
     this.holdUntil,
+    this.itemNameI18n = const LText.empty(),
   });
 
   final String id;
   final String itemId;
   final String itemCode;
   final String itemName;
+
+  /// Optional translations of [itemName], for display only.
+  final LText itemNameI18n;
   final ItemCategory category;
   final String userId;
   final String userName;
@@ -45,6 +50,9 @@ class Loan {
   final String? pickupBranch;
   final DateTime? holdUntil;
 
+  String titleFor(String lang) =>
+      itemNameI18n.isEmpty ? itemName : itemNameI18n.of(lang);
+
   bool get isActive => status == LoanStatus.active;
 
   factory Loan.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -54,6 +62,7 @@ class Loan {
       itemId: data['itemId'] as String? ?? '',
       itemCode: data['itemCode'] as String? ?? '',
       itemName: data['itemName'] as String? ?? '',
+      itemNameI18n: LText.fromRaw(data['itemNameI18n']),
       category: ItemCategoryX.fromKey(data['category']),
       userId: data['userId'] as String? ?? '',
       userName: data['userName'] as String? ?? '',

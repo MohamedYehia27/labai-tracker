@@ -48,14 +48,12 @@ class DamageRepository {
     required String description,
   }) async {
     if (!LoanRules.canReportDamage(loan.borrowedAt, DateTime.now())) {
-      throw LoanException(
-        'The 24-hour reporting window has closed. Please contact the lab staff.',
-      );
+      throw LoanException(LoanError.reportWindowClosed);
     }
     final existing =
         await reportedComponents(uid: loan.userId, loanId: loan.id);
     if (existing.contains(componentName)) {
-      throw LoanException('A report for this component was already sent for this loan.');
+      throw LoanException(LoanError.alreadyReported);
     }
     await _reports.add({
       'loanId': loan.id,

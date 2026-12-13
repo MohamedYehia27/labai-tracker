@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 
 /// S-5: camera QR scanner with manual code entry as a fallback
@@ -46,25 +47,26 @@ class _ScanScreenState extends State<ScanScreen> {
     final code = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Enter item code'),
+        title: Text(context.l10n.enterCodeTitle),
         content: TextField(
           onChanged: (v) => typed = v,
           autofocus: true,
           textCapitalization: TextCapitalization.characters,
-          decoration: const InputDecoration(
-            labelText: 'Item code',
-            hintText: 'For example A-03',
+          textDirection: TextDirection.ltr,
+          decoration: InputDecoration(
+            labelText: context.l10n.itemCodeLabel,
+            hintText: context.l10n.itemCodeHint,
           ),
           onSubmitted: (v) => Navigator.of(context).pop(v),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(typed),
-            child: const Text('Continue'),
+            child: Text(context.l10n.continueAction),
           ),
         ],
       ),
@@ -75,7 +77,7 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Scan code')),
+      appBar: AppBar(title: Text(context.l10n.scanCodeTitle)),
       body: Column(
         children: [
           Expanded(
@@ -98,13 +100,14 @@ class _ScanScreenState extends State<ScanScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                const Text('Point the camera at the code on the item',
-                    style: TextStyle(fontWeight: FontWeight.w600)),
+                Text(context.l10n.pointCamera,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   onPressed: _manualEntry,
                   icon: const Icon(Icons.keyboard_alt_outlined),
-                  label: const Text('Enter code manually'),
+                  label: Text(context.l10n.enterManually),
                 ),
               ],
             ),

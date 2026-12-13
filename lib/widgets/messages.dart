@@ -1,19 +1,46 @@
 import 'package:flutter/material.dart';
 
 import '../data/loan_repository.dart';
+import '../l10n/l10n.dart';
+import '../domain/loan_rules.dart';
+import '../l10n/labels.dart';
+import '../models/enums.dart';
 import '../theme/app_colors.dart';
 
-/// Turns any error into a short English message (NFR-15).
-String friendlyError(Object error) {
-  if (error is LoanException) return error.message;
+/// Turns any error into a short message in the chosen language (NFR-15).
+String friendlyError(BuildContext context, Object error) {
+  final l = context.l10n;
+  if (error is LoanException) {
+    return switch (error.error) {
+      LoanError.itemNotFound => l.errItemNotFound,
+      LoanError.itemOnLoan => l.errItemOnLoan,
+      LoanError.loanNotFound => l.errLoanNotFound,
+      LoanError.loanReturned => l.errLoanReturned,
+      LoanError.reportWindowClosed => l.errReportWindowClosed,
+      LoanError.alreadyReported => l.errAlreadyReported,
+      LoanError.notAvailable => l.errNotAvailable(
+          error.status?.text(l) ?? l.statusBroken),
+      LoanError.needsApproval => l.errNeedsApproval,
+      LoanError.maxLoans => l.errMaxLoans(LoanRules.maxActiveLoans),
+    };
+  }
   final text = error.toString();
-  if (text.contains('permission-denied')) {
-    return 'Permission denied. Check the Firestore security rules.';
-  }
+  if (text.contains('permission-denied')) return l.errPermission;
   if (text.contains('unavailable') || text.contains('network')) {
-    return 'No connection to the server. Check your internet and try again.';
+    return l.errNetwork;
   }
-  return 'Something went wrong. Please try again in a moment.';
+  return l.errGeneric;
+}
+
+/// Translated explanation of why a borrow is refused.
+String borrowBlockMessage(
+    BuildContext context, BorrowBlock block, ItemStatus status) {
+  final l = context.l10n;
+  return switch (block) {
+    BorrowBlock.notAvailable => l.errNotAvailable(status.text(l)),
+    BorrowBlock.needsApproval => l.errNeedsApproval,
+    BorrowBlock.maxLoans => l.errMaxLoans(LoanRules.maxActiveLoans),
+  };
 }
 
 void showMessage(BuildContext context, String message, {bool error = false}) {

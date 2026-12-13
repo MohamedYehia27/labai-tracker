@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+
 import '../models/catalog.dart';
 import '../theme/app_colors.dart';
 import 'category_visuals.dart';
@@ -15,7 +17,7 @@ class FreeLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text('$free of $total free',
+    return Text(context.l10n.freeOf(free, total),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
@@ -25,8 +27,8 @@ class FreeLabel extends StatelessWidget {
   }
 }
 
-String _semantics(EquipmentModel m, int free, int total) =>
-    '${m.name}, ${m.specs}, $free of $total free';
+String _semantics(BuildContext context, EquipmentModel m, int free, int total) =>
+    '${m.name}, ${m.specs}, ${context.l10n.freeOf(free, total)}';
 
 /// Vertical card for horizontal lists: colored tile with illustration, name,
 /// spec line and the free count.
@@ -55,7 +57,7 @@ class EquipmentCard extends StatelessWidget {
       width: width,
       child: Semantics(
         button: true,
-        label: _semantics(model, free, total),
+        label: _semantics(context, model, free, total),
         child: Material(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
@@ -130,7 +132,7 @@ class EquipmentCompactCard extends StatelessWidget {
     final color = category.color;
     return Semantics(
       button: true,
-      label: _semantics(model, free, total),
+      label: _semantics(context, model, free, total),
       child: Material(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(18),
@@ -204,7 +206,7 @@ class EquipmentRow extends StatelessWidget {
     final status = freeColor(free, total);
     return Semantics(
       button: true,
-      label: _semantics(model, free, total),
+      label: _semantics(context, model, free, total),
       child: Material(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
@@ -251,7 +253,7 @@ class EquipmentRow extends StatelessWidget {
                       if (model.tags.isNotEmpty) ...[
                         const SizedBox(height: 6),
                         StatusBadge(
-                            label: model.tags.first,
+                            label: model.tags.first.of(context.lang),
                             color: AppColors.teal,
                             foreground: AppColors.onTint),
                       ],
@@ -269,7 +271,7 @@ class EquipmentRow extends StatelessWidget {
                             fontWeight: FontWeight.w800,
                             fontSize: 26,
                             height: 1)),
-                    Text('of $total free',
+                    Text(context.l10n.ofTotalFree(total),
                         style: const TextStyle(
                             color: AppColors.muted,
                             fontSize: 11,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+
 import '../models/catalog.dart';
 import '../theme/app_colors.dart';
 import 'category_visuals.dart';
@@ -24,7 +26,8 @@ class CategoryTile extends StatelessWidget {
     final color = category.color;
     return Semantics(
       button: true,
-      label: '${category.name}, $units units, $models models',
+      label:
+          '${category.name.of(context.lang)}, ${context.l10n.unitsCount(units)}, ${context.l10n.modelsCount(models)}',
       child: Material(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
@@ -52,12 +55,12 @@ class CategoryTile extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(category.name,
+                    Text(category.name.of(context.lang),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             fontWeight: FontWeight.w800, fontSize: 14)),
-                    Text('$units · $models models',
+                    Text('$units · ${context.l10n.modelsCount(models)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

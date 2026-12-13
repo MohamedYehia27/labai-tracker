@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../app/services.dart';
 import '../domain/format.dart';
 import '../domain/loan_rules.dart';
+import '../l10n/l10n.dart';
+import '../l10n/labels.dart';
 import '../models/app_user.dart';
 import '../models/enums.dart';
 import '../models/loan.dart';
@@ -40,22 +42,23 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
           if (snapshot.hasError) {
             body = EmptyState(
                 icon: Icons.cloud_off_outlined,
-                message: friendlyError(snapshot.error!));
+                message: friendlyError(context, snapshot.error!));
           } else if (!snapshot.hasData) {
             body = const Padding(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+              padding: EdgeInsetsDirectional.fromSTEB(20, 16, 20, 0),
               child: SkeletonList(count: 4, itemHeight: 120),
             );
           } else {
             body = _content(context, snapshot.data!);
           }
           return ListView(
-            padding: const EdgeInsets.only(bottom: 130),
+            padding: const EdgeInsetsDirectional.only(bottom: 130),
             children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: Text('My loans',
-                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 0),
+                child: Text(context.l10n.navMyLoans,
+                    style: const TextStyle(
+                        fontSize: 26, fontWeight: FontWeight.w800)),
               ),
               body,
             ],
@@ -77,11 +80,11 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
         .length;
 
     if (loans.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.only(top: 60),
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(top: 60),
         child: EmptyState(
           icon: Icons.assignment_outlined,
-          message: 'No loans yet. Start from the catalog or scan an item code.',
+          message: context.l10n.noLoansYet,
         ),
       );
     }
@@ -94,28 +97,30 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
             children: [
               Expanded(
                   child: StatChip(
-                      value: '${active.length}', label: 'Active', onDark: false)),
+                      value: '${active.length}',
+                      label: context.l10n.statActive,
+                      onDark: false)),
               const SizedBox(width: 10),
               Expanded(
                   child: StatChip(
                       value: '${reserved.length}',
-                      label: 'Ready to pick up',
+                      label: context.l10n.statReadyPickup,
                       onDark: false)),
               const SizedBox(width: 10),
               Expanded(
                   child: StatChip(
                       value: '$onTime',
-                      label: 'Returned on time',
+                      label: context.l10n.statReturnedOnTime,
                       lime: true)),
             ],
           ),
           const SizedBox(height: 24),
-          _Heading('Active loans', active.length),
+          _Heading(context.l10n.activeLoansHeading(active.length)),
           if (active.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('No active loans.',
-                  style: TextStyle(color: AppColors.muted)),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(context.l10n.noActiveLoans,
+                  style: const TextStyle(color: AppColors.muted)),
             ),
           for (final loan in active)
             Padding(
@@ -124,7 +129,7 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
             ),
           if (reserved.isNotEmpty) ...[
             const SizedBox(height: 24),
-            _Heading('Reserved', reserved.length),
+            _Heading(context.l10n.reservedHeading(reserved.length)),
             for (final loan in reserved)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
@@ -132,7 +137,7 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
               ),
           ],
           const SizedBox(height: 24),
-          _Heading('History', history.length),
+          _Heading(context.l10n.historyHeading(history.length)),
           for (final loan in history)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -145,13 +150,12 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
 }
 
 class _Heading extends StatelessWidget {
-  const _Heading(this.text, this.count);
+  const _Heading(this.text);
 
   final String text;
-  final int count;
 
   @override
-  Widget build(BuildContext context) => Text('$text ($count)',
+  Widget build(BuildContext context) => Text(text,
       style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800));
 }
 
@@ -163,6 +167,8 @@ class _ActiveLoanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = context.lang;
     final now = DateTime.now();
     final overdue = LoanRules.isOverdue(loan.dueAt, now);
     final left = loan.dueAt.difference(now);
@@ -174,17 +180,19 @@ class _ActiveLoanCard extends StatelessWidget {
         : (now.difference(loan.borrowedAt).inSeconds / total).clamp(0.0, 1.0);
 
     final badge = overdue
-        ? const StatusBadge(label: 'Overdue', color: AppColors.unavailable)
+        ? StatusBadge(label: l.overdue, color: AppColors.unavailable)
         : dueSoon
-            ? const StatusBadge(
-                label: 'Due today',
+            ? StatusBadge(
+                label: l.dueToday,
                 color: AppColors.terracotta,
                 filled: true,
                 foreground: Colors.white)
             : StatusBadge(
-                label: left.inDays >= 1
-                    ? '${left.inDays} day${left.inDays == 1 ? '' : 's'} left'
-                    : '${left.inHours} hours left',
+                label: l.timeLeft(left.inDays >= 1
+                    ? l.daysCount(left.inDays)
+                    : left.inHours >= 1
+                        ? l.hoursCount(left.inHours)
+                        : l.minutesCount(left.inMinutes)),
                 color: AppColors.sand,
                 filled: true);
     final barColor = overdue
@@ -206,10 +214,10 @@ class _ActiveLoanCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(loan.itemName,
+                      Text(loan.titleFor(lang),
                           style: const TextStyle(
                               fontWeight: FontWeight.w800, fontSize: 16)),
-                      Text('Code ${loan.itemCode}',
+                      Text(l.codeLabel(loan.itemCode),
                           style: const TextStyle(
                               color: AppColors.muted,
                               fontWeight: FontWeight.w600,
@@ -233,8 +241,8 @@ class _ActiveLoanCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-                'Return by ${formatDateTime(loan.dueAt)}, '
-                '${formatRemaining(loan.dueAt, now)}',
+                l.returnBy(formatDateTime(loan.dueAt, lang),
+                    formatRemaining(l, loan.dueAt, now)),
                 style: const TextStyle(
                     color: AppColors.muted,
                     fontWeight: FontWeight.w600,
@@ -248,12 +256,12 @@ class _ActiveLoanCard extends StatelessWidget {
                           backgroundColor: AppColors.ink),
                       onPressed: () => _openReturn(context),
                       icon: const Icon(Icons.photo_camera_outlined),
-                      label: const Text('Start AI return check'),
+                      label: Text(l.startAiReturn),
                     )
                   : OutlinedButton.icon(
                       onPressed: () => _openReturn(context),
                       icon: const Icon(Icons.assignment_return_outlined),
-                      label: const Text('Return item'),
+                      label: Text(l.returnItem),
                     ),
             ),
             if (canReport)
@@ -264,15 +272,15 @@ class _ActiveLoanCard extends StatelessWidget {
                     builder: (_) => DamageReportScreen(loan: loan),
                   )),
                   icon: const Icon(Icons.report_gmailerrorred_outlined, size: 20),
-                  label: const Text('Report existing damage'),
+                  label: Text(l.reportDamageAction),
                 ),
               )
             else
-              const Padding(
-                padding: EdgeInsets.only(top: 8),
-                child: Text('The 24-hour window for reporting existing damage '
-                    'has closed.',
-                    style: TextStyle(color: AppColors.muted, fontSize: 12)),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: 8),
+                child: Text(l.reportWindowClosedNote,
+                    style: const TextStyle(
+                        color: AppColors.muted, fontSize: 12)),
               ),
           ],
         ),
@@ -293,6 +301,8 @@ class _ReservedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = context.lang;
     final hold = loan.holdUntil;
     return Container(
       padding: const EdgeInsets.all(16),
@@ -308,14 +318,14 @@ class _ReservedCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(loan.itemName,
+                Text(loan.titleFor(lang),
                     style: const TextStyle(
                         fontWeight: FontWeight.w800, fontSize: 15)),
                 Text(
                     [
                       if (loan.pickupBranch != null)
-                        'Pick up at ${loan.pickupBranch}',
-                      if (hold != null) 'held until ${formatDateTime(hold)}',
+                        l.pickUpAt(loan.pickupBranch!),
+                      if (hold != null) l.heldUntil(formatDateTime(hold, lang)),
                     ].join(' · '),
                     style: const TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 12)),
@@ -335,6 +345,8 @@ class _HistoryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = context.lang;
     final review = loan.status == LoanStatus.inReview;
     return Card(
       child: Padding(
@@ -357,12 +369,17 @@ class _HistoryRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${loan.itemName} · ${loan.itemCode}',
+                  Text('${loan.titleFor(lang)} · ${loan.itemCode}',
                       style: const TextStyle(fontWeight: FontWeight.w800)),
                   Text(
-                    'Borrowed ${formatDateTime(loan.borrowedAt)}'
-                    '${loan.returnedAt != null ? ' · Returned ${formatDateTime(loan.returnedAt!)}' : ''}'
-                    '${loan.missingComponents.isNotEmpty ? '\nMissing: ${loan.missingComponents.join(', ')}' : ''}',
+                    [
+                      l.borrowedOn(formatDateTime(loan.borrowedAt, lang)),
+                      if (loan.returnedAt != null)
+                        l.returnedOn(formatDateTime(loan.returnedAt!, lang)),
+                    ].join(' · ') +
+                        (loan.missingComponents.isNotEmpty
+                            ? '\n${l.missingList(loan.missingComponents.join(', '))}'
+                            : ''),
                     style: const TextStyle(
                         color: AppColors.muted,
                         fontSize: 12,
@@ -374,7 +391,7 @@ class _HistoryRow extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             StatusBadge(
-              label: loan.status.label,
+              label: loan.status.text(l),
               color: review ? AppColors.lowStock : AppColors.available,
             ),
           ],

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/loan.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/stat_chip.dart';
+import 'language_picker_screen.dart';
 
 /// Student profile: name, student number and loan totals.
 class ProfileScreen extends StatelessWidget {
@@ -23,7 +25,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.only(bottom: 130),
+      padding: const EdgeInsetsDirectional.only(bottom: 130),
       children: [
         Container(
           padding: EdgeInsets.fromLTRB(
@@ -60,7 +62,7 @@ class ProfileScreen extends StatelessWidget {
                             fontSize: 22,
                             fontWeight: FontWeight.w800)),
                     const SizedBox(height: 2),
-                    Text('Student no. ${user.studentNo}',
+                    Text(context.l10n.studentNo(user.studentNo),
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.92),
                             fontWeight: FontWeight.w600)),
@@ -82,39 +84,71 @@ class ProfileScreen extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Your activity',
-                      style:
-                          TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                  Text(context.l10n.yourActivity,
+                      style: const TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   Row(
                     children: [
                       Expanded(
                           child: StatChip(
                               value: '$active',
-                              label: 'Active loans',
+                              label: context.l10n.moreActivity,
                               onDark: false)),
                       const SizedBox(width: 10),
                       Expanded(
                           child: StatChip(
                               value: '$returned',
-                              label: 'Returned',
+                              label: context.l10n.returnedStat,
                               onDark: false)),
                     ],
                   ),
                   const SizedBox(height: 24),
-                  const Card(
+                  Card(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                      onTap: () => showLanguageSheet(context),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.language,
+                                color: AppColors.onTint),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(context.l10n.languageRow,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                            Text(
+                                AppLanguage.all
+                                    .firstWhere(
+                                        (l) => l.code == context.lang)
+                                    .nativeName,
+                                style: const TextStyle(
+                                    color: AppColors.muted,
+                                    fontWeight: FontWeight.w700)),
+                            const SizedBox(width: 4),
+                            const Icon(Icons.chevron_right_rounded,
+                                color: AppColors.muted),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
                     child: Padding(
-                      padding: EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(16),
                       child: Row(
                         children: [
-                          Icon(Icons.info_outline_rounded,
+                          const Icon(Icons.info_outline_rounded,
                               color: AppColors.onTint),
-                          SizedBox(width: 12),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'LabAI Tracker · Kinneret Academic College. '
-                              'Borrow with a QR scan, return with a photo check.',
-                              style: TextStyle(
+                              context.l10n.aboutApp,
+                              style: const TextStyle(
                                   color: AppColors.muted,
                                   fontWeight: FontWeight.w600,
                                   height: 1.4),

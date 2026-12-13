@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../l10n/l10n.dart';
 import '../models/catalog.dart';
 import 'messages.dart';
 
@@ -30,16 +31,15 @@ class CatalogBuilder extends StatelessWidget {
         if (snapshot.hasError || repo.lastError != null) {
           return EmptyState(
             icon: Icons.cloud_off_outlined,
-            message: friendlyError(snapshot.error ?? repo.lastError!),
-            actionLabel: 'Try again',
+            message: friendlyError(context, snapshot.error ?? repo.lastError!),
+            actionLabel: context.l10n.tryAgain,
             onAction: repo.retry,
           );
         }
         if (catalog == null) return loading;
-        return const EmptyState(
+        return EmptyState(
           icon: Icons.inventory_2_outlined,
-          message: 'The catalog is empty. Debug builds fill it with sample '
-              'equipment on the first run.',
+          message: context.l10n.catalogEmpty,
         );
       },
     );

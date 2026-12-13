@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/enums.dart';
 import '../models/item.dart';
 import '../models/item_component.dart';
+import 'translations.dart';
 
 /// Demo inventory, written once when the `items` collection is empty,
 /// so the app can be checked right after the first run.
@@ -95,6 +96,25 @@ const List<Item> demoItems = [
   ),
 ];
 
+/// Adds Arabic and Hebrew display names; the English names stay the stable
+/// component keys.
+Item _withTranslations(Item i) => Item(
+      id: i.id,
+      code: i.code,
+      name: i.name,
+      category: i.category,
+      status: i.status,
+      shelf: i.shelf,
+      needsApproval: i.needsApproval,
+      nameI18n: tr(i.name),
+      shelfI18n: tr(i.shelf),
+      components: [
+        for (final c in i.components)
+          ItemComponent(
+              name: c.name, quantity: c.quantity, nameI18n: tr(c.name)),
+      ],
+    );
+
 Future<void> seedDemoItemsIfEmpty(FirebaseFirestore db) async {
   final items = db.collection('items');
   final existing = await items.limit(1).get();
@@ -103,7 +123,7 @@ Future<void> seedDemoItemsIfEmpty(FirebaseFirestore db) async {
   final batch = db.batch();
   for (final item in demoItems) {
     batch.set(items.doc(item.id), {
-      ...item.toMap(),
+      ..._withTranslations(item).toMap(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
   }
