@@ -29,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(
               20, MediaQuery.paddingOf(context).top + 24, 20, 28),
           decoration: const BoxDecoration(
-            color: AppColors.violet,
+            color: AppColors.teal,
             borderRadius: BorderRadius.vertical(
                 bottom: Radius.circular(AppTheme.headerRadius)),
           ),
@@ -40,7 +40,7 @@ class ProfileScreen extends StatelessWidget {
                 height: 68,
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
-                    color: AppColors.lime, shape: BoxShape.circle),
+                    color: AppColors.sand, shape: BoxShape.circle),
                 child: Text(_initials,
                     style: const TextStyle(
                         fontSize: 24,
@@ -108,7 +108,7 @@ class ProfileScreen extends StatelessWidget {
                       child: Row(
                         children: [
                           Icon(Icons.info_outline_rounded,
-                              color: AppColors.violetOnTint),
+                              color: AppColors.onTint),
                           SizedBox(width: 12),
                           Expanded(
                             child: Text(

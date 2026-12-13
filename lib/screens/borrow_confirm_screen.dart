@@ -34,7 +34,7 @@ class _BorrowConfirmScreenState extends State<BorrowConfirmScreen> {
         context: context,
         builder: (context) => AlertDialog(
           icon: const Icon(Icons.check_circle_outline_rounded,
-              size: 40, color: AppColors.violet),
+              size: 40, color: AppColors.teal),
           title: const Text('Loan recorded'),
           content: Text(
             '${loan.itemName}, code ${loan.itemCode}.\n'

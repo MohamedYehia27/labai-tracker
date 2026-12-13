@@ -217,7 +217,7 @@ class _Shell extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(
               20, MediaQuery.paddingOf(context).top + 16, 20, 24),
           decoration: const BoxDecoration(
-            color: AppColors.violet,
+            color: AppColors.teal,
             borderRadius: BorderRadius.vertical(
                 bottom: Radius.circular(AppTheme.headerRadius)),
           ),
@@ -248,7 +248,7 @@ class _Shell extends StatelessWidget {
                     button: true,
                     label: 'Notifications',
                     child: Material(
-                      color: Colors.white.withValues(alpha: 0.16),
+                      color: AppColors.tealDark,
                       shape: const CircleBorder(),
                       child: InkWell(
                         customBorder: const CircleBorder(),

@@ -73,7 +73,7 @@ class BottomNavBar extends StatelessWidget {
                   button: true,
                   label: 'Scan QR code',
                   child: Material(
-                    color: AppColors.coral,
+                    color: AppColors.terracotta,
                     shape: const CircleBorder(
                         side: BorderSide(color: AppColors.background, width: 4)),
                     child: InkWell(
@@ -82,7 +82,7 @@ class BottomNavBar extends StatelessWidget {
                       child: const SizedBox.square(
                         dimension: 64,
                         child: Icon(Icons.qr_code_scanner,
-                            color: AppColors.ink, size: 30),
+                            color: Colors.white, size: 30),
                       ),
                     ),
                   ),
@@ -111,7 +111,7 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = on ? AppColors.lime : Colors.white.withValues(alpha: 0.78);
+    final color = on ? AppColors.sand : Colors.white.withValues(alpha: 0.78);
     return Expanded(
       child: Semantics(
         button: true,

@@ -25,10 +25,10 @@ class PrimaryCtaButton extends StatelessWidget {
       child: FilledButton(
         onPressed: busy ? null : onPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.coral,
-          foregroundColor: AppColors.ink,
-          disabledBackgroundColor: AppColors.coral.withValues(alpha: 0.4),
-          disabledForegroundColor: AppColors.ink.withValues(alpha: 0.6),
+          backgroundColor: AppColors.terracotta,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: AppColors.terracotta.withValues(alpha: 0.45),
+          disabledForegroundColor: Colors.white,
           minimumSize: const Size.fromHeight(58),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
@@ -36,7 +36,7 @@ class PrimaryCtaButton extends StatelessWidget {
             ? const SizedBox.square(
                 dimension: 22,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2.5, color: AppColors.ink),
+                    strokeWidth: 2.5, color: Colors.white),
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,

@@ -63,7 +63,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
 
   Widget _content(BuildContext context, Catalog catalog, EquipmentModel model) {
     final category = catalog.category(model.categoryId);
-    final color = AppColors.fromHex(category?.colorHex);
+    final color = category.color;
     final configs = model.configurations.isEmpty
         ? [ModelConfiguration(name: 'Standard', specs: model.specs)]
         : model.configurations;
@@ -94,12 +94,12 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
       });
 
     const chipColors = [
-      AppColors.violetTint,
-      AppColors.lime,
-      Color(0xFFD6EEFF),
-      Color(0xFFFFE0F0),
-      Color(0xFFFFF0C2),
-      Color(0xFFD4F5E9),
+      AppColors.tint,
+      AppColors.sand,
+      Color(0xFFD8E8EE),
+      Color(0xFFF0DDD9),
+      Color(0xFFF4E7C8),
+      Color(0xFFD5E7DF),
     ];
 
     return Stack(
@@ -111,7 +111,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
               padding: EdgeInsets.fromLTRB(
                   20, MediaQuery.paddingOf(context).top + 12, 20, 28),
               decoration: const BoxDecoration(
-                color: AppColors.violet,
+                color: AppColors.teal,
                 borderRadius: BorderRadius.vertical(
                     bottom: Radius.circular(AppTheme.headerRadius)),
               ),
@@ -119,7 +119,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Material(
-                    color: Colors.white.withValues(alpha: 0.16),
+                    color: AppColors.tealDark,
                     shape: const CircleBorder(),
                     child: InkWell(
                       customBorder: const CircleBorder(),
@@ -179,7 +179,7 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                     children: [
                       StatusBadge(
                           label: '$free of $total free',
-                          color: AppColors.lime,
+                          color: AppColors.sand,
                           filled: true),
                       for (final t in model.tags)
                         StatusBadge(
@@ -242,11 +242,11 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                                 width: 44,
                                 height: 44,
                                 decoration: BoxDecoration(
-                                  color: AppColors.violetTint,
+                                  color: AppColors.tint,
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: const Icon(Icons.place_outlined,
-                                    color: AppColors.violetOnTint),
+                                    color: AppColors.onTint),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -415,7 +415,7 @@ class _ConfigCard extends StatelessWidget {
         selected: selected,
         label: '${config.name}, ${config.specs}, $free of $total free',
         child: Material(
-          color: selected ? AppColors.violetTint : AppColors.surface,
+          color: selected ? AppColors.tint : AppColors.surface,
           borderRadius: BorderRadius.circular(18),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
@@ -425,7 +425,7 @@ class _ConfigCard extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
-                  color: selected ? AppColors.violet : AppColors.outline,
+                  color: selected ? AppColors.teal : AppColors.outline,
                   width: selected ? 2 : 1,
                 ),
               ),

@@ -52,10 +52,10 @@ class EmptyState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: const BoxDecoration(
-                color: AppColors.violetTint,
+                color: AppColors.tint,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 34, color: AppColors.violetOnTint),
+              child: Icon(icon, size: 34, color: AppColors.onTint),
             ),
             const SizedBox(height: 16),
             Text(message,
@@ -69,8 +69,8 @@ class EmptyState extends StatelessWidget {
               FilledButton.tonal(
                 onPressed: onAction,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.violetTint,
-                  foregroundColor: AppColors.violetOnTint,
+                  backgroundColor: AppColors.tint,
+                  foregroundColor: AppColors.onTint,
                 ),
                 child: Text(actionLabel!),
               ),

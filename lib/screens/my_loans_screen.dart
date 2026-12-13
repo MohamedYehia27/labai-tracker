@@ -177,18 +177,21 @@ class _ActiveLoanCard extends StatelessWidget {
         ? const StatusBadge(label: 'Overdue', color: AppColors.unavailable)
         : dueSoon
             ? const StatusBadge(
-                label: 'Due today', color: AppColors.coral, filled: true)
+                label: 'Due today',
+                color: AppColors.terracotta,
+                filled: true,
+                foreground: Colors.white)
             : StatusBadge(
                 label: left.inDays >= 1
                     ? '${left.inDays} day${left.inDays == 1 ? '' : 's'} left'
                     : '${left.inHours} hours left',
-                color: AppColors.lime,
+                color: AppColors.sand,
                 filled: true);
     final barColor = overdue
         ? AppColors.unavailable
         : dueSoon
-            ? AppColors.coral
-            : AppColors.violet;
+            ? AppColors.terracotta
+            : AppColors.teal;
 
     return Card(
       child: Padding(
@@ -225,7 +228,7 @@ class _ActiveLoanCard extends StatelessWidget {
                 value: used,
                 minHeight: 8,
                 color: barColor,
-                backgroundColor: AppColors.violetTint,
+                backgroundColor: AppColors.tint,
               ),
             ),
             const SizedBox(height: 8),
@@ -294,7 +297,7 @@ class _ReservedCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.lime,
+        color: AppColors.sand,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -342,12 +345,12 @@ class _HistoryRow extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.violetTint,
+                color: AppColors.tint,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
                   review ? Icons.hourglass_top_rounded : Icons.check_rounded,
-                  color: AppColors.violetOnTint),
+                  color: AppColors.onTint),
             ),
             const SizedBox(width: 12),
             Expanded(

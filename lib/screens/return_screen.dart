@@ -71,7 +71,7 @@ class _ReturnScreenState extends State<ReturnScreen> {
                   ? Icons.check_circle_outline_rounded
                   : Icons.info_outline_rounded,
               size: 40,
-              color: AppColors.violet),
+              color: AppColors.teal),
           title: Text(outcome.complete
               ? 'Return complete'
               : 'Sent to staff review'),
@@ -156,15 +156,15 @@ class _ReturnScreenState extends State<ReturnScreen> {
             'Borrowed ${formatDateTime(loan.borrowedAt)} · '
             'due ${formatDateTime(loan.dueAt)}'
             '${overdue ? ' · overdue' : ''}',
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.78),
+            style: const TextStyle(
+                color: AppColors.aiMuted,
                 fontWeight: FontWeight.w600,
                 fontSize: 12)),
         const SizedBox(height: 16),
         Container(
           height: 250,
           decoration: BoxDecoration(
-            color: const Color(0xFF2A2447),
+            color: AppColors.aiCard,
             borderRadius: BorderRadius.circular(24),
           ),
           clipBehavior: Clip.antiAlias,
@@ -241,7 +241,7 @@ class _ReturnScreenState extends State<ReturnScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.lime.withValues(alpha: 0.45),
+                  color: AppColors.sand.withValues(alpha: 0.45),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Row(
@@ -269,9 +269,9 @@ class _ReturnScreenState extends State<ReturnScreen> {
             Expanded(
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.aiMuted,
                   minimumSize: const Size.fromHeight(58),
-                  side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
+                  side: const BorderSide(color: AppColors.aiMuted),
                 ),
                 onPressed: _busy ? null : () => setState(_confirmed.clear),
                 child: const Text('Reset checks'),
@@ -384,12 +384,12 @@ class _RingPainter extends CustomPainter {
     final track = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
-      ..color = AppColors.violetTint;
+      ..color = AppColors.tint;
     final fill = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
       ..strokeCap = StrokeCap.round
-      ..color = AppColors.violet;
+      ..color = AppColors.teal;
     canvas.drawArc(arcRect, 0, math.pi * 2, false, track);
     canvas.drawArc(arcRect, -math.pi / 2, math.pi * 2 * value, false, fill);
   }
@@ -433,9 +433,9 @@ class _DetectionPainter extends CustomPainter {
         cellH,
       );
       final color = switch (state) {
-        _Box.ok => AppColors.lime,
-        _Box.check => AppColors.yellow,
-        _Box.missing => const Color(0xFFFF6B5E),
+        _Box.ok => AppColors.sand,
+        _Box.check => AppColors.honey,
+        _Box.missing => AppColors.aiMissing,
       };
       final paint = Paint()
         ..color = color
@@ -471,7 +471,7 @@ class _DetectionPainter extends CustomPainter {
               bottomRight: const Radius.circular(8)),
           Paint()
             ..color = state == _Box.missing
-                ? const Color(0xFFB02A1E)
+                ? AppColors.aiMissing
                 : color);
       tp.paint(canvas, Offset(tag.left + 6, tag.top + 3));
     }

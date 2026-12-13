@@ -48,7 +48,7 @@ class FilterChipBar extends StatelessWidget {
                   ),
                   child: Text(label,
                       style: TextStyle(
-                          color: on ? AppColors.lime : AppColors.ink,
+                          color: on ? AppColors.sand : AppColors.ink,
                           fontWeight: FontWeight.w700,
                           fontSize: 13)),
                 ),

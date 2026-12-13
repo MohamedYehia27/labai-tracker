@@ -50,7 +50,7 @@ class EquipmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = AppColors.fromHex(category?.colorHex);
+    final color = category.color;
     return SizedBox(
       width: width,
       child: Semantics(
@@ -71,7 +71,7 @@ class EquipmentCard extends StatelessWidget {
                     height: 96,
                     width: double.infinity,
                     decoration: BoxDecoration(
-                      color: AppColors.tint(color),
+                      color: category.tintColor,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,
@@ -127,7 +127,7 @@ class EquipmentCompactCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = AppColors.fromHex(category?.colorHex);
+    final color = category.color;
     return Semantics(
       button: true,
       label: _semantics(model, free, total),
@@ -145,7 +145,7 @@ class EquipmentCompactCard extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: AppColors.tint(color),
+                    color: category.tintColor,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   alignment: Alignment.center,
@@ -200,7 +200,7 @@ class EquipmentRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = AppColors.fromHex(category?.colorHex);
+    final color = category.color;
     final status = freeColor(free, total);
     return Semantics(
       button: true,
@@ -219,7 +219,7 @@ class EquipmentRow extends StatelessWidget {
                   width: 64,
                   height: 64,
                   decoration: BoxDecoration(
-                    color: AppColors.tint(color),
+                    color: category.tintColor,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   alignment: Alignment.center,
@@ -252,8 +252,8 @@ class EquipmentRow extends StatelessWidget {
                         const SizedBox(height: 6),
                         StatusBadge(
                             label: model.tags.first,
-                            color: AppColors.violet,
-                            foreground: AppColors.violetOnTint),
+                            color: AppColors.teal,
+                            foreground: AppColors.onTint),
                       ],
                     ],
                   ),

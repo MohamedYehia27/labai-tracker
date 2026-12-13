@@ -121,25 +121,31 @@ const _branches = <Branch>[
 
 const _categories = <EquipmentCategory>[
   EquipmentCategory(
-      id: 'laptops', name: 'Laptops', iconKey: 'laptop', colorHex: '#6D3BFF', order: 0),
+      id: 'laptops', name: 'Laptops', iconKey: 'laptop', colorHex: '#246C67',
+      tintHex: '#E3F0EE', order: 0),
   EquipmentCategory(
       id: 'workstations',
       name: 'Workstations',
       iconKey: 'desktop',
-      colorHex: '#3BB4FF',
+      colorHex: '#3A6E80',
+      tintHex: '#E4EFF2',
       order: 1),
   EquipmentCategory(
-      id: 'boards', name: 'Dev boards', iconKey: 'board', colorHex: '#FF6A3D', order: 2),
+      id: 'boards', name: 'Dev boards', iconKey: 'board', colorHex: '#4B6F2E',
+      tintHex: '#EAF2E2', order: 2),
   EquipmentCategory(
-      id: 'sensors', name: 'Sensors', iconKey: 'sensor', colorHex: '#2FBF8F', order: 3),
+      id: 'sensors', name: 'Sensors', iconKey: 'sensor', colorHex: '#A4573A',
+      tintHex: '#F7EAE3', order: 3),
   EquipmentCategory(
       id: 'measurement',
       name: 'Measurement',
       iconKey: 'meter',
-      colorHex: '#FFC93C',
+      colorHex: '#935049',
+      tintHex: '#F4E9E8',
       order: 4),
   EquipmentCategory(
-      id: 'cables', name: 'Cables & power', iconKey: 'cable', colorHex: '#FF4FA3', order: 5),
+      id: 'cables', name: 'Cables & power', iconKey: 'cable', colorHex: '#7A6125',
+      tintHex: '#F6EEDB', order: 5),
 ];
 
 class _Spec {

@@ -21,9 +21,9 @@ class StatChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bg = lime
-        ? AppColors.lime
+        ? AppColors.sand
         : onDark
-            ? Colors.white.withValues(alpha: 0.16)
+            ? AppColors.tealDark
             : AppColors.surface;
     final fg = lime || !onDark ? AppColors.ink : Colors.white;
     return Container(

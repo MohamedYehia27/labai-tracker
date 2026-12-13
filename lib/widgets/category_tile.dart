@@ -21,7 +21,7 @@ class CategoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = AppColors.fromHex(category.colorHex);
+    final color = category.color;
     return Semantics(
       button: true,
       label: '${category.name}, $units units, $models models',
@@ -41,7 +41,7 @@ class CategoryTile extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppColors.tint(color),
+                    color: category.tintColor,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(categoryIcon(category.iconKey),

@@ -15,7 +15,7 @@ class StatusChip extends StatelessWidget {
     final color = switch (status) {
       ItemStatus.available => AppColors.available,
       ItemStatus.borrowed => AppColors.lowStock,
-      ItemStatus.inReview => AppColors.violetOnTint,
+      ItemStatus.inReview => AppColors.onTint,
       ItemStatus.broken => AppColors.unavailable,
     };
     return StatusBadge(label: status.label, color: color);

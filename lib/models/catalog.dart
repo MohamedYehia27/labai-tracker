@@ -28,13 +28,19 @@ class EquipmentCategory {
     required this.name,
     required this.iconKey,
     required this.colorHex,
+    this.tintHex,
     this.order = 0,
   });
 
   final String id;
   final String name;
   final String iconKey;
+
+  /// Icon and illustration colour.
   final String colorHex;
+
+  /// Tile background; derived from [colorHex] when missing.
+  final String? tintHex;
   final int order;
 
   factory EquipmentCategory.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -43,7 +49,8 @@ class EquipmentCategory {
       id: doc.id,
       name: d['name'] as String? ?? doc.id,
       iconKey: d['iconKey'] as String? ?? 'board',
-      colorHex: d['colorHex'] as String? ?? '#6D3BFF',
+      colorHex: d['colorHex'] as String? ?? '#246C67',
+      tintHex: d['tintHex'] as String?,
       order: (d['order'] as num?)?.toInt() ?? 0,
     );
   }
@@ -52,6 +59,7 @@ class EquipmentCategory {
         'name': name,
         'iconKey': iconKey,
         'colorHex': colorHex,
+        'tintHex': tintHex,
         'order': order,
       };
 }

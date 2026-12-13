@@ -15,14 +15,14 @@ class AppTheme {
   static ThemeData light() {
     const scheme = ColorScheme(
       brightness: Brightness.light,
-      primary: AppColors.violet,
+      primary: AppColors.teal,
       onPrimary: Colors.white,
-      primaryContainer: AppColors.violetTint,
-      onPrimaryContainer: AppColors.violetOnTint,
-      secondary: AppColors.coral,
-      // Dark ink on coral keeps the contrast above 4.5:1.
-      onSecondary: AppColors.ink,
-      secondaryContainer: AppColors.lime,
+      primaryContainer: AppColors.tint,
+      onPrimaryContainer: AppColors.onTint,
+      secondary: AppColors.terracotta,
+      // White on terracotta is 4.5:1.
+      onSecondary: Colors.white,
+      secondaryContainer: AppColors.sand,
       onSecondaryContainer: AppColors.ink,
       tertiary: AppColors.sky,
       onTertiary: AppColors.ink,
@@ -33,7 +33,7 @@ class AppTheme {
       onSurfaceVariant: AppColors.muted,
       outline: AppColors.muted,
       outlineVariant: AppColors.outline,
-      surfaceContainerHighest: AppColors.violetTint,
+      surfaceContainerHighest: AppColors.tint,
     );
 
     final base = ThemeData(
@@ -72,7 +72,7 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(48, 52),
-          backgroundColor: AppColors.violet,
+          backgroundColor: AppColors.teal,
           foregroundColor: Colors.white,
           textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(
@@ -94,7 +94,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           minimumSize: const Size(48, 48),
-          foregroundColor: AppColors.violetOnTint,
+          foregroundColor: AppColors.onTint,
           textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
@@ -105,7 +105,7 @@ class AppTheme {
             const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         border: border(AppColors.outline),
         enabledBorder: border(AppColors.outline),
-        focusedBorder: border(AppColors.violet, 2),
+        focusedBorder: border(AppColors.teal, 2),
         errorBorder: border(AppColors.unavailable),
         focusedErrorBorder: border(AppColors.unavailable, 2),
         hintStyle: const TextStyle(color: AppColors.muted),
@@ -128,7 +128,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       progressIndicatorTheme:
-          const ProgressIndicatorThemeData(color: AppColors.violet),
+          const ProgressIndicatorThemeData(color: AppColors.teal),
       dividerTheme: const DividerThemeData(color: AppColors.outline),
     );
   }

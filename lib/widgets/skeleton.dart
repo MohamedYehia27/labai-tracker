@@ -35,7 +35,7 @@ class _SkeletonBoxState extends State<SkeletonBox>
         width: widget.width,
         height: widget.height,
         decoration: BoxDecoration(
-          color: AppColors.violetTint.withValues(alpha: 0.55 + 0.45 * _c.value),
+          color: AppColors.tint.withValues(alpha: 0.55 + 0.45 * _c.value),
           borderRadius: BorderRadius.circular(widget.radius),
         ),
       ),

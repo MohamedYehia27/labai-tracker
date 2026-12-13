@@ -2,7 +2,18 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+import '../models/catalog.dart';
 import '../theme/app_colors.dart';
+
+/// Icon colour and tile background of a category (works for null too).
+extension EquipmentCategoryColors on EquipmentCategory? {
+  Color get color => AppColors.fromHex(this?.colorHex);
+
+  Color get tintColor {
+    final hex = this?.tintHex;
+    return hex == null ? AppColors.softTint(color) : AppColors.fromHex(hex);
+  }
+}
 
 /// Outlined icon for a category `iconKey` from Firestore.
 IconData categoryIcon(String key) => switch (key) {
