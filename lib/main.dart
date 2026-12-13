@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app/auth_gate.dart';
-import 'app/theme.dart';
 import 'firebase_options.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,10 +20,9 @@ class LabAiApp extends StatelessWidget {
     return MaterialApp(
       title: 'LabAI Tracker',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      // Hebrew UI, right to left.
-      locale: const Locale('he'),
-      supportedLocales: const [Locale('he'), Locale('en')],
+      theme: AppTheme.light(),
+      locale: const Locale('en'),
+      supportedLocales: const [Locale('en'), Locale('he')],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
