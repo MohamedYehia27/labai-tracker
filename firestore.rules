@@ -46,30 +46,31 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Catalog (Sprint 02 redesign): categories -> models -> units, plus branches.
-    // The debug-only seed writes them on first run. Sprint 03 limits writes to staff.
+    // Catalog (Sprint 02 redesign). Signed-in students can only read it.
+    // The documents are created by scripts/seed_catalog.mjs with admin
+    // credentials, which bypass these rules. Sprint 03 adds staff editing.
     match /categories/{id} {
-      allow read, create: if signedIn();
-      allow update, delete: if false;
+      allow read: if signedIn();
+      allow write: if false;
     }
 
     match /models/{id} {
-      allow read, create: if signedIn();
-      allow update, delete: if false;
+      allow read: if signedIn();
+      allow write: if false;
     }
 
     match /branches/{id} {
-      allow read, create: if signedIn();
-      allow update, delete: if false;
+      allow read: if signedIn();
+      allow write: if false;
     }
 
     match /units/{id} {
-      allow read, create: if signedIn();
+      allow read: if signedIn();
+      allow create, delete: if false;
       // Borrowing and returning change only these fields.
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['status', 'updatedAt']);
-      allow delete: if false;
     }
   }
 }

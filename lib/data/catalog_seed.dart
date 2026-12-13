@@ -1,24 +1,27 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
+/// Sample catalog: categories, models, units and branches.
+///
+/// The app never writes these collections (see firestore.rules). The data is
+/// exported to `scripts/seed_catalog_data.json` and written by
+/// `scripts/seed_catalog.mjs` with admin credentials. To regenerate the JSON
+/// after editing this file, run:
+///   flutter test test/tool/export_seed_test.dart
+///
+/// Units whose id is a legacy item code (A-01, A-03, H-11, R-02, L-07, W-01)
+/// are the same physical items as the demo documents in `items`, so scanning
+/// those codes keeps working and keeps the unit status in sync.
+library;
 
 import '../models/catalog.dart';
 import '../models/localized_text.dart';
 import 'translations.dart';
 
-/// Debug-only sample catalog: categories, models, units and branches.
-/// Written once, when the `categories` collection is empty.
-///
-/// Units whose id is a legacy item code (A-01, A-03, H-11, R-02, L-07, W-01)
-/// are the same physical items as the demo documents in `items`, so scanning
-/// those codes keeps working and keeps the unit status in sync.
-Future<void> seedCatalogIfEmpty(FirebaseFirestore db) async {
-  if (!kDebugMode) return;
-  final existing = await db.collection('categories').limit(1).get();
-  if (existing.docs.isNotEmpty) return;
+/// One document of the seed: collection, fixed document id and its fields.
+typedef SeedDoc = ({String collection, String id, Map<String, dynamic> data});
 
-  final ops = <(DocumentReference<Map<String, dynamic>>, Map<String, dynamic>)>[];
+List<SeedDoc> buildCatalogSeed() {
+  final docs = <SeedDoc>[];
   void put(String col, String id, Map<String, dynamic> data) =>
-      ops.add((db.collection(col).doc(id), data));
+      docs.add((collection: col, id: id, data: data));
 
   for (final c in _categories) {
     put('categories', c.id, c.toMap());
@@ -66,22 +69,12 @@ Future<void> seedCatalogIfEmpty(FirebaseFirestore db) async {
         status: status,
         qrCode: 'LABAI:$id',
       );
-      put('units', id, {
-        ...unit.toMap(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      });
+      put('units', id, unit.toMap());
     }
     modelIndex++;
   }
 
-  // Firestore allows 500 writes per batch.
-  for (var start = 0; start < ops.length; start += 400) {
-    final batch = db.batch();
-    for (final op in ops.skip(start).take(400)) {
-      batch.set(op.$1, op.$2);
-    }
-    await batch.commit();
-  }
+  return docs;
 }
 
 List<String> _defaultBox(String category) => switch (category) {

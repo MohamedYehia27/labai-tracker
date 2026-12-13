@@ -1,0 +1,4611 @@
+[
+  {
+    "collection": "categories",
+    "id": "laptops",
+    "data": {
+      "name": {
+        "en": "Laptops",
+        "ar": "حواسيب محمولة",
+        "he": "מחשבים ניידים"
+      },
+      "iconKey": "laptop",
+      "colorHex": "#246C67",
+      "tintHex": "#E3F0EE",
+      "order": 0
+    }
+  },
+  {
+    "collection": "categories",
+    "id": "workstations",
+    "data": {
+      "name": {
+        "en": "Workstations",
+        "ar": "محطات عمل",
+        "he": "תחנות עבודה"
+      },
+      "iconKey": "desktop",
+      "colorHex": "#3A6E80",
+      "tintHex": "#E4EFF2",
+      "order": 1
+    }
+  },
+  {
+    "collection": "categories",
+    "id": "boards",
+    "data": {
+      "name": {
+        "en": "Dev boards",
+        "ar": "لوحات تطوير",
+        "he": "לוחות פיתוח"
+      },
+      "iconKey": "board",
+      "colorHex": "#4B6F2E",
+      "tintHex": "#EAF2E2",
+      "order": 2
+    }
+  },
+  {
+    "collection": "categories",
+    "id": "sensors",
+    "data": {
+      "name": {
+        "en": "Sensors",
+        "ar": "حساسات",
+        "he": "חיישנים"
+      },
+      "iconKey": "sensor",
+      "colorHex": "#A4573A",
+      "tintHex": "#F7EAE3",
+      "order": 3
+    }
+  },
+  {
+    "collection": "categories",
+    "id": "measurement",
+    "data": {
+      "name": {
+        "en": "Measurement",
+        "ar": "أجهزة قياس",
+        "he": "מכשירי מדידה"
+      },
+      "iconKey": "meter",
+      "colorHex": "#935049",
+      "tintHex": "#F4E9E8",
+      "order": 4
+    }
+  },
+  {
+    "collection": "categories",
+    "id": "cables",
+    "data": {
+      "name": {
+        "en": "Cables & power",
+        "ar": "كابلات وطاقة",
+        "he": "כבלים וחשמל"
+      },
+      "iconKey": "cable",
+      "colorHex": "#7A6125",
+      "tintHex": "#F6EEDB",
+      "order": 5
+    }
+  },
+  {
+    "collection": "branches",
+    "id": "eng-lab",
+    "data": {
+      "name": {
+        "en": "Engineering lab · Bldg 3",
+        "ar": "مختبر الهندسة · مبنى 3",
+        "he": "מעבדת הנדסה · בניין 3"
+      },
+      "hours": {
+        "en": "Open until 18:00",
+        "ar": "مفتوح حتى 18:00",
+        "he": "פתוח עד 18:00"
+      },
+      "location": {
+        "en": "Building 3, ground floor",
+        "ar": "المبنى 3، الطابق الأرضي",
+        "he": "בניין 3, קומת קרקע"
+      }
+    }
+  },
+  {
+    "collection": "branches",
+    "id": "library",
+    "data": {
+      "name": {
+        "en": "Library counter",
+        "ar": "كاونتر المكتبة",
+        "he": "דלפק הספרייה"
+      },
+      "hours": {
+        "en": "Open until 20:00",
+        "ar": "مفتوح حتى 20:00",
+        "he": "פתוח עד 20:00"
+      },
+      "location": {
+        "en": "Main library, entrance hall",
+        "ar": "المكتبة الرئيسية، قاعة المدخل",
+        "he": "הספרייה המרכזית, אולם הכניסה"
+      }
+    }
+  },
+  {
+    "collection": "branches",
+    "id": "cs-112",
+    "data": {
+      "name": {
+        "en": "CS building · Room 112",
+        "ar": "مبنى الحاسوب · غرفة 112",
+        "he": "בניין מחשבים · חדר 112"
+      },
+      "hours": {
+        "en": "Open until 16:00",
+        "ar": "مفتوح حتى 16:00",
+        "he": "פתוח עד 16:00"
+      },
+      "location": {
+        "en": "CS building, first floor",
+        "ar": "مبنى الحاسوب، الطابق الأول",
+        "he": "בניין מחשבים, קומה ראשונה"
+      }
+    }
+  },
+  {
+    "collection": "models",
+    "id": "dell-xps-15",
+    "data": {
+      "categoryId": "laptops",
+      "name": "Dell XPS 15",
+      "specs": "i7 · 32 GB · RTX 4050",
+      "tags": [
+        {
+          "en": "AI / GPU",
+          "ar": "ذكاء اصطناعي / GPU",
+          "he": "AI / GPU"
+        }
+      ],
+      "os": "win",
+      "configurations": [
+        {
+          "name": "Standard",
+          "specs": "i7 · 32 GB · RTX 4050 · 1 TB"
+        },
+        {
+          "name": "Creator",
+          "specs": "i9 · 64 GB · RTX 4060 · 2 TB"
+        }
+      ],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger 130 W",
+          "ar": "شاحن 130 واط",
+          "he": "מטען 130W"
+        },
+        {
+          "en": "USB-C dock",
+          "ar": "محطة توصيل USB-C",
+          "he": "תחנת עגינה USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 0
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-xps-15-01",
+    "data": {
+      "modelId": "dell-xps-15",
+      "configName": "Standard",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:dell-xps-15-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-xps-15-02",
+    "data": {
+      "modelId": "dell-xps-15",
+      "configName": "Creator",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:dell-xps-15-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-xps-15-03",
+    "data": {
+      "modelId": "dell-xps-15",
+      "configName": "Standard",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:dell-xps-15-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-xps-15-04",
+    "data": {
+      "modelId": "dell-xps-15",
+      "configName": "Creator",
+      "branchId": "eng-lab",
+      "status": "maintenance",
+      "qrCode": "LABAI:dell-xps-15-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-xps-15-05",
+    "data": {
+      "modelId": "dell-xps-15",
+      "configName": "Standard",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:dell-xps-15-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-xps-15-06",
+    "data": {
+      "modelId": "dell-xps-15",
+      "configName": "Creator",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:dell-xps-15-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "macbook-air-m3",
+    "data": {
+      "categoryId": "laptops",
+      "name": "MacBook Air M3",
+      "specs": "M3 · 16 GB · 512 GB",
+      "tags": [
+        {
+          "en": "Lightweight",
+          "ar": "خفيف الوزن",
+          "he": "קל משקל"
+        }
+      ],
+      "os": "mac",
+      "configurations": [
+        {
+          "name": "16 GB",
+          "specs": "M3 · 16 GB · 512 GB"
+        },
+        {
+          "name": "24 GB",
+          "specs": "M3 · 24 GB · 1 TB"
+        }
+      ],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "MagSafe charger",
+          "ar": "شاحن MagSafe",
+          "he": "מטען MagSafe"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 1
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-air-m3-01",
+    "data": {
+      "modelId": "macbook-air-m3",
+      "configName": "16 GB",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:macbook-air-m3-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-air-m3-02",
+    "data": {
+      "modelId": "macbook-air-m3",
+      "configName": "24 GB",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:macbook-air-m3-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-air-m3-03",
+    "data": {
+      "modelId": "macbook-air-m3",
+      "configName": "16 GB",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:macbook-air-m3-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-air-m3-04",
+    "data": {
+      "modelId": "macbook-air-m3",
+      "configName": "24 GB",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:macbook-air-m3-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-air-m3-05",
+    "data": {
+      "modelId": "macbook-air-m3",
+      "configName": "16 GB",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:macbook-air-m3-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "macbook-pro-14",
+    "data": {
+      "categoryId": "laptops",
+      "name": "MacBook Pro 14 M3 Pro",
+      "specs": "M3 Pro · 18 GB · 512 GB",
+      "tags": [
+        {
+          "en": "iOS dev",
+          "ar": "تطوير iOS",
+          "he": "פיתוח iOS"
+        }
+      ],
+      "os": "mac",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger",
+          "ar": "شاحن",
+          "he": "מטען"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 2
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-pro-14-01",
+    "data": {
+      "modelId": "macbook-pro-14",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:macbook-pro-14-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-pro-14-02",
+    "data": {
+      "modelId": "macbook-pro-14",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:macbook-pro-14-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-pro-14-03",
+    "data": {
+      "modelId": "macbook-pro-14",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:macbook-pro-14-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "macbook-pro-14-04",
+    "data": {
+      "modelId": "macbook-pro-14",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:macbook-pro-14-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "thinkpad-x1",
+    "data": {
+      "categoryId": "laptops",
+      "name": "ThinkPad X1 Carbon",
+      "specs": "i7 · 16 GB · Ubuntu",
+      "tags": [
+        {
+          "en": "Linux-ready",
+          "ar": "جاهز لـ Linux",
+          "he": "מוכן ללינוקס"
+        }
+      ],
+      "os": "linux",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger",
+          "ar": "شاحن",
+          "he": "מטען"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 3
+    }
+  },
+  {
+    "collection": "units",
+    "id": "thinkpad-x1-01",
+    "data": {
+      "modelId": "thinkpad-x1",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "reserved",
+      "qrCode": "LABAI:thinkpad-x1-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "thinkpad-x1-02",
+    "data": {
+      "modelId": "thinkpad-x1",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:thinkpad-x1-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "thinkpad-x1-03",
+    "data": {
+      "modelId": "thinkpad-x1",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "maintenance",
+      "qrCode": "LABAI:thinkpad-x1-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "thinkpad-x1-04",
+    "data": {
+      "modelId": "thinkpad-x1",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:thinkpad-x1-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "thinkpad-x1-05",
+    "data": {
+      "modelId": "thinkpad-x1",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:thinkpad-x1-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "legion-5",
+    "data": {
+      "categoryId": "laptops",
+      "name": "Lenovo Legion 5",
+      "specs": "Ryzen 7 · 16 GB · RTX 4060",
+      "tags": [
+        {
+          "en": "AI / GPU",
+          "ar": "ذكاء اصطناعي / GPU",
+          "he": "AI / GPU"
+        }
+      ],
+      "os": "win",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger",
+          "ar": "شاحن",
+          "he": "מטען"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 4
+    }
+  },
+  {
+    "collection": "units",
+    "id": "legion-5-01",
+    "data": {
+      "modelId": "legion-5",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:legion-5-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "legion-5-02",
+    "data": {
+      "modelId": "legion-5",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:legion-5-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "legion-5-03",
+    "data": {
+      "modelId": "legion-5",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:legion-5-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "legion-5-04",
+    "data": {
+      "modelId": "legion-5",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:legion-5-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "rog-g14",
+    "data": {
+      "categoryId": "laptops",
+      "name": "ASUS ROG Zephyrus G14",
+      "specs": "Ryzen 9 · 32 GB · RTX 4070",
+      "tags": [
+        {
+          "en": "AI / GPU",
+          "ar": "ذكاء اصطناعي / GPU",
+          "he": "AI / GPU"
+        }
+      ],
+      "os": "win",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger",
+          "ar": "شاحن",
+          "he": "מטען"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 5
+    }
+  },
+  {
+    "collection": "units",
+    "id": "rog-g14-01",
+    "data": {
+      "modelId": "rog-g14",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:rog-g14-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "rog-g14-02",
+    "data": {
+      "modelId": "rog-g14",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:rog-g14-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "rog-g14-03",
+    "data": {
+      "modelId": "rog-g14",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:rog-g14-03"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "elitebook-840",
+    "data": {
+      "categoryId": "laptops",
+      "name": "HP EliteBook 840",
+      "specs": "i5 · 16 GB · 512 GB",
+      "tags": [
+        {
+          "en": "Office",
+          "ar": "مكتبي",
+          "he": "משרדי"
+        }
+      ],
+      "os": "win",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger",
+          "ar": "شاحن",
+          "he": "מטען"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 6
+    }
+  },
+  {
+    "collection": "units",
+    "id": "elitebook-840-01",
+    "data": {
+      "modelId": "elitebook-840",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:elitebook-840-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "elitebook-840-02",
+    "data": {
+      "modelId": "elitebook-840",
+      "configName": "",
+      "branchId": "library",
+      "status": "maintenance",
+      "qrCode": "LABAI:elitebook-840-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "elitebook-840-03",
+    "data": {
+      "modelId": "elitebook-840",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:elitebook-840-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "elitebook-840-04",
+    "data": {
+      "modelId": "elitebook-840",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:elitebook-840-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "elitebook-840-05",
+    "data": {
+      "modelId": "elitebook-840",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:elitebook-840-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "elitebook-840-06",
+    "data": {
+      "modelId": "elitebook-840",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:elitebook-840-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "latitude-5440",
+    "data": {
+      "categoryId": "laptops",
+      "name": "Dell Latitude 5440",
+      "specs": "i5 · 16 GB · 512 GB",
+      "tags": [
+        {
+          "en": "Office",
+          "ar": "مكتبي",
+          "he": "משרדי"
+        }
+      ],
+      "os": "win",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger",
+          "ar": "شاحن",
+          "he": "מטען"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 7
+    }
+  },
+  {
+    "collection": "units",
+    "id": "L-07",
+    "data": {
+      "modelId": "latitude-5440",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:L-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "latitude-5440-02",
+    "data": {
+      "modelId": "latitude-5440",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:latitude-5440-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "latitude-5440-03",
+    "data": {
+      "modelId": "latitude-5440",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:latitude-5440-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "latitude-5440-04",
+    "data": {
+      "modelId": "latitude-5440",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:latitude-5440-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "latitude-5440-05",
+    "data": {
+      "modelId": "latitude-5440",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:latitude-5440-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "surface-laptop-5",
+    "data": {
+      "categoryId": "laptops",
+      "name": "Surface Laptop 5",
+      "specs": "i7 · 16 GB · 512 GB",
+      "tags": [
+        {
+          "en": "Lightweight",
+          "ar": "خفيف الوزن",
+          "he": "קל משקל"
+        }
+      ],
+      "os": "win",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Laptop",
+          "ar": "حاسوب محمول",
+          "he": "מחשב נייד"
+        },
+        {
+          "en": "Charger",
+          "ar": "شاحن",
+          "he": "מטען"
+        },
+        {
+          "en": "USB-C cable",
+          "ar": "كابل USB-C",
+          "he": "כבל USB-C"
+        },
+        {
+          "en": "Carry sleeve",
+          "ar": "جراب حمل",
+          "he": "נרתיק נשיאה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 8
+    }
+  },
+  {
+    "collection": "units",
+    "id": "surface-laptop-5-01",
+    "data": {
+      "modelId": "surface-laptop-5",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:surface-laptop-5-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "surface-laptop-5-02",
+    "data": {
+      "modelId": "surface-laptop-5",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:surface-laptop-5-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "surface-laptop-5-03",
+    "data": {
+      "modelId": "surface-laptop-5",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:surface-laptop-5-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "surface-laptop-5-04",
+    "data": {
+      "modelId": "surface-laptop-5",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:surface-laptop-5-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "rtx-4090-workstation",
+    "data": {
+      "categoryId": "workstations",
+      "name": "RTX 4090 Workstation",
+      "specs": "Ryzen 9 · 64 GB · RTX 4090",
+      "tags": [
+        {
+          "en": "AI / GPU",
+          "ar": "ذكاء اصطناعي / GPU",
+          "he": "AI / GPU"
+        }
+      ],
+      "os": "win",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Computer",
+          "ar": "حاسوب",
+          "he": "מחשב"
+        },
+        {
+          "en": "Keyboard",
+          "ar": "لوحة مفاتيح",
+          "he": "מקלדת"
+        },
+        {
+          "en": "Mouse",
+          "ar": "فأرة",
+          "he": "עכבר"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        }
+      ],
+      "imageUrl": null,
+      "order": 9
+    }
+  },
+  {
+    "collection": "units",
+    "id": "W-01",
+    "data": {
+      "modelId": "rtx-4090-workstation",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:W-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "rtx-4090-workstation-02",
+    "data": {
+      "modelId": "rtx-4090-workstation",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:rtx-4090-workstation-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "rtx-4090-workstation-03",
+    "data": {
+      "modelId": "rtx-4090-workstation",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:rtx-4090-workstation-03"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "imac-24",
+    "data": {
+      "categoryId": "workstations",
+      "name": "iMac 24\"",
+      "specs": "M3 · 16 GB · 4.5K display",
+      "tags": [
+        {
+          "en": "iOS dev",
+          "ar": "تطوير iOS",
+          "he": "פיתוח iOS"
+        }
+      ],
+      "os": "mac",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Computer",
+          "ar": "حاسوب",
+          "he": "מחשב"
+        },
+        {
+          "en": "Keyboard",
+          "ar": "لوحة مفاتيح",
+          "he": "מקלדת"
+        },
+        {
+          "en": "Mouse",
+          "ar": "فأرة",
+          "he": "עכבר"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        }
+      ],
+      "imageUrl": null,
+      "order": 10
+    }
+  },
+  {
+    "collection": "units",
+    "id": "imac-24-01",
+    "data": {
+      "modelId": "imac-24",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:imac-24-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "imac-24-02",
+    "data": {
+      "modelId": "imac-24",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:imac-24-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "imac-24-03",
+    "data": {
+      "modelId": "imac-24",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "reserved",
+      "qrCode": "LABAI:imac-24-03"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "dell-precision",
+    "data": {
+      "categoryId": "workstations",
+      "name": "Dell Precision 3680",
+      "specs": "Xeon · 64 GB · RTX A2000",
+      "tags": [
+        {
+          "en": "Linux-ready",
+          "ar": "جاهز لـ Linux",
+          "he": "מוכן ללינוקס"
+        }
+      ],
+      "os": "linux",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Computer",
+          "ar": "حاسوب",
+          "he": "מחשב"
+        },
+        {
+          "en": "Keyboard",
+          "ar": "لوحة مفاتيح",
+          "he": "מקלדת"
+        },
+        {
+          "en": "Mouse",
+          "ar": "فأرة",
+          "he": "עכבר"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        }
+      ],
+      "imageUrl": null,
+      "order": 11
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-precision-01",
+    "data": {
+      "modelId": "dell-precision",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:dell-precision-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-precision-02",
+    "data": {
+      "modelId": "dell-precision",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:dell-precision-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dell-precision-03",
+    "data": {
+      "modelId": "dell-precision",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:dell-precision-03"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "hp-z2",
+    "data": {
+      "categoryId": "workstations",
+      "name": "HP Z2 Tower G9",
+      "specs": "i9 · 32 GB · RTX 4070",
+      "tags": [
+        {
+          "en": "Office",
+          "ar": "مكتبي",
+          "he": "משרדי"
+        }
+      ],
+      "os": "win",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Computer",
+          "ar": "حاسوب",
+          "he": "מחשב"
+        },
+        {
+          "en": "Keyboard",
+          "ar": "لوحة مفاتيح",
+          "he": "מקלדת"
+        },
+        {
+          "en": "Mouse",
+          "ar": "فأرة",
+          "he": "עכבר"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        }
+      ],
+      "imageUrl": null,
+      "order": 12
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hp-z2-01",
+    "data": {
+      "modelId": "hp-z2",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:hp-z2-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hp-z2-02",
+    "data": {
+      "modelId": "hp-z2",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:hp-z2-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hp-z2-03",
+    "data": {
+      "modelId": "hp-z2",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:hp-z2-03"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "arduino-uno-kit",
+    "data": {
+      "categoryId": "boards",
+      "name": "Arduino Uno starter kit",
+      "specs": "12 components",
+      "tags": [
+        {
+          "en": "Beginner",
+          "ar": "للمبتدئين",
+          "he": "למתחילים"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Arduino Uno R3",
+          "ar": "لوحة Arduino Uno R3",
+          "he": "לוח Arduino Uno R3"
+        },
+        {
+          "en": "USB cable",
+          "ar": "كابل USB",
+          "he": "כבל USB"
+        },
+        {
+          "en": "Breadboard",
+          "ar": "لوحة تجارب",
+          "he": "מטריצת חיבורים"
+        },
+        {
+          "en": "Jumper wires ×20",
+          "ar": "أسلاك توصيل ×20",
+          "he": "כבלי חיבור ×20"
+        },
+        {
+          "en": "LEDs ×5",
+          "ar": "صمامات LED ×5",
+          "he": "נורות LED ×5"
+        },
+        {
+          "en": "Resistors ×10",
+          "ar": "مقاومات ×10",
+          "he": "נגדים ×10"
+        },
+        {
+          "en": "Push buttons ×2",
+          "ar": "أزرار ضغط ×2",
+          "he": "לחצנים ×2"
+        },
+        {
+          "en": "Potentiometer",
+          "ar": "مقاوم متغيّر",
+          "he": "פוטנציומטר"
+        },
+        {
+          "en": "Buzzer",
+          "ar": "صفّارة",
+          "he": "זמזם"
+        },
+        {
+          "en": "Temperature sensor ×2",
+          "ar": "حساس حرارة ×2",
+          "he": "חיישן טמפרטורה ×2"
+        },
+        {
+          "en": "9V battery clip",
+          "ar": "مشبك بطارية 9 فولت",
+          "he": "מהדק סוללה 9V"
+        },
+        {
+          "en": "LCD 16×2",
+          "ar": "شاشة LCD 16×2",
+          "he": "מסך LCD 16×2"
+        }
+      ],
+      "imageUrl": null,
+      "order": 13
+    }
+  },
+  {
+    "collection": "units",
+    "id": "A-01",
+    "data": {
+      "modelId": "arduino-uno-kit",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:A-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "A-03",
+    "data": {
+      "modelId": "arduino-uno-kit",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:A-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-uno-kit-03",
+    "data": {
+      "modelId": "arduino-uno-kit",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:arduino-uno-kit-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-uno-kit-04",
+    "data": {
+      "modelId": "arduino-uno-kit",
+      "configName": "",
+      "branchId": "library",
+      "status": "maintenance",
+      "qrCode": "LABAI:arduino-uno-kit-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-uno-kit-05",
+    "data": {
+      "modelId": "arduino-uno-kit",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:arduino-uno-kit-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-uno-kit-06",
+    "data": {
+      "modelId": "arduino-uno-kit",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:arduino-uno-kit-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "raspberry-pi-5",
+    "data": {
+      "categoryId": "boards",
+      "name": "Raspberry Pi 5 8 GB",
+      "specs": "8 GB · Wi-Fi 5 · PCIe",
+      "tags": [
+        {
+          "en": "Linux-ready",
+          "ar": "جاهز لـ Linux",
+          "he": "מוכן ללינוקס"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Raspberry Pi 5",
+          "ar": "Raspberry Pi 5",
+          "he": "Raspberry Pi 5"
+        },
+        {
+          "en": "Power supply 27 W",
+          "ar": "مزوّد طاقة 27 واط",
+          "he": "ספק כוח 27W"
+        },
+        {
+          "en": "microSD card",
+          "ar": "بطاقة microSD",
+          "he": "כרטיס microSD"
+        },
+        {
+          "en": "Case",
+          "ar": "علبة حماية",
+          "he": "מארז"
+        },
+        {
+          "en": "HDMI cable",
+          "ar": "كابل HDMI",
+          "he": "כבל HDMI"
+        }
+      ],
+      "imageUrl": null,
+      "order": 14
+    }
+  },
+  {
+    "collection": "units",
+    "id": "R-02",
+    "data": {
+      "modelId": "raspberry-pi-5",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:R-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "raspberry-pi-5-02",
+    "data": {
+      "modelId": "raspberry-pi-5",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:raspberry-pi-5-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "raspberry-pi-5-03",
+    "data": {
+      "modelId": "raspberry-pi-5",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:raspberry-pi-5-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "raspberry-pi-5-04",
+    "data": {
+      "modelId": "raspberry-pi-5",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:raspberry-pi-5-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "raspberry-pi-5-05",
+    "data": {
+      "modelId": "raspberry-pi-5",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:raspberry-pi-5-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "raspberry-pi-5-06",
+    "data": {
+      "modelId": "raspberry-pi-5",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:raspberry-pi-5-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "esp32-iot-kit",
+    "data": {
+      "categoryId": "boards",
+      "name": "ESP32 IoT kit",
+      "specs": "Wi-Fi · Bluetooth · 8 modules",
+      "tags": [
+        {
+          "en": "IoT",
+          "ar": "إنترنت الأشياء",
+          "he": "אינטרנט הדברים"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Board",
+          "ar": "لوحة",
+          "he": "לוח"
+        },
+        {
+          "en": "USB cable",
+          "ar": "كابل USB",
+          "he": "כבל USB"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 15
+    }
+  },
+  {
+    "collection": "units",
+    "id": "esp32-iot-kit-01",
+    "data": {
+      "modelId": "esp32-iot-kit",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:esp32-iot-kit-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "esp32-iot-kit-02",
+    "data": {
+      "modelId": "esp32-iot-kit",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:esp32-iot-kit-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "esp32-iot-kit-03",
+    "data": {
+      "modelId": "esp32-iot-kit",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:esp32-iot-kit-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "esp32-iot-kit-04",
+    "data": {
+      "modelId": "esp32-iot-kit",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:esp32-iot-kit-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "esp32-iot-kit-05",
+    "data": {
+      "modelId": "esp32-iot-kit",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:esp32-iot-kit-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "stm32-nucleo",
+    "data": {
+      "categoryId": "boards",
+      "name": "STM32 Nucleo-64",
+      "specs": "Cortex-M4 · 180 MHz",
+      "tags": [
+        {
+          "en": "Embedded",
+          "ar": "أنظمة مدمجة",
+          "he": "מערכות משובצות"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Board",
+          "ar": "لوحة",
+          "he": "לוח"
+        },
+        {
+          "en": "USB cable",
+          "ar": "كابل USB",
+          "he": "כבל USB"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 16
+    }
+  },
+  {
+    "collection": "units",
+    "id": "stm32-nucleo-01",
+    "data": {
+      "modelId": "stm32-nucleo",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:stm32-nucleo-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "stm32-nucleo-02",
+    "data": {
+      "modelId": "stm32-nucleo",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:stm32-nucleo-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "stm32-nucleo-03",
+    "data": {
+      "modelId": "stm32-nucleo",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "maintenance",
+      "qrCode": "LABAI:stm32-nucleo-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "stm32-nucleo-04",
+    "data": {
+      "modelId": "stm32-nucleo",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:stm32-nucleo-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "jetson-nano",
+    "data": {
+      "categoryId": "boards",
+      "name": "NVIDIA Jetson Nano",
+      "specs": "4 GB · 128 CUDA cores",
+      "tags": [
+        {
+          "en": "AI / GPU",
+          "ar": "ذكاء اصطناعي / GPU",
+          "he": "AI / GPU"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Board",
+          "ar": "لوحة",
+          "he": "לוח"
+        },
+        {
+          "en": "USB cable",
+          "ar": "كابل USB",
+          "he": "כבל USB"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 17
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jetson-nano-01",
+    "data": {
+      "modelId": "jetson-nano",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:jetson-nano-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jetson-nano-02",
+    "data": {
+      "modelId": "jetson-nano",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:jetson-nano-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jetson-nano-03",
+    "data": {
+      "modelId": "jetson-nano",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:jetson-nano-03"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "arduino-mega",
+    "data": {
+      "categoryId": "boards",
+      "name": "Arduino Mega 2560",
+      "specs": "54 I/O pins",
+      "tags": [
+        {
+          "en": "Beginner",
+          "ar": "للمبتدئين",
+          "he": "למתחילים"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Board",
+          "ar": "لوحة",
+          "he": "לוח"
+        },
+        {
+          "en": "USB cable",
+          "ar": "كابل USB",
+          "he": "כבל USB"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 18
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-mega-01",
+    "data": {
+      "modelId": "arduino-mega",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:arduino-mega-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-mega-02",
+    "data": {
+      "modelId": "arduino-mega",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:arduino-mega-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-mega-03",
+    "data": {
+      "modelId": "arduino-mega",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:arduino-mega-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "arduino-mega-04",
+    "data": {
+      "modelId": "arduino-mega",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:arduino-mega-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "microbit",
+    "data": {
+      "categoryId": "boards",
+      "name": "micro:bit v2",
+      "specs": "Accelerometer · Bluetooth",
+      "tags": [
+        {
+          "en": "Beginner",
+          "ar": "للمبتدئين",
+          "he": "למתחילים"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Board",
+          "ar": "لوحة",
+          "he": "לוח"
+        },
+        {
+          "en": "USB cable",
+          "ar": "كابل USB",
+          "he": "כבל USB"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 19
+    }
+  },
+  {
+    "collection": "units",
+    "id": "microbit-01",
+    "data": {
+      "modelId": "microbit",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:microbit-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "microbit-02",
+    "data": {
+      "modelId": "microbit",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "maintenance",
+      "qrCode": "LABAI:microbit-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "microbit-03",
+    "data": {
+      "modelId": "microbit",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:microbit-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "microbit-04",
+    "data": {
+      "modelId": "microbit",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:microbit-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "microbit-05",
+    "data": {
+      "modelId": "microbit",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:microbit-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "microbit-06",
+    "data": {
+      "modelId": "microbit",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:microbit-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "sensor-pack-37",
+    "data": {
+      "categoryId": "sensors",
+      "name": "37-in-1 sensor pack",
+      "specs": "37 modules",
+      "tags": [
+        {
+          "en": "Beginner",
+          "ar": "للمبتدئين",
+          "he": "למתחילים"
+        }
+      ],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "37 sensor modules",
+          "ar": "37 وحدة حساس",
+          "he": "37 מודולי חיישנים"
+        },
+        {
+          "en": "Storage box",
+          "ar": "علبة تخزين",
+          "he": "קופסת אחסון"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 20
+    }
+  },
+  {
+    "collection": "units",
+    "id": "H-11",
+    "data": {
+      "modelId": "sensor-pack-37",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:H-11"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "sensor-pack-37-02",
+    "data": {
+      "modelId": "sensor-pack-37",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:sensor-pack-37-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "sensor-pack-37-03",
+    "data": {
+      "modelId": "sensor-pack-37",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:sensor-pack-37-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "sensor-pack-37-04",
+    "data": {
+      "modelId": "sensor-pack-37",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "reserved",
+      "qrCode": "LABAI:sensor-pack-37-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "hc-sr04",
+    "data": {
+      "categoryId": "sensors",
+      "name": "HC-SR04 ultrasonic",
+      "specs": "Distance 2–400 cm",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 21
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-01",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:hc-sr04-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-02",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:hc-sr04-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-03",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:hc-sr04-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-04",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:hc-sr04-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-05",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:hc-sr04-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-06",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:hc-sr04-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-07",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:hc-sr04-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hc-sr04-08",
+    "data": {
+      "modelId": "hc-sr04",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:hc-sr04-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "dht22",
+    "data": {
+      "categoryId": "sensors",
+      "name": "DHT22",
+      "specs": "Temperature and humidity",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 22
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-01",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "library",
+      "status": "maintenance",
+      "qrCode": "LABAI:dht22-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-02",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:dht22-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-03",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:dht22-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-04",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:dht22-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-05",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:dht22-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-06",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:dht22-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-07",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:dht22-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "dht22-08",
+    "data": {
+      "modelId": "dht22",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:dht22-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "pir",
+    "data": {
+      "categoryId": "sensors",
+      "name": "PIR motion sensor",
+      "specs": "HC-SR501 · 7 m range",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 23
+    }
+  },
+  {
+    "collection": "units",
+    "id": "pir-01",
+    "data": {
+      "modelId": "pir",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:pir-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "pir-02",
+    "data": {
+      "modelId": "pir",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:pir-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "pir-03",
+    "data": {
+      "modelId": "pir",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:pir-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "pir-04",
+    "data": {
+      "modelId": "pir",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:pir-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "pir-05",
+    "data": {
+      "modelId": "pir",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "maintenance",
+      "qrCode": "LABAI:pir-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "pir-06",
+    "data": {
+      "modelId": "pir",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:pir-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "mpu6050",
+    "data": {
+      "categoryId": "sensors",
+      "name": "MPU6050",
+      "specs": "6-axis accelerometer and gyro",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 24
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mpu6050-01",
+    "data": {
+      "modelId": "mpu6050",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:mpu6050-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mpu6050-02",
+    "data": {
+      "modelId": "mpu6050",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:mpu6050-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mpu6050-03",
+    "data": {
+      "modelId": "mpu6050",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:mpu6050-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mpu6050-04",
+    "data": {
+      "modelId": "mpu6050",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:mpu6050-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mpu6050-05",
+    "data": {
+      "modelId": "mpu6050",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:mpu6050-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mpu6050-06",
+    "data": {
+      "modelId": "mpu6050",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:mpu6050-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "bmp280",
+    "data": {
+      "categoryId": "sensors",
+      "name": "BMP280",
+      "specs": "Pressure and altitude",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 25
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bmp280-01",
+    "data": {
+      "modelId": "bmp280",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:bmp280-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bmp280-02",
+    "data": {
+      "modelId": "bmp280",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:bmp280-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bmp280-03",
+    "data": {
+      "modelId": "bmp280",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:bmp280-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bmp280-04",
+    "data": {
+      "modelId": "bmp280",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:bmp280-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bmp280-05",
+    "data": {
+      "modelId": "bmp280",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:bmp280-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "mq2",
+    "data": {
+      "categoryId": "sensors",
+      "name": "MQ-2 gas sensor",
+      "specs": "Smoke and LPG",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 26
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mq2-01",
+    "data": {
+      "modelId": "mq2",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:mq2-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mq2-02",
+    "data": {
+      "modelId": "mq2",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "reserved",
+      "qrCode": "LABAI:mq2-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mq2-03",
+    "data": {
+      "modelId": "mq2",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:mq2-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "mq2-04",
+    "data": {
+      "modelId": "mq2",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "maintenance",
+      "qrCode": "LABAI:mq2-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "ldr",
+    "data": {
+      "categoryId": "sensors",
+      "name": "LDR light sensor",
+      "specs": "Analog light level",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 27
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ldr-01",
+    "data": {
+      "modelId": "ldr",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:ldr-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ldr-02",
+    "data": {
+      "modelId": "ldr",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:ldr-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ldr-03",
+    "data": {
+      "modelId": "ldr",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:ldr-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ldr-04",
+    "data": {
+      "modelId": "ldr",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:ldr-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ldr-05",
+    "data": {
+      "modelId": "ldr",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:ldr-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ldr-06",
+    "data": {
+      "modelId": "ldr",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "reserved",
+      "qrCode": "LABAI:ldr-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "soil-moisture",
+    "data": {
+      "categoryId": "sensors",
+      "name": "Soil moisture sensor",
+      "specs": "Capacitive",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 28
+    }
+  },
+  {
+    "collection": "units",
+    "id": "soil-moisture-01",
+    "data": {
+      "modelId": "soil-moisture",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:soil-moisture-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "soil-moisture-02",
+    "data": {
+      "modelId": "soil-moisture",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:soil-moisture-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "soil-moisture-03",
+    "data": {
+      "modelId": "soil-moisture",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:soil-moisture-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "soil-moisture-04",
+    "data": {
+      "modelId": "soil-moisture",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:soil-moisture-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "soil-moisture-05",
+    "data": {
+      "modelId": "soil-moisture",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:soil-moisture-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "ds18b20",
+    "data": {
+      "categoryId": "sensors",
+      "name": "DS18B20 probe",
+      "specs": "Waterproof temperature",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 29
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ds18b20-01",
+    "data": {
+      "modelId": "ds18b20",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "reserved",
+      "qrCode": "LABAI:ds18b20-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ds18b20-02",
+    "data": {
+      "modelId": "ds18b20",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:ds18b20-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ds18b20-03",
+    "data": {
+      "modelId": "ds18b20",
+      "configName": "",
+      "branchId": "library",
+      "status": "maintenance",
+      "qrCode": "LABAI:ds18b20-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ds18b20-04",
+    "data": {
+      "modelId": "ds18b20",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:ds18b20-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ds18b20-05",
+    "data": {
+      "modelId": "ds18b20",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:ds18b20-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ds18b20-06",
+    "data": {
+      "modelId": "ds18b20",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:ds18b20-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "ir-obstacle",
+    "data": {
+      "categoryId": "sensors",
+      "name": "IR obstacle sensor",
+      "specs": "2–30 cm",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 30
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ir-obstacle-01",
+    "data": {
+      "modelId": "ir-obstacle",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:ir-obstacle-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ir-obstacle-02",
+    "data": {
+      "modelId": "ir-obstacle",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:ir-obstacle-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ir-obstacle-03",
+    "data": {
+      "modelId": "ir-obstacle",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:ir-obstacle-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ir-obstacle-04",
+    "data": {
+      "modelId": "ir-obstacle",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:ir-obstacle-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ir-obstacle-05",
+    "data": {
+      "modelId": "ir-obstacle",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:ir-obstacle-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "sound-sensor",
+    "data": {
+      "categoryId": "sensors",
+      "name": "Sound sensor",
+      "specs": "Microphone module",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 31
+    }
+  },
+  {
+    "collection": "units",
+    "id": "sound-sensor-01",
+    "data": {
+      "modelId": "sound-sensor",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:sound-sensor-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "sound-sensor-02",
+    "data": {
+      "modelId": "sound-sensor",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:sound-sensor-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "sound-sensor-03",
+    "data": {
+      "modelId": "sound-sensor",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:sound-sensor-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "sound-sensor-04",
+    "data": {
+      "modelId": "sound-sensor",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:sound-sensor-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "hall-effect",
+    "data": {
+      "categoryId": "sensors",
+      "name": "Hall effect sensor",
+      "specs": "Magnetic field",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 32
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hall-effect-01",
+    "data": {
+      "modelId": "hall-effect",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:hall-effect-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hall-effect-02",
+    "data": {
+      "modelId": "hall-effect",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "maintenance",
+      "qrCode": "LABAI:hall-effect-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hall-effect-03",
+    "data": {
+      "modelId": "hall-effect",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:hall-effect-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hall-effect-04",
+    "data": {
+      "modelId": "hall-effect",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:hall-effect-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "ttp223",
+    "data": {
+      "categoryId": "sensors",
+      "name": "TTP223 touch sensor",
+      "specs": "Capacitive touch",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Sensor module",
+          "ar": "وحدة الحساس",
+          "he": "מודול חיישן"
+        },
+        {
+          "en": "Dupont cables",
+          "ar": "أسلاك دوبونت",
+          "he": "כבלי דופונט"
+        },
+        {
+          "en": "Quick-start card",
+          "ar": "بطاقة البدء السريع",
+          "he": "כרטיס הפעלה מהירה"
+        }
+      ],
+      "imageUrl": null,
+      "order": 33
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ttp223-01",
+    "data": {
+      "modelId": "ttp223",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:ttp223-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ttp223-02",
+    "data": {
+      "modelId": "ttp223",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:ttp223-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ttp223-03",
+    "data": {
+      "modelId": "ttp223",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:ttp223-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ttp223-04",
+    "data": {
+      "modelId": "ttp223",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "reserved",
+      "qrCode": "LABAI:ttp223-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ttp223-05",
+    "data": {
+      "modelId": "ttp223",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:ttp223-05"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "oscilloscope",
+    "data": {
+      "categoryId": "measurement",
+      "name": "Digital oscilloscope",
+      "specs": "100 MHz · 4 channels",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Oscilloscope",
+          "ar": "راسم الذبذبات",
+          "he": "אוסצילוסקופ"
+        },
+        {
+          "en": "Probes ×4",
+          "ar": "مجسّات ×4",
+          "he": "בדיקים ×4"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        },
+        {
+          "en": "USB cable",
+          "ar": "كابل USB",
+          "he": "כבל USB"
+        }
+      ],
+      "imageUrl": null,
+      "order": 34
+    }
+  },
+  {
+    "collection": "units",
+    "id": "oscilloscope-01",
+    "data": {
+      "modelId": "oscilloscope",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:oscilloscope-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "oscilloscope-02",
+    "data": {
+      "modelId": "oscilloscope",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:oscilloscope-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "oscilloscope-03",
+    "data": {
+      "modelId": "oscilloscope",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:oscilloscope-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "oscilloscope-04",
+    "data": {
+      "modelId": "oscilloscope",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:oscilloscope-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "multimeter",
+    "data": {
+      "categoryId": "measurement",
+      "name": "Digital multimeter",
+      "specs": "True RMS · auto range",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Multimeter",
+          "ar": "مقياس متعدد",
+          "he": "מולטימטר"
+        },
+        {
+          "en": "Test leads",
+          "ar": "أسلاك الاختبار",
+          "he": "כבלי בדיקה"
+        },
+        {
+          "en": "Crocodile clips",
+          "ar": "مشابك تمساح",
+          "he": "קליפסים"
+        }
+      ],
+      "imageUrl": null,
+      "order": 35
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-01",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "maintenance",
+      "qrCode": "LABAI:multimeter-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-02",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-03",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-04",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-05",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-06",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-07",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-08",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-08"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-09",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-09"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "multimeter-10",
+    "data": {
+      "modelId": "multimeter",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:multimeter-10"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "logic-analyzer",
+    "data": {
+      "categoryId": "measurement",
+      "name": "Logic analyzer",
+      "specs": "8 channels · 24 MHz",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Instrument",
+          "ar": "الجهاز",
+          "he": "מכשיר"
+        },
+        {
+          "en": "Probes",
+          "ar": "مجسّات",
+          "he": "בדיקים"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        }
+      ],
+      "imageUrl": null,
+      "order": 36
+    }
+  },
+  {
+    "collection": "units",
+    "id": "logic-analyzer-01",
+    "data": {
+      "modelId": "logic-analyzer",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:logic-analyzer-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "logic-analyzer-02",
+    "data": {
+      "modelId": "logic-analyzer",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:logic-analyzer-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "logic-analyzer-03",
+    "data": {
+      "modelId": "logic-analyzer",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "reserved",
+      "qrCode": "LABAI:logic-analyzer-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "logic-analyzer-04",
+    "data": {
+      "modelId": "logic-analyzer",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:logic-analyzer-04"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "bench-supply",
+    "data": {
+      "categoryId": "measurement",
+      "name": "Bench power supply",
+      "specs": "0–30 V · 0–5 A",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Instrument",
+          "ar": "الجهاز",
+          "he": "מכשיר"
+        },
+        {
+          "en": "Probes",
+          "ar": "مجسّات",
+          "he": "בדיקים"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        }
+      ],
+      "imageUrl": null,
+      "order": 37
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bench-supply-01",
+    "data": {
+      "modelId": "bench-supply",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:bench-supply-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bench-supply-02",
+    "data": {
+      "modelId": "bench-supply",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:bench-supply-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bench-supply-03",
+    "data": {
+      "modelId": "bench-supply",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:bench-supply-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bench-supply-04",
+    "data": {
+      "modelId": "bench-supply",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:bench-supply-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bench-supply-05",
+    "data": {
+      "modelId": "bench-supply",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:bench-supply-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "bench-supply-06",
+    "data": {
+      "modelId": "bench-supply",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:bench-supply-06"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "function-generator",
+    "data": {
+      "categoryId": "measurement",
+      "name": "Function generator",
+      "specs": "1 µHz–25 MHz",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Instrument",
+          "ar": "الجهاز",
+          "he": "מכשיר"
+        },
+        {
+          "en": "Probes",
+          "ar": "مجسّات",
+          "he": "בדיקים"
+        },
+        {
+          "en": "Power cable",
+          "ar": "كابل الطاقة",
+          "he": "כבל חשמל"
+        }
+      ],
+      "imageUrl": null,
+      "order": 38
+    }
+  },
+  {
+    "collection": "units",
+    "id": "function-generator-01",
+    "data": {
+      "modelId": "function-generator",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:function-generator-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "function-generator-02",
+    "data": {
+      "modelId": "function-generator",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:function-generator-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "function-generator-03",
+    "data": {
+      "modelId": "function-generator",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:function-generator-03"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "usb-a-b",
+    "data": {
+      "categoryId": "cables",
+      "name": "USB-A to USB-B cable",
+      "specs": "1.5 m",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 39
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-01",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:usb-a-b-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-02",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:usb-a-b-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-03",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:usb-a-b-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-04",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "maintenance",
+      "qrCode": "LABAI:usb-a-b-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-05",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:usb-a-b-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-06",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:usb-a-b-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-07",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:usb-a-b-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-a-b-08",
+    "data": {
+      "modelId": "usb-a-b",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:usb-a-b-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "usb-c",
+    "data": {
+      "categoryId": "cables",
+      "name": "USB-C cable",
+      "specs": "1 m · 100 W",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 40
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-01",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:usb-c-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-02",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:usb-c-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-03",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:usb-c-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-04",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:usb-c-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-05",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:usb-c-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-06",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "reserved",
+      "qrCode": "LABAI:usb-c-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-07",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:usb-c-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "usb-c-08",
+    "data": {
+      "modelId": "usb-c",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "maintenance",
+      "qrCode": "LABAI:usb-c-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "jumper-mm",
+    "data": {
+      "categoryId": "cables",
+      "name": "Jumper wires M–M",
+      "specs": "40 pcs",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 41
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-01",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-02",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-03",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-04",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-05",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-06",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-07",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-mm-08",
+    "data": {
+      "modelId": "jumper-mm",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:jumper-mm-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "jumper-fm",
+    "data": {
+      "categoryId": "cables",
+      "name": "Jumper wires F–M",
+      "specs": "40 pcs",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 42
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-01",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "reserved",
+      "qrCode": "LABAI:jumper-fm-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-02",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:jumper-fm-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-03",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "maintenance",
+      "qrCode": "LABAI:jumper-fm-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-04",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:jumper-fm-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-05",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:jumper-fm-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-06",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:jumper-fm-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-07",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:jumper-fm-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "jumper-fm-08",
+    "data": {
+      "modelId": "jumper-fm",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:jumper-fm-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "breadboard",
+    "data": {
+      "categoryId": "cables",
+      "name": "Breadboard 830",
+      "specs": "830 tie points",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 43
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-01",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:breadboard-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-02",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:breadboard-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-03",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:breadboard-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-04",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "library",
+      "status": "loaned",
+      "qrCode": "LABAI:breadboard-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-05",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "reserved",
+      "qrCode": "LABAI:breadboard-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-06",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:breadboard-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-07",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "library",
+      "status": "maintenance",
+      "qrCode": "LABAI:breadboard-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "breadboard-08",
+    "data": {
+      "modelId": "breadboard",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:breadboard-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "adapter-12v",
+    "data": {
+      "categoryId": "cables",
+      "name": "12 V power adapter",
+      "specs": "2 A · barrel jack",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 44
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-01",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:adapter-12v-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-02",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:adapter-12v-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-03",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:adapter-12v-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-04",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:adapter-12v-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-05",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:adapter-12v-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-06",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:adapter-12v-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-07",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:adapter-12v-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "adapter-12v-08",
+    "data": {
+      "modelId": "adapter-12v",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:adapter-12v-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "ethernet",
+    "data": {
+      "categoryId": "cables",
+      "name": "Ethernet cable",
+      "specs": "Cat 6 · 2 m",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 45
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-01",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:ethernet-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-02",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "library",
+      "status": "maintenance",
+      "qrCode": "LABAI:ethernet-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-03",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:ethernet-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-04",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:ethernet-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-05",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:ethernet-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-06",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:ethernet-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-07",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "available",
+      "qrCode": "LABAI:ethernet-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "ethernet-08",
+    "data": {
+      "modelId": "ethernet",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:ethernet-08"
+    }
+  },
+  {
+    "collection": "models",
+    "id": "hdmi",
+    "data": {
+      "categoryId": "cables",
+      "name": "HDMI cable",
+      "specs": "1.8 m · 4K",
+      "tags": [],
+      "os": "",
+      "configurations": [],
+      "boxContents": [
+        {
+          "en": "Item",
+          "ar": "الصنف",
+          "he": "פריט"
+        }
+      ],
+      "imageUrl": null,
+      "order": 46
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-01",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:hdmi-01"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-02",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:hdmi-02"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-03",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "loaned",
+      "qrCode": "LABAI:hdmi-03"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-04",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "library",
+      "status": "reserved",
+      "qrCode": "LABAI:hdmi-04"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-05",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "loaned",
+      "qrCode": "LABAI:hdmi-05"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-06",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "eng-lab",
+      "status": "maintenance",
+      "qrCode": "LABAI:hdmi-06"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-07",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "library",
+      "status": "available",
+      "qrCode": "LABAI:hdmi-07"
+    }
+  },
+  {
+    "collection": "units",
+    "id": "hdmi-08",
+    "data": {
+      "modelId": "hdmi",
+      "configName": "",
+      "branchId": "cs-112",
+      "status": "available",
+      "qrCode": "LABAI:hdmi-08"
+    }
+  }
+]
