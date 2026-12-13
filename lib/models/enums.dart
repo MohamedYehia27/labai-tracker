@@ -1,0 +1,68 @@
+/// Enums shared by the app, with their Firestore keys and Hebrew labels.
+/// Kept free of Firebase imports so the business rules can be unit tested.
+library;
+
+enum ItemCategory { kit, laptop, workstation }
+
+enum ItemStatus { available, borrowed, inReview, broken }
+
+enum LoanStatus { active, inReview, closed }
+
+extension ItemCategoryX on ItemCategory {
+  String get key => switch (this) {
+        ItemCategory.kit => 'kit',
+        ItemCategory.laptop => 'laptop',
+        ItemCategory.workstation => 'workstation',
+      };
+
+  String get label => switch (this) {
+        ItemCategory.kit => 'ערכה',
+        ItemCategory.laptop => 'מחשב נייד',
+        ItemCategory.workstation => 'תחנת עבודה',
+      };
+
+  static ItemCategory fromKey(Object? key) => ItemCategory.values.firstWhere(
+        (c) => c.key == key,
+        orElse: () => ItemCategory.kit,
+      );
+}
+
+extension ItemStatusX on ItemStatus {
+  String get key => switch (this) {
+        ItemStatus.available => 'available',
+        ItemStatus.borrowed => 'borrowed',
+        ItemStatus.inReview => 'in_review',
+        ItemStatus.broken => 'broken',
+      };
+
+  String get label => switch (this) {
+        ItemStatus.available => 'זמין',
+        ItemStatus.borrowed => 'מושאל',
+        ItemStatus.inReview => 'בבדיקה',
+        ItemStatus.broken => 'לא תקין',
+      };
+
+  static ItemStatus fromKey(Object? key) => ItemStatus.values.firstWhere(
+        (s) => s.key == key,
+        orElse: () => ItemStatus.broken,
+      );
+}
+
+extension LoanStatusX on LoanStatus {
+  String get key => switch (this) {
+        LoanStatus.active => 'active',
+        LoanStatus.inReview => 'in_review',
+        LoanStatus.closed => 'closed',
+      };
+
+  String get label => switch (this) {
+        LoanStatus.active => 'פעילה',
+        LoanStatus.inReview => 'בבדיקת צוות',
+        LoanStatus.closed => 'הוחזרה',
+      };
+
+  static LoanStatus fromKey(Object? key) => LoanStatus.values.firstWhere(
+        (s) => s.key == key,
+        orElse: () => LoanStatus.closed,
+      );
+}
