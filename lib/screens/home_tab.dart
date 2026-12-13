@@ -1,0 +1,332 @@
+import 'package:flutter/material.dart';
+
+import '../app/services.dart';
+import '../models/app_user.dart';
+import '../models/catalog.dart';
+import '../models/loan.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import '../widgets/catalog_builder.dart';
+import '../widgets/category_tile.dart';
+import '../widgets/equipment_card.dart';
+import '../widgets/messages.dart';
+import '../widgets/skeleton.dart';
+import '../widgets/stat_chip.dart';
+import 'catalog_screen.dart';
+import 'model_details_screen.dart';
+
+/// Home: violet header with greeting, search and stats; categories grid;
+/// available laptops; kits and boards.
+class HomeTab extends StatelessWidget {
+  const HomeTab({super.key, required this.user});
+
+  final AppUser user;
+
+  static String _greeting() {
+    final h = DateTime.now().hour;
+    if (h < 12) return 'Good morning';
+    if (h < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
+
+  void _openModel(BuildContext context, EquipmentModel m) =>
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => ModelDetailsScreen(user: user, modelId: m.id),
+      ));
+
+  void _openCatalog(BuildContext context, {String? categoryId, bool search = false}) =>
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => CatalogScreen(
+          user: user,
+          categoryId: categoryId,
+          autofocusSearch: search,
+          embedded: false,
+        ),
+      ));
+
+  @override
+  Widget build(BuildContext context) {
+    return CatalogBuilder(
+      loading: _Shell(
+        user: user,
+        greeting: _greeting(),
+        searchHint: 'Search items: laptops, Pi, sensors…',
+        free: null,
+        branches: null,
+        onSearch: () {},
+        onNotifications: () {},
+        child: const Padding(
+          padding: EdgeInsets.fromLTRB(20, 24, 20, 0),
+          child: SkeletonList(count: 4, itemHeight: 110),
+        ),
+      ),
+      builder: (context, catalog) {
+        final laptops = catalog.modelsOf('laptops');
+        final availableLaptops =
+            laptops.where((m) => catalog.free(m.id) > 0).toList();
+        const kitIds = [
+          'arduino-uno-kit',
+          'raspberry-pi-5',
+          'esp32-iot-kit',
+          'oscilloscope',
+          'sensor-pack-37',
+          'multimeter',
+        ];
+        final kits = [
+          for (final id in kitIds)
+            if (catalog.model(id) != null) catalog.model(id)!,
+        ];
+        return _Shell(
+          user: user,
+          greeting: _greeting(),
+          searchHint: 'Search ${catalog.totalUnits} items: laptops, Pi, sensors…',
+          free: catalog.freeNow,
+          branches: catalog.branches.length,
+          onSearch: () => _openCatalog(context, search: true),
+          onNotifications: () => showMessage(context, 'No new notifications.'),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const _SectionTitle('Categories'),
+                const SizedBox(height: 12),
+                GridView.count(
+                  crossAxisCount: 3,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 0.92,
+                  children: [
+                    for (final c in catalog.categories)
+                      CategoryTile(
+                        category: c,
+                        units: catalog.categoryUnits(c.id),
+                        models: catalog.modelsOf(c.id).length,
+                        onTap: () => _openCatalog(context, categoryId: c.id),
+                      ),
+                  ],
+                ),
+                if (availableLaptops.isNotEmpty) ...[
+                  const SizedBox(height: 28),
+                  Row(
+                    children: [
+                      const Expanded(child: _SectionTitle('Laptops available')),
+                      TextButton(
+                        onPressed: () =>
+                            _openCatalog(context, categoryId: 'laptops'),
+                        child: Text('See all ${laptops.length} models'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 226,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      clipBehavior: Clip.none,
+                      itemCount: availableLaptops.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 12),
+                      itemBuilder: (context, i) {
+                        final m = availableLaptops[i];
+                        return EquipmentCard(
+                          model: m,
+                          category: catalog.category(m.categoryId),
+                          free: catalog.free(m.id),
+                          total: catalog.total(m.id),
+                          onTap: () => _openModel(context, m),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+                if (kits.isNotEmpty) ...[
+                  const SizedBox(height: 28),
+                  const _SectionTitle('Kits & boards'),
+                  const SizedBox(height: 12),
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: kits.length,
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
+                      mainAxisExtent: 78,
+                    ),
+                    itemBuilder: (context, i) {
+                      final m = kits[i];
+                      return EquipmentCompactCard(
+                        model: m,
+                        category: catalog.category(m.categoryId),
+                        free: catalog.free(m.id),
+                        total: catalog.total(m.id),
+                        onTap: () => _openModel(context, m),
+                      );
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(text,
+      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800));
+}
+
+/// Scrollable page with the violet header on top of [child].
+class _Shell extends StatelessWidget {
+  const _Shell({
+    required this.user,
+    required this.greeting,
+    required this.searchHint,
+    required this.free,
+    required this.branches,
+    required this.onSearch,
+    required this.onNotifications,
+    required this.child,
+  });
+
+  final AppUser user;
+  final String greeting;
+  final String searchHint;
+  final int? free;
+  final int? branches;
+  final VoidCallback onSearch;
+  final VoidCallback onNotifications;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 130),
+      children: [
+        Container(
+          padding: EdgeInsets.fromLTRB(
+              20, MediaQuery.paddingOf(context).top + 16, 20, 24),
+          decoration: const BoxDecoration(
+            color: AppColors.violet,
+            borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(AppTheme.headerRadius)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(greeting,
+                            style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.9),
+                                fontWeight: FontWeight.w600)),
+                        Text('Hi, ${user.firstName}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 26,
+                                fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                  ),
+                  Semantics(
+                    button: true,
+                    label: 'Notifications',
+                    child: Material(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: onNotifications,
+                        child: const SizedBox.square(
+                          dimension: 48,
+                          child: Icon(Icons.notifications_none_rounded,
+                              color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Semantics(
+                button: true,
+                label: searchHint,
+                child: Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: onSearch,
+                    child: Container(
+                      height: 52,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.search_rounded,
+                              color: AppColors.muted),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(searchHint,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    color: AppColors.muted,
+                                    fontWeight: FontWeight.w600)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              StreamBuilder<List<Loan>>(
+                stream: Services.loans.watchMyLoans(user.uid),
+                builder: (context, loans) {
+                  final active =
+                      loans.data?.where((l) => l.isActive).length ?? 0;
+                  return Row(
+                    children: [
+                      Expanded(
+                          child: StatChip(
+                              value: free?.toString() ?? '–',
+                              label: 'Available now')),
+                      const SizedBox(width: 10),
+                      Expanded(
+                          child: StatChip(
+                              value: branches?.toString() ?? '–',
+                              label: 'Lab branches')),
+                      const SizedBox(width: 10),
+                      Expanded(
+                          child: StatChip(
+                              value: '$active',
+                              label: 'Your loans',
+                              lime: true)),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+        child,
+      ],
+    );
+  }
+}

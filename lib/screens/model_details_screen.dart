@@ -1,0 +1,455 @@
+import 'package:flutter/material.dart';
+
+import '../models/app_user.dart';
+import '../models/catalog.dart';
+import '../models/enums.dart';
+import '../domain/loan_rules.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+import '../widgets/catalog_builder.dart';
+import '../widgets/category_visuals.dart';
+import '../widgets/equipment_card.dart';
+import '../widgets/messages.dart';
+import '../widgets/primary_cta_button.dart';
+import '../widgets/skeleton.dart';
+import '../widgets/status_badge.dart';
+import 'scan_flow.dart';
+
+/// Equipment details: hero, configuration choice, pickup branches, box
+/// contents checked by the AI on return, similar models and the borrow CTA.
+class ModelDetailsScreen extends StatefulWidget {
+  const ModelDetailsScreen({super.key, required this.user, required this.modelId});
+
+  final AppUser user;
+  final String modelId;
+
+  @override
+  State<ModelDetailsScreen> createState() => _ModelDetailsScreenState();
+}
+
+class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
+  int _config = 0;
+
+  static ItemCategory _loanCategory(String categoryId) => switch (categoryId) {
+        'laptops' => ItemCategory.laptop,
+        'workstations' => ItemCategory.workstation,
+        _ => ItemCategory.kit,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: CatalogBuilder(
+        loading: ListView(
+          padding: const EdgeInsets.all(20),
+          children: const [
+            SizedBox(height: 40),
+            SkeletonBox(height: 220, radius: 32),
+            SizedBox(height: 20),
+            SkeletonList(count: 3, itemHeight: 90),
+          ],
+        ),
+        builder: (context, catalog) {
+          final model = catalog.model(widget.modelId);
+          if (model == null) {
+            return const EmptyState(
+                icon: Icons.search_off_rounded, message: 'Model not found.');
+          }
+          return _content(context, catalog, model);
+        },
+      ),
+    );
+  }
+
+  Widget _content(BuildContext context, Catalog catalog, EquipmentModel model) {
+    final category = catalog.category(model.categoryId);
+    final color = AppColors.fromHex(category?.colorHex);
+    final configs = model.configurations.isEmpty
+        ? [ModelConfiguration(name: 'Standard', specs: model.specs)]
+        : model.configurations;
+    final selected = configs[_config.clamp(0, configs.length - 1)];
+    final configFilter = model.configurations.isEmpty ? null : selected.name;
+    final free = catalog.free(model.id);
+    final total = catalog.total(model.id);
+    final hours = LoanRules.loanDuration(_loanCategory(model.categoryId)).inHours;
+
+    final branchRows = [
+      for (final b in catalog.branches)
+        if (catalog.total(model.id, configName: configFilter, branchId: b.id) > 0)
+          (
+            branch: b,
+            free: catalog.free(model.id, configName: configFilter, branchId: b.id),
+            total: catalog.total(model.id, configName: configFilter, branchId: b.id),
+          ),
+    ];
+    final similar = catalog
+        .modelsOf(model.categoryId)
+        .where((m) => m.id != model.id)
+        .toList()
+      ..sort((a, b) {
+        int score(EquipmentModel m) =>
+            m.tags.where(model.tags.contains).length * 2 +
+            (m.os == model.os && m.os.isNotEmpty ? 1 : 0);
+        return score(b).compareTo(score(a));
+      });
+
+    const chipColors = [
+      AppColors.violetTint,
+      AppColors.lime,
+      Color(0xFFD6EEFF),
+      Color(0xFFFFE0F0),
+      Color(0xFFFFF0C2),
+      Color(0xFFD4F5E9),
+    ];
+
+    return Stack(
+      children: [
+        ListView(
+          padding: const EdgeInsets.only(bottom: 170),
+          children: [
+            Container(
+              padding: EdgeInsets.fromLTRB(
+                  20, MediaQuery.paddingOf(context).top + 12, 20, 28),
+              decoration: const BoxDecoration(
+                color: AppColors.violet,
+                borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(AppTheme.headerRadius)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Material(
+                    color: Colors.white.withValues(alpha: 0.16),
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: () => Navigator.of(context).maybePop(),
+                      child: const Tooltip(
+                        message: 'Back',
+                        child: SizedBox.square(
+                          dimension: 48,
+                          child:
+                              Icon(Icons.arrow_back_rounded, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Center(
+                    child: Container(
+                      width: 190,
+                      height: 150,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.95),
+                        borderRadius: BorderRadius.circular(28),
+                      ),
+                      alignment: Alignment.center,
+                      child: EquipmentIllustration(
+                        iconKey: category?.iconKey ?? 'board',
+                        color: color,
+                        size: 118,
+                        imageUrl: model.imageUrl,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Text((category?.name ?? '').toUpperCase(),
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          fontSize: 12,
+                          letterSpacing: 1,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 4),
+                  Text(model.name,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 28,
+                          height: 1.15,
+                          fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 6),
+                  Text(model.specs,
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.92),
+                          fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      StatusBadge(
+                          label: '$free of $total free',
+                          color: AppColors.lime,
+                          filled: true),
+                      for (final t in model.tags)
+                        StatusBadge(
+                            label: t,
+                            color: Colors.white,
+                            foreground: Colors.white),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const _Title('Choose configuration'),
+                  const SizedBox(height: 12),
+                  LayoutBuilder(builder: (context, c) {
+                    final w = configs.length == 1
+                        ? c.maxWidth
+                        : (c.maxWidth - 10) / 2;
+                    return Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        for (var i = 0; i < configs.length; i++)
+                          _ConfigCard(
+                            width: w,
+                            config: configs[i],
+                            selected: configs[i].name == selected.name,
+                            free: catalog.free(model.id,
+                                configName: model.configurations.isEmpty
+                                    ? null
+                                    : configs[i].name),
+                            total: catalog.total(model.id,
+                                configName: model.configurations.isEmpty
+                                    ? null
+                                    : configs[i].name),
+                            onTap: () => setState(() => _config = i),
+                          ),
+                      ],
+                    );
+                  }),
+                  const SizedBox(height: 28),
+                  const _Title('Where to pick it up'),
+                  const SizedBox(height: 12),
+                  if (branchRows.isEmpty)
+                    const Text('No units of this configuration yet.',
+                        style: TextStyle(color: AppColors.muted)),
+                  for (final r in branchRows)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 44,
+                                height: 44,
+                                decoration: BoxDecoration(
+                                  color: AppColors.violetTint,
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: const Icon(Icons.place_outlined,
+                                    color: AppColors.violetOnTint),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(r.branch.name,
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.w800)),
+                                    Text(
+                                        [r.branch.hours, r.branch.location]
+                                            .where((s) => s.isNotEmpty)
+                                            .join(' · '),
+                                        style: const TextStyle(
+                                            color: AppColors.muted,
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600)),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text('${r.free} free',
+                                  style: TextStyle(
+                                      color: freeColor(r.free, r.total),
+                                      fontWeight: FontWeight.w800)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 18),
+                  const _Title('In the box · checked by AI on return'),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (var i = 0; i < model.boxContents.length; i++)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 9),
+                          decoration: BoxDecoration(
+                            color: chipColors[i % chipColors.length],
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(model.boxContents[i],
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w700, fontSize: 13)),
+                        ),
+                    ],
+                  ),
+                  if (similar.isNotEmpty) ...[
+                    const SizedBox(height: 28),
+                    const _Title('Similar models'),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final m in similar.take(5))
+                          ActionChip(
+                            label: Text(m.name),
+                            backgroundColor: AppColors.surface,
+                            side: const BorderSide(color: AppColors.outline),
+                            labelStyle: const TextStyle(
+                                fontWeight: FontWeight.w700, fontSize: 13),
+                            materialTapTargetSize: MaterialTapTargetSize.padded,
+                            onPressed: () => Navigator.of(context)
+                                .pushReplacement(MaterialPageRoute(
+                              builder: (_) => ModelDetailsScreen(
+                                  user: widget.user, modelId: m.id),
+                            )),
+                          ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Container(
+            padding: EdgeInsets.fromLTRB(
+                20, 14, 20, MediaQuery.paddingOf(context).bottom + 14),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(24)),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.ink.withValues(alpha: 0.10),
+                  blurRadius: 24,
+                  offset: const Offset(0, -6),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.schedule_rounded,
+                        size: 18, color: AppColors.muted),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text('Loan period $hours hours',
+                          style: const TextStyle(
+                              color: AppColors.muted,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                PrimaryCtaButton(
+                  label: 'Scan QR to borrow',
+                  icon: Icons.qr_code_scanner,
+                  onPressed: () => openScanFlow(context, widget.user),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Title extends StatelessWidget {
+  const _Title(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(text,
+      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800));
+}
+
+class _ConfigCard extends StatelessWidget {
+  const _ConfigCard({
+    required this.width,
+    required this.config,
+    required this.selected,
+    required this.free,
+    required this.total,
+    required this.onTap,
+  });
+
+  final double width;
+  final ModelConfiguration config;
+  final bool selected;
+  final int free;
+  final int total;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: width,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: '${config.name}, ${config.specs}, $free of $total free',
+        child: Material(
+          color: selected ? AppColors.violetTint : AppColors.surface,
+          borderRadius: BorderRadius.circular(18),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: onTap,
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: selected ? AppColors.violet : AppColors.outline,
+                  width: selected ? 2 : 1,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(config.name,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w800, fontSize: 15)),
+                  const SizedBox(height: 4),
+                  Text(config.specs,
+                      style: const TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          height: 1.3)),
+                  const SizedBox(height: 8),
+                  FreeLabel(free: free, total: total),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

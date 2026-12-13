@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-import '../app/services.dart';
-import '../domain/format.dart';
-import '../domain/loan_rules.dart';
 import '../models/app_user.dart';
-import '../models/loan.dart';
+import '../widgets/bottom_nav_bar.dart';
 import 'catalog_screen.dart';
+import 'home_tab.dart';
 import 'my_loans_screen.dart';
+import 'profile_screen.dart';
 import 'scan_flow.dart';
 
-/// S-2: home with bottom navigation to the catalog (S-3) and my loans (S-9).
+/// Main shell: Home, Catalog, My loans and Profile behind a floating dark
+/// navigation bar whose centre button opens the QR scanner.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key, required this.user});
 
@@ -25,84 +26,25 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      _HomeTab(user: widget.user, onOpenLoans: () => setState(() => _tab = 2)),
+      HomeTab(user: widget.user),
       CatalogScreen(user: widget.user),
       MyLoansScreen(user: widget.user),
+      ProfileScreen(user: widget.user),
     ];
-    return Scaffold(
-      body: SafeArea(child: IndexedStack(index: _tab, children: pages)),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'בית'),
-          NavigationDestination(
-              icon: Icon(Icons.inventory_2_outlined), label: 'קטלוג'),
-          NavigationDestination(
-              icon: Icon(Icons.assignment_outlined), label: 'ההשאלות שלי'),
-        ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      // Violet header on Home and Profile: light status bar icons.
+      value: (_tab == 0 || _tab == 3)
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        extendBody: true,
+        body: IndexedStack(index: _tab, children: pages),
+        bottomNavigationBar: BottomNavBar(
+          index: _tab,
+          onSelect: (i) => setState(() => _tab = i),
+          onScan: () => openScanFlow(context, widget.user),
+        ),
       ),
-    );
-  }
-}
-
-class _HomeTab extends StatelessWidget {
-  const _HomeTab({required this.user, required this.onOpenLoans});
-
-  final AppUser user;
-  final VoidCallback onOpenLoans;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Text('שלום, ${user.firstName}', style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 16),
-        StreamBuilder<List<Loan>>(
-          stream: Services.loans.watchMyLoans(user.uid),
-          builder: (context, snapshot) {
-            final active =
-                (snapshot.data ?? const <Loan>[]).where((l) => l.isActive);
-            if (active.isEmpty) return const SizedBox.shrink();
-            final next = active.reduce(
-                (a, b) => a.dueAt.isBefore(b.dueAt) ? a : b);
-            final now = DateTime.now();
-            final overdue = LoanRules.isOverdue(next.dueAt, now);
-            return Card(
-              color: overdue
-                  ? theme.colorScheme.errorContainer
-                  : theme.colorScheme.secondaryContainer,
-              child: ListTile(
-                leading: Icon(overdue ? Icons.warning_amber : Icons.schedule),
-                title: Text('תזכורת: ${next.itemName}'),
-                subtitle: Text(
-                  'החזרה עד ${formatDateTime(next.dueAt)}, '
-                  '${formatRemaining(next.dueAt, now)}',
-                ),
-                onTap: onOpenLoans,
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 16),
-        SizedBox(
-          height: 64,
-          child: FilledButton.icon(
-            onPressed: () => openScanFlow(context, user),
-            icon: const Icon(Icons.qr_code_scanner),
-            label: const Text('סריקת קוד: השאלה או החזרה',
-                style: TextStyle(fontSize: 17)),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          'סורקים את הקוד שעל הפריט. אם הפריט מושאל אליכם, נפתח מסך ההחזרה. '
-          'אחרת נפתח מסך אישור ההשאלה.',
-          style: theme.textTheme.bodySmall,
-        ),
-      ],
     );
   }
 }
