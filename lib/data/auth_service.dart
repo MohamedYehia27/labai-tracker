@@ -1,0 +1,44 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../models/app_user.dart';
+
+/// Sprint 01 sign-in: anonymous Firebase Auth plus a short profile
+/// (full name and student number). Login with a college account is FR-1,
+/// planned for the next sprint.
+class AuthService {
+  AuthService({FirebaseAuth? auth, FirebaseFirestore? db})
+      : _auth = auth ?? FirebaseAuth.instance,
+        _db = db ?? FirebaseFirestore.instance;
+
+  final FirebaseAuth _auth;
+  final FirebaseFirestore _db;
+
+  String? get uid => _auth.currentUser?.uid;
+
+  Future<String> ensureSignedIn() async {
+    final current = _auth.currentUser;
+    if (current != null) return current.uid;
+    final credential = await _auth.signInAnonymously();
+    return credential.user!.uid;
+  }
+
+  Stream<AppUser?> watchProfile(String uid) => _db
+      .collection('users')
+      .doc(uid)
+      .snapshots()
+      .map((doc) => doc.exists ? AppUser.fromDoc(doc) : null);
+
+  Future<void> saveProfile({
+    required String uid,
+    required String fullName,
+    required String studentNo,
+  }) {
+    return _db.collection('users').doc(uid).set({
+      'fullName': fullName.trim(),
+      'studentNo': studentNo.trim(),
+      'role': 'student',
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+}
