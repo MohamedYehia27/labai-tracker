@@ -149,3 +149,42 @@ Mobile app for borrowing and returning college lab equipment: electronics kits, 
 20 functional requirements (MoSCoW-prioritized), 18 measurable non-functional requirements (performance, security, privacy, WCAG 2.1 AA accessibility, offline mode), 8 user stories with Given/When/Then acceptance criteria, 14 screens with wireframes, a data model, a risk analysis and milestones.
 
 📄 [Read the full PRD (Hebrew)](docs/LabAI_Tracker_PRD_v1.2.pdf)
+
+---
+
+## Sprint 02 status (branch `design_ui`)
+
+Done: **F4** date reservations, **F5** staff handover and return, **F6** auto-cancel and reminders, **F7** pricing, payment and deposit. They replace the Sprint 01 self-borrow / self-return flow (tag `sprint-01` keeps that version). The app has the new teal & sand design and three languages (English, العربية, עברית).
+
+| Feature | What it does | Main files |
+|---|---|---|
+| F4 | Student books a model for a date range (start today..+14 days, no max length). A free unit is allocated in a Firestore transaction; overlaps are checked per unit. Max 3 open bookings. Personal QR `LABAI-R:<reservationId>` (device stickers stay `LABAI:<code>`). | `domain/reservation_rules.dart`, `data/reservation_repository.dart`, `screens/reserve_screen.dart`, `screens/reservation_confirm_screen.dart` |
+| F5 | Staff tab: pickups, active and overdue loans. Handover = payment recorded, then scan the device sticker (reserved unit, or another free unit of the same model; other models are refused). Return = component checklist, 24 h damage reports, late days, damage charge, deposit refund. | `screens/staff/*`, `screens/scan_flow.dart` |
+| F6 | A reserved booking not picked up by 21:00 (Asia/Jerusalem) on its first day is expired on the client (no Cloud Functions, Spark plan); expired bookings never block days. Local reminders (flutter_local_notifications): pickup morning, 09:00 the day before return, return day. Overdue loans are flagged and block new bookings. | `services/reminder_service.dart`, `screens/home_shell.dart` |
+| F7 | `dailyPrice` and `deviceValue` on models. Rent = daily price × days; deposit = 20% of device value; Cash or Visa installments (max ceil(days/30), at most 12); late days at the daily price. No payment gateway, no card data is stored. | `domain/pricing_rules.dart`, `models/payment_plan.dart` |
+
+Business rules are pure Dart with unit tests: `test/reservation_rules_test.dart`, `test/pricing_rules_test.dart` (all PRD worked examples).
+
+### One-time data step (admin script)
+
+Models need prices. With the admin key outside the repo (`GOOGLE_APPLICATION_CREDENTIALS`):
+
+```
+node scripts/set_prices.mjs            # dry run
+node scripts/set_prices.mjs --apply    # writes dailyPrice and deviceValue
+```
+
+### Staff role
+
+Roles are never set from the app. In the Firebase console: Firestore Database > `users` > your user id > edit field `role` to `staff`. Restart the app: a **Staff** tab appears. Set it back to `student` to return to the student view. (Find your uid in the document id of your `users` document.)
+
+### Security rules
+
+`firestore.rules`: a profile can only be created as `student` and nobody can change their own role; reservations and payments are readable only by their student and staff; students create only their own `reserved` booking and can only cancel it; only staff set `active` / `returned`, record payments and change unit status. Limit of the Spark plan: the booking calendar (`units/{id}.bookings`) is written by the student's client, so the rules check its shape but not the dates.
+
+### Responsibility table
+
+| Area | Owner |
+|---|---|
+| F4 reservations, F6 expiry/reminders | Mohamed |
+| F5 staff screens, F7 pricing | Mohamed |
