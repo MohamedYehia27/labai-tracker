@@ -8,7 +8,11 @@ import '../theme/app_colors.dart';
 /// (no camera permission, damaged sticker, or an emulator without a camera).
 /// Pops with the raw code text.
 class ScanScreen extends StatefulWidget {
-  const ScanScreen({super.key});
+  const ScanScreen({super.key, this.title, this.hint});
+
+  /// Optional texts for special scans (e.g. the staff scanning a device).
+  final String? title;
+  final String? hint;
 
   @override
   State<ScanScreen> createState() => _ScanScreenState();
@@ -77,7 +81,7 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.scanCodeTitle)),
+      appBar: AppBar(title: Text(widget.title ?? context.l10n.scanCodeTitle)),
       body: Column(
         children: [
           Expanded(
@@ -100,7 +104,7 @@ class _ScanScreenState extends State<ScanScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                Text(context.l10n.pointCamera,
+                Text(widget.hint ?? context.l10n.pointCamera,
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),

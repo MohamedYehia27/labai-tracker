@@ -2,18 +2,23 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../app/services.dart';
-import '../domain/format.dart';
-import '../domain/loan_rules.dart';
-import '../l10n/l10n.dart';
-import '../models/app_user.dart';
-import '../models/item.dart';
-import '../models/loan.dart';
-import '../theme/app_colors.dart';
-import '../widgets/messages.dart';
-import '../widgets/primary_cta_button.dart';
-import '../widgets/skeleton.dart';
-import '../widgets/status_badge.dart';
+import '../../app/services.dart';
+import '../../data/reservation_repository.dart';
+import '../../domain/format.dart';
+import '../../data/catalog_repository.dart';
+import '../../domain/jerusalem_time.dart';
+import '../../domain/pricing_rules.dart';
+import '../../domain/reservation_rules.dart';
+import '../../l10n/l10n.dart';
+import '../../models/app_user.dart';
+import '../../models/reservation.dart';
+import '../../theme/app_colors.dart';
+import '../../widgets/messages.dart';
+import '../../widgets/primary_cta_button.dart';
+import '../../widgets/skeleton.dart';
+import '../../widgets/reservation_widgets.dart';
+import '../../widgets/status_badge.dart';
+import '../../models/item_component.dart';
 
 enum _Box { ok, check, missing }
 
@@ -24,29 +29,46 @@ enum _Box { ok, check, missing }
 /// The photo + YOLO detection (FR-9 to FR-11) plugs in through
 /// `ReturnDetector` in `data/return_detector.dart` in a later sprint; the
 /// outcome rules (`LoanRules.evaluateReturn`) stay the same.
-class ReturnScreen extends StatefulWidget {
-  const ReturnScreen({super.key, required this.user, required this.loan});
+class ReceiveReturnScreen extends StatefulWidget {
+  const ReceiveReturnScreen(
+      {super.key, required this.user, required this.reservationId});
 
   final AppUser user;
-  final Loan loan;
+  final String reservationId;
 
   @override
-  State<ReturnScreen> createState() => _ReturnScreenState();
+  State<ReceiveReturnScreen> createState() => _ReceiveReturnScreenState();
 }
 
-class _ReturnScreenState extends State<ReturnScreen> {
+class _ReceiveReturnScreenState extends State<ReceiveReturnScreen> {
+  final _damage = TextEditingController();
+  final _note = TextEditingController();
+
+  @override
+  void dispose() {
+    _damage.dispose();
+    _note.dispose();
+    super.dispose();
+  }
+
+  int get _damageCharge => int.tryParse(_damage.text.trim()) ?? 0;
+
   late final Future<_ReturnData> _data = _load();
   final Set<String> _confirmed = {};
   bool _busy = false;
 
   Future<_ReturnData> _load() async {
-    final item = await Services.items.watchItem(widget.loan.itemId).first;
-    final reported = await Services.damage.reportedComponents(
-      uid: widget.user.uid,
-      loanId: widget.loan.id,
-    );
-    if (item == null) throw StateError('item missing');
-    return _ReturnData(item: item, reported: reported);
+    final reservation = await Services.reservations.get(widget.reservationId);
+    if (reservation == null || !reservation.isActive) {
+      throw ReservationException(reservation == null
+          ? ReservationError.reservationNotFound
+          : ReservationError.notActive);
+    }
+    final components = await componentsOf(reservation.modelId);
+    final reported = await Services.damage
+        .reportedComponents(reservationId: reservation.id);
+    return _ReturnData(
+        reservation: reservation, components: components, reported: reported);
   }
 
   _Box _state(_ReturnData data, String name) {
@@ -56,7 +78,7 @@ class _ReturnScreenState extends State<ReturnScreen> {
 
   /// Display names for component keys, in the current language.
   String _names(_ReturnData data, List<String> keys, String lang) => keys
-      .map((k) => data.item.components
+      .map((k) => data.components
           .where((c) => c.name == k)
           .map((c) => c.labelFor(lang))
           .firstOrNull ?? k)
@@ -65,12 +87,16 @@ class _ReturnScreenState extends State<ReturnScreen> {
   Future<void> _submit(_ReturnData data) async {
     setState(() => _busy = true);
     try {
-      final outcome = await Services.loans.returnItem(
-        loan: widget.loan,
-        expected: data.item.components,
+      final result = await Services.reservations.receiveReturn(
+        reservationId: data.reservation.id,
+        staffUid: widget.user.uid,
+        expected: data.components,
         confirmed: _confirmed,
         reportedPreExisting: data.reported,
+        damageCharge: _damageCharge,
+        staffNote: _note.text,
       );
+      final outcome = result.outcome;
       if (!mounted) return;
       await showDialog<void>(
         context: context,
@@ -84,10 +110,10 @@ class _ReturnScreenState extends State<ReturnScreen> {
           title: Text(outcome.complete
               ? context.l10n.returnComplete
               : context.l10n.sentToReview),
-          content: Text(outcome.complete
-              ? context.l10n.returnCompleteBody
-              : '${context.l10n.notConfirmed(_names(data, outcome.missing, context.lang))}\n'
-                  '${outcome.charged.isEmpty ? context.l10n.allReportedNote : context.l10n.staffWillDecide}'),
+          content: Text(
+              '${outcome.complete ? context.l10n.returnCompleteBody : '${context.l10n.notConfirmed(_names(data, outcome.missing, context.lang))}\n${outcome.charged.isEmpty ? context.l10n.allReportedNote : context.l10n.staffWillDecide}'}\n\n'
+              '${context.l10n.refundToStudent(formatMoney(result.settlement.refund))}'
+              '${result.settlement.extraOwed > 0 ? '\n${context.l10n.extraOwedNote(formatMoney(result.settlement.extraOwed))}' : ''}'),
           actions: [
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
@@ -141,10 +167,10 @@ class _ReturnScreenState extends State<ReturnScreen> {
   }
 
   Widget _body(BuildContext context, _ReturnData data) {
-    final loan = widget.loan;
+    final r = data.reservation;
     final l = context.l10n;
     final lang = context.lang;
-    final comps = data.item.components;
+    final comps = data.components;
     final found = comps.where((c) => _confirmed.contains(c.name)).length;
     final total = comps.length;
     final all = found == total;
@@ -153,20 +179,25 @@ class _ReturnScreenState extends State<ReturnScreen> {
         : found / (total == 0 ? 1 : total) >= 0.75
             ? l.scoreAlmost
             : l.scoreMissing;
-    final overdue = LoanRules.isOverdue(loan.dueAt, DateTime.now());
+    final today = JerusalemTime.now();
+    final late = ReservationRules.lateDays(r.endDate, dayOf(today));
+    final settlement = PricingRules.settle(
+        deposit: r.payment.depositAmount,
+        dailyPrice: r.dailyPrice,
+        lateDays: late,
+        damageCharge: _damageCharge);
 
     return ListView(
       padding: EdgeInsetsDirectional.fromSTEB(
           20, 4, 20, MediaQuery.paddingOf(context).bottom + 24),
       children: [
-        Text('${loan.titleFor(lang)} · ${loan.itemCode}',
+        Text('${r.titleFor(lang)} · ${r.unitCode} · ${r.userName}',
             style: const TextStyle(
                 color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
         const SizedBox(height: 2),
         Text(
-            l.borrowedDue(formatDateTime(loan.borrowedAt, lang),
-                    formatDateTime(loan.dueAt, lang)) +
-                (overdue ? ' · ${l.overdueNote}' : ''),
+            l.returnDueSummary(formatDayYear(r.endDate, lang)) +
+                (late > 0 ? ' · ${l.lateDaysNote(late)}' : ''),
             style: const TextStyle(
                 color: AppColors.aiMuted,
                 fontWeight: FontWeight.w600,
@@ -275,6 +306,62 @@ class _ReturnScreenState extends State<ReturnScreen> {
           ),
         ),
         const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.settlementTitle,
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _damage,
+                keyboardType: TextInputType.number,
+                enabled: !_busy,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                    labelText: l.damageChargeLabel, suffixText: '₪'),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _note,
+                enabled: !_busy,
+                decoration: InputDecoration(labelText: l.staffNoteLabel),
+              ),
+              const SizedBox(height: 12),
+              DetailRow(
+                  icon: Icons.shield_outlined,
+                  label: l.priceDeposit,
+                  value: formatMoney(settlement.deposit)),
+              DetailRow(
+                  icon: Icons.schedule_rounded,
+                  label: l.lateFeeLabel(late, formatMoney(r.dailyPrice)),
+                  value: '− ${formatMoney(settlement.lateFee)}'),
+              DetailRow(
+                  icon: Icons.build_outlined,
+                  label: l.damageChargeLabel,
+                  value: '− ${formatMoney(settlement.damageCharge)}'),
+              const Divider(height: 18),
+              DetailRow(
+                  icon: Icons.undo_rounded,
+                  label: l.depositRefunded,
+                  value: formatMoney(settlement.refund)),
+              if (r.payment.unpaidRent > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: InfoBanner(
+                      icon: Icons.account_balance_wallet_outlined,
+                      text: l.unpaidRentNote(formatMoney(r.payment.unpaidRent))),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
@@ -306,9 +393,13 @@ class _ReturnScreenState extends State<ReturnScreen> {
 }
 
 class _ReturnData {
-  const _ReturnData({required this.item, required this.reported});
+  const _ReturnData(
+      {required this.reservation,
+      required this.components,
+      required this.reported});
 
-  final Item item;
+  final Reservation reservation;
+  final List<ItemComponent> components;
   final Set<String> reported;
 }
 
