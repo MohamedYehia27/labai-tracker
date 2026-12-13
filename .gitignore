@@ -38,3 +38,4 @@ backup/
 *service_account*.json
 *credentials*.json
 *-key.json
+node_modules/
