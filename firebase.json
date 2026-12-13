@@ -1,5 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules"
-  }
-}
+{"firestore":{"rules":"firestore.rules"},"flutter":{"platforms":{"android":{"default":{"projectId":"labai-tracker","appId":"1:914101820071:android:67bc962fb9790dbd135982","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"labai-tracker","configurations":{"android":"1:914101820071:android:67bc962fb9790dbd135982","ios":"1:914101820071:ios:f16ecd537e369e3c135982"}}}}}}
