@@ -1007,7 +1007,4 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get notifChannelName => 'תזכורות להזמנות';
-
-  @override
-  String get noDeposit => 'ללא פיקדון';
 }

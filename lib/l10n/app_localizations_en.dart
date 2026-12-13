@@ -1019,7 +1019,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifChannelName => 'Booking reminders';
-
-  @override
-  String get noDeposit => 'No deposit';
 }

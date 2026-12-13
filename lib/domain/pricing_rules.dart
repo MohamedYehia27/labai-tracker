@@ -1,5 +1,4 @@
-/// F7 pricing, payment plan and deposit rules (deposit tiers updated to be
-/// student-friendly: 0 to 200 ₪). Pure Dart, whole shekels (₪).
+/// F7 pricing, payment plan and deposit rules. Pure Dart, whole shekels (₪).
 /// No payment gateway and no card data: the app only records what the staff
 /// member received at the office.
 enum PaymentMethod { cash, visa }
@@ -24,7 +23,7 @@ class PaymentQuote {
   /// Rent for all days: dailyPrice × days.
   final int total;
 
-  /// Refundable deposit: 0 to 200 ₪, from the device value.
+  /// Refundable deposit: 20% of the device value.
   final int deposit;
 
   /// Installment amounts. Cash has exactly one entry (the whole total).
@@ -33,8 +32,7 @@ class PaymentQuote {
   int get installments => schedule.length;
 
   /// F7-6: what must be received before the device is handed over:
-  /// Cash = total + deposit, Visa = first installment + deposit
-  /// (the deposit is 0 for cheap accessories).
+  /// Cash = total + deposit, Visa = first installment + deposit.
   int get dueAtHandover => schedule.first + deposit;
 
   /// Rent still to be paid after the handover (Visa installments 2..n).
@@ -74,30 +72,17 @@ class PricingRules {
   /// F7-1: a month is 30 days.
   static const int daysPerMonth = 30;
 
-  /// Student-friendly deposit tiers: (device value below, deposit ₪).
-  /// Cheap accessories (value under 150 ₪, such as cables or sensors) have no
-  /// deposit; the deposit never goes above 200 ₪.
-  static const List<(int, int)> depositTiers = [
-    (150, 0),
-    (1000, 50),
-    (3000, 100),
-    (6000, 150),
-  ];
-  static const int maxDeposit = 200;
+  /// F7-2: deposit = 20% of the device value.
+  static const int depositPercent = 20;
 
   /// F7-5: at most 12 installments.
   static const int maxInstallmentsCap = 12;
 
   static int total(int dailyPrice, int days) => dailyPrice * days;
 
-  /// Deposit in whole shekels: 0 for cheap accessories, otherwise 50 to 200
-  /// ₪ depending on the device value (see [depositTiers]).
-  static int deposit(int deviceValue) {
-    for (final (below, amount) in depositTiers) {
-      if (deviceValue < below) return amount;
-    }
-    return maxDeposit;
-  }
+  /// 20% of the device value in whole shekels (half rounds up).
+  static int deposit(int deviceValue) =>
+      (deviceValue * depositPercent + 50) ~/ 100;
 
   /// F7-5: never more installments than months of rental
   /// (ceil(days / 30)), and never more than 12.

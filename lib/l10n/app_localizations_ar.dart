@@ -1027,7 +1027,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifChannelName => 'تذكيرات الحجز';
-
-  @override
-  String get noDeposit => 'بدون تأمين';
 }

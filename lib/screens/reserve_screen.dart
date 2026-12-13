@@ -459,8 +459,7 @@ class _PriceCard extends StatelessWidget {
         children: [
           row(l.priceRent(formatMoney(quote.dailyPrice), quote.days),
               formatMoney(quote.total)),
-          row(l.priceDeposit,
-              quote.deposit > 0 ? formatMoney(quote.deposit) : l.noDeposit),
+          row(l.priceDeposit, formatMoney(quote.deposit)),
           const Divider(height: 18),
           row(l.priceDueAtHandover, formatMoney(quote.dueAtHandover), bold: true),
           if (quote.installments > 1)

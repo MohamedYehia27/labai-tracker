@@ -822,6 +822,5 @@
       }
     }
   },
-  "notifChannelName": "Booking reminders",
-  "noDeposit": "No deposit"
+  "notifChannelName": "Booking reminders"
 }

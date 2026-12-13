@@ -267,6 +267,5 @@
   "notifPickupBody": "{name}: יש לאסוף ממשרד המעבדה עד {hour}:00, אחרת ההזמנה פגה.",
   "notifReturnTomorrowBody": "{name} אמור לחזור מחר.",
   "notifReturnTodayBody": "{name} אמור לחזור היום. ימי איחור מחויבים.",
-  "notifChannelName": "תזכורות להזמנות",
-  "noDeposit": "ללא פיקדון"
+  "notifChannelName": "תזכורות להזמנות"
 }
