@@ -7,10 +7,10 @@ rules_version = '2';
 // the Firebase console (Firestore > users > <uid> > role = "staff").
 //
 // Limits of the Spark plan (no Cloud Functions): the booking calendar lives in
-// units/{id}.bookings, which a student's client appends to in the same
-// transaction that creates the reservation. The rules check the shape of that
-// change (only `bookings` and `updatedAt`, at most one entry added) but cannot
-// prove the dates match the reservation. No card data is ever stored.
+// units/{id}.bookings. A student can only add one entry together with the
+// matching new reservation, or remove the entry of their own booking that is
+// cancelled or expired in the same transaction (getAfter / existsAfter).
+// Everything else on a unit is staff only. No card data is ever stored.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -30,6 +30,43 @@ service cloud.firestore {
 
     function roleOf(data) {
       return data.get('role', 'student');
+    }
+
+    function resPath(resId) {
+      return /databases/$(database)/documents/reservations/$(resId);
+    }
+
+    function oldBookings() {
+      return resource.data.get('bookings', []);
+    }
+
+    function newBookings() {
+      return request.resource.data.get('bookings', []);
+    }
+
+    // One entry appended, all old entries untouched, and a new reservation
+    // of this student with the same unit and dates is created alongside.
+    function addsOwnBooking(unitId) {
+      return newBookings().size() == oldBookings().size() + 1
+        && newBookings().hasAll(oldBookings())
+        && newBookings()[newBookings().size() - 1].get('pickedUp', false) == false
+        && !exists(resPath(newBookings()[newBookings().size() - 1].reservationId))
+        && existsAfter(resPath(newBookings()[newBookings().size() - 1].reservationId))
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.userId == request.auth.uid
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.status == 'reserved'
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.unitId == unitId
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.startDate == newBookings()[newBookings().size() - 1].start
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.endDate == newBookings()[newBookings().size() - 1].end;
+    }
+
+    // One entry removed, all other entries untouched, and the reservation it
+    // belonged to is the student's own and becomes cancelled or expired now.
+    function removesOwnClosedBooking() {
+      return newBookings().size() == oldBookings().size() - 1
+        && oldBookings().hasAll(newBookings())
+        && oldBookings().removeAll(newBookings()).size() == 1
+        && get(resPath(oldBookings().removeAll(newBookings())[0].reservationId)).data.userId == request.auth.uid
+        && getAfter(resPath(oldBookings().removeAll(newBookings())[0].reservationId)).data.status in ['cancelled', 'expired'];
     }
 
     // ---- users ----
@@ -76,12 +113,18 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create, delete: if false;
 
-      // Students only touch the booking calendar: at most one entry added.
+      // A student may only change the booking calendar, in one of two ways,
+      // and only together with a matching reservation in the SAME transaction
+      // (checked with getAfter / existsAfter):
+      //  1. add exactly one entry, for a brand new reservation of theirs:
+      //     status "reserved", same unitId, startDate and endDate;
+      //  2. remove exactly one entry, whose reservation they own and which
+      //     becomes "cancelled" or "expired" in the same transaction.
+      // Any other change to bookings or to other unit fields is refused.
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['bookings', 'updatedAt'])
-        && request.resource.data.get('bookings', []).size()
-             <= resource.data.get('bookings', []).size() + 1;
+        && (addsOwnBooking(id) || removesOwnClosedBooking());
 
       // Staff also change the unit status on handover and return.
       allow update: if isStaff();

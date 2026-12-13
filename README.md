@@ -180,7 +180,7 @@ Roles are never set from the app. In the Firebase console: Firestore Database > 
 
 ### Security rules
 
-`firestore.rules`: a profile can only be created as `student` and nobody can change their own role; reservations and payments are readable only by their student and staff; students create only their own `reserved` booking and can only cancel it; only staff set `active` / `returned`, record payments and change unit status. Limit of the Spark plan: the booking calendar (`units/{id}.bookings`) is written by the student's client, so the rules check its shape but not the dates.
+`firestore.rules`: a profile can only be created as `student` and nobody can change their own role; reservations and payments are readable only by their student and staff; students create only their own `reserved` booking and can only cancel it; only staff set `active` / `returned`, record payments and change unit status. The booking calendar (`units/{id}.bookings`) is protected without Cloud Functions using `getAfter` / `existsAfter`: a student can add exactly one entry only together with a new `reserved` reservation of theirs (same unit, start and end date, created in the same transaction), and can remove an entry only when their own reservation becomes `cancelled` or `expired` in the same transaction. Staff can change anything on a unit; any other change by a student is refused. Because students only append, expired entries stay in the array and are ignored when reading (`isBookingLive`); staff may clean them. Rules tests (Firebase Emulator, needs Java): `npm install` then `npm run test:rules` (18 tests in `test_rules/`).
 
 ### Responsibility table
 

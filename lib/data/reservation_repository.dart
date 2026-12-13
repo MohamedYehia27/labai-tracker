@@ -177,6 +177,7 @@ class ReservationRepository {
     await _db.runTransaction((tx) async {
       final bookingsByUnit = <String, List<Booking>>{};
       final branches = <String, String>{};
+      final raw = <String, List<dynamic>>{};
       for (final u in ordered) {
         final snap = await tx.get(_unit(u.id));
         if (!snap.exists) continue;
@@ -186,6 +187,7 @@ class ReservationRepository {
           continue;
         }
         bookingsByUnit[u.id] = parseBookings(data['bookings']);
+        raw[u.id] = List<dynamic>.of((data['bookings'] as List?) ?? const []);
         branches[u.id] = data['branchId'] as String? ?? '';
       }
       final chosen = ReservationRules.allocateUnit(
@@ -195,8 +197,9 @@ class ReservationRepository {
       }
       unitId = chosen;
       branchId = branches[chosen] ?? '';
-      final live = bookingsByUnit[chosen]!
-          .where((b) => ReservationRules.isBookingLive(b, now));
+      // Existing entries are kept as they are (the rules let a student only
+      // append one entry); expired ones are ignored when reading.
+      final existing = raw[chosen]!;
       tx.set(ref, {
         'unitId': unitId,
         'modelId': model.id,
@@ -220,7 +223,7 @@ class ReservationRepository {
       });
       tx.update(_unit(unitId), {
         'bookings': [
-          ...live.map((b) => b.toMap()),
+          ...existing,
           Booking(reservationId: ref.id, range: range).toMap(),
         ],
         'updatedAt': FieldValue.serverTimestamp(),
@@ -289,11 +292,12 @@ class ReservationRepository {
     }
   }
 
-  static List<Map<String, dynamic>> _without(
+  /// The unit's stored bookings without one reservation. The other entries
+  /// are passed through untouched, as the rules require.
+  static List<dynamic> _without(
           Map<String, dynamic>? unit, String reservationId) =>
-      parseBookings(unit?['bookings'])
-          .where((b) => b.reservationId != reservationId)
-          .map((b) => b.toMap())
+      ((unit?['bookings'] as List?) ?? const [])
+          .where((e) => (e as Map)['reservationId'] != reservationId)
           .toList();
 
   // ---- F7 / F5: payments recorded by the staff ----
