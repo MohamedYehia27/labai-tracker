@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "914101820071",
+    "project_id": "labai-tracker",
+    "storage_bucket": "labai-tracker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:914101820071:android:67bc962fb9790dbd135982",
+        "android_client_info": {
+          "package_name": "il.ac.kinneret.labai_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBgEsA9Kg9Txuche_2ty44AfvcbZKPNiO8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
