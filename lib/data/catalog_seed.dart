@@ -44,6 +44,8 @@ List<SeedDoc> buildCatalogSeed() {
       boxContents:
           (s.box.isEmpty ? _defaultBox(s.category) : s.box).map(tr).toList(),
       order: order++,
+      dailyPrice: _price(s).$1,
+      deviceValue: _price(s).$2,
     );
     put('models', s.id, model.toMap());
     final legacy = _legacyUnits[s.id] ?? const <String>[];
@@ -75,6 +77,30 @@ List<SeedDoc> buildCatalogSeed() {
   }
 
   return docs;
+}
+
+/// Demo prices (F7): (daily price ₪, device value ₪). Category defaults with a
+/// few overrides; the Dell Latitude matches the PRD example (15 ₪, 4,000 ₪).
+(int, int) _price(_Spec s) {
+  const overrides = <String, (int, int)>{
+    'latitude-5440': (15, 4000),
+    'macbook-pro-14': (28, 9500),
+    'rog-g14': (24, 8000),
+    'dell-xps-15': (22, 7000),
+    'rtx-4090-workstation': (45, 16000),
+    'jetson-nano': (8, 900),
+    'oscilloscope': (20, 4500),
+  };
+  final o = overrides[s.id];
+  if (o != null) return o;
+  return switch (s.category) {
+    'laptops' => (18, 5000),
+    'workstations' => (30, 9000),
+    'boards' => (5, 600),
+    'sensors' => (2, 100),
+    'measurement' => (12, 2500),
+    _ => (1, 40),
+  };
 }
 
 List<String> _defaultBox(String category) => switch (category) {
