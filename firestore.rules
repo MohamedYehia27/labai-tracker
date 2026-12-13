@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Firestore security rules for LabAI Tracker, Sprint 01.
+// Every user must be signed in. A student reads and writes only their own
+// profile, loans and damage reports. Items can only change status fields.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /items/{itemId} {
+      allow read: if signedIn();
+      // Demo inventory is written on the first run. Sprint 02 limits this to staff.
+      allow create: if signedIn();
+      // Borrowing and returning change only these fields.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'currentLoanId', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /loans/{loanId} {
+      allow read: if isOwner(resource.data.userId);
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.status == 'active';
+      allow update: if isOwner(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId;
+      allow delete: if false;
+    }
+
+    match /damageReports/{reportId} {
+      allow read: if isOwner(resource.data.userId);
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 5;
+      allow update, delete: if false;
+    }
+  }
+}
