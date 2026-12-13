@@ -5,7 +5,9 @@ import '../domain/format.dart';
 import '../domain/loan_rules.dart';
 import '../models/app_user.dart';
 import '../models/item.dart';
+import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
+import '../widgets/primary_cta_button.dart';
 import '../widgets/status_chip.dart';
 
 /// S-6, feature F2 (FR-5, FR-6): confirm a scanned borrow.
@@ -31,18 +33,19 @@ class _BorrowConfirmScreenState extends State<BorrowConfirmScreen> {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          icon: const Icon(Icons.check_circle, size: 40),
-          title: const Text('ההשאלה נרשמה'),
+          icon: const Icon(Icons.check_circle_outline_rounded,
+              size: 40, color: AppColors.violet),
+          title: const Text('Loan recorded'),
           content: Text(
-            '${loan.itemName}, קוד ${loan.itemCode}.\n'
-            'החזרה עד ${formatDateTime(loan.dueAt)}.\n'
-            'מצאתם רכיב חסר או פגום? אפשר לדווח עליו במסך ההשאלות שלי, '
-            'עד 24 שעות מעכשיו.',
+            '${loan.itemName}, code ${loan.itemCode}.\n'
+            'Return by ${formatDateTime(loan.dueAt)}.\n'
+            'Found a missing or damaged component? Report it in My loans '
+            'within 24 hours from now.',
           ),
           actions: [
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('סגירה'),
+              child: const Text('Close'),
             ),
           ],
         ),
@@ -65,7 +68,7 @@ class _BorrowConfirmScreenState extends State<BorrowConfirmScreen> {
       activeLoans: 0,
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('אישור השאלה')),
+      appBar: AppBar(title: const Text('Confirm loan')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -74,13 +77,17 @@ class _BorrowConfirmScreenState extends State<BorrowConfirmScreen> {
           Row(children: [
             StatusChip(status: item.status),
             const SizedBox(width: 12),
-            Text('קוד ${item.code}'),
+            Text('Code ${item.code}',
+                style: const TextStyle(
+                    color: AppColors.muted, fontWeight: FontWeight.w600)),
           ]),
           const SizedBox(height: 16),
           if (blockReason == null) ...[
-            Text('מועד ההחזרה: ${formatDateTime(due)}'),
+            Text('Return by: ${formatDateTime(due)}',
+                style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 16),
-            const Text('לפני האישור, ודאו שהפריט כולל את הרכיבים:'),
+            const Text('Before you confirm, check that the item includes:',
+                style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600)),
             for (final c in item.components)
               Text('• ${c.name} × ${c.quantity}'),
           ] else
@@ -91,19 +98,15 @@ class _BorrowConfirmScreenState extends State<BorrowConfirmScreen> {
               ),
             ),
           const SizedBox(height: 24),
-          FilledButton(
-            onPressed: (_busy || blockReason != null) ? null : _confirm,
-            child: _busy
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Text('אישור השאלה'),
+          PrimaryCtaButton(
+            label: 'Confirm loan',
+            icon: Icons.check_rounded,
+            busy: _busy,
+            onPressed: blockReason != null ? null : _confirm,
           ),
           TextButton(
             onPressed: _busy ? null : () => Navigator.of(context).pop(),
-            child: const Text('ביטול'),
+            child: const Text('Cancel'),
           ),
         ],
       ),

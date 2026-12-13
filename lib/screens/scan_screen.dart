@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../theme/app_colors.dart';
+
 /// S-5: camera QR scanner with manual code entry as a fallback
 /// (no camera permission, damaged sticker, or an emulator without a camera).
 /// Pops with the raw code text.
@@ -44,25 +46,25 @@ class _ScanScreenState extends State<ScanScreen> {
     final code = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('הקלדת קוד פריט'),
+        title: const Text('Enter item code'),
         content: TextField(
           onChanged: (v) => typed = v,
           autofocus: true,
           textCapitalization: TextCapitalization.characters,
           decoration: const InputDecoration(
-            labelText: 'קוד הפריט',
-            hintText: 'לדוגמה A-03',
+            labelText: 'Item code',
+            hintText: 'For example A-03',
           ),
           onSubmitted: (v) => Navigator.of(context).pop(v),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('ביטול'),
+            child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(typed),
-            child: const Text('המשך'),
+            child: const Text('Continue'),
           ),
         ],
       ),
@@ -73,7 +75,7 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('סריקת קוד')),
+      appBar: AppBar(title: const Text('Scan code')),
       body: Column(
         children: [
           Expanded(
@@ -85,8 +87,8 @@ class _ScanScreenState extends State<ScanScreen> {
                   width: 240,
                   height: 240,
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.white, width: 3),
-                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.lime, width: 4),
+                    borderRadius: BorderRadius.circular(24),
                   ),
                 ),
               ],
@@ -96,12 +98,13 @@ class _ScanScreenState extends State<ScanScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                const Text('כוונו את המצלמה לקוד שעל הפריט'),
+                const Text('Point the camera at the code on the item',
+                    style: TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   onPressed: _manualEntry,
-                  icon: const Icon(Icons.keyboard),
-                  label: const Text('הקלדת קוד ידנית'),
+                  icon: const Icon(Icons.keyboard_alt_outlined),
+                  label: const Text('Enter code manually'),
                 ),
               ],
             ),

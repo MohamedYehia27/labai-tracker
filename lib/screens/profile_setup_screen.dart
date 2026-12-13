@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
+import '../widgets/primary_cta_button.dart';
 
 /// First run: the student enters a name and student number.
 /// The name is saved on every loan for the staff.
@@ -46,41 +48,38 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('ברוכים הבאים ל-LabAI Tracker')),
+      appBar: AppBar(title: const Text('Welcome to LabAI Tracker')),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Text('לפני ההשאלה הראשונה, מלאו את הפרטים שלכם.'),
+            const Text('Before your first loan, fill in your details.',
+                style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600)),
             const SizedBox(height: 20),
             TextFormField(
               controller: _name,
-              decoration: const InputDecoration(labelText: 'שם מלא'),
+              decoration: const InputDecoration(labelText: 'Full name'),
               textInputAction: TextInputAction.next,
               validator: (v) => (v == null || v.trim().length < 2)
-                  ? 'יש להזין שם מלא'
+                  ? 'Enter your full name'
                   : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _studentNo,
-              decoration: const InputDecoration(labelText: 'מספר סטודנט'),
+              decoration: const InputDecoration(labelText: 'Student number'),
               keyboardType: TextInputType.number,
               validator: (v) => RegExp(r'^\d{6,9}$').hasMatch(v?.trim() ?? '')
                   ? null
-                  : 'מספר סטודנט הוא 6 עד 9 ספרות',
+                  : 'A student number has 6 to 9 digits',
             ),
             const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: _saving
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text('שמירה והמשך'),
+            PrimaryCtaButton(
+              label: 'Save and continue',
+              icon: Icons.arrow_forward_rounded,
+              busy: _saving,
+              onPressed: _save,
             ),
           ],
         ),

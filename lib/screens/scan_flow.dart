@@ -27,7 +27,7 @@ Future<void> routeScannedCode(
     final item = await Services.items.findByCode(code);
     if (!context.mounted) return;
     if (item == null) {
-      showMessage(context, 'הקוד $code לא מזוהה במערכת.', error: true);
+      showMessage(context, 'The code $code is not recognised.', error: true);
       return;
     }
     final loans = await Services.loans.watchMyLoans(user.uid).first;

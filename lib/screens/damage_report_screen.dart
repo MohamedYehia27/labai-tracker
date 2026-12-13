@@ -5,7 +5,9 @@ import '../domain/format.dart';
 import '../domain/loan_rules.dart';
 import '../models/item.dart';
 import '../models/loan.dart';
+import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
+import '../widgets/primary_cta_button.dart';
 
 /// S-10, feature F3 (FR-13): report a component that was already missing or
 /// damaged at pickup, within 24 hours. A reported component is not charged
@@ -43,7 +45,7 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
         description: _description.text,
       );
       if (!mounted) return;
-      showMessage(context, 'הדיווח נשמר. הרכיב לא ייזקף לחובתך בהחזרה.');
+      showMessage(context, 'Report saved. This component will not be charged to you on return.');
       Navigator.of(context).pop();
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(e), error: true);
@@ -57,7 +59,7 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
     final deadline =
         widget.loan.borrowedAt.add(LoanRules.damageReportWindow);
     return Scaffold(
-      appBar: AppBar(title: const Text('דיווח על נזק קיים')),
+      appBar: AppBar(title: const Text('Report existing damage')),
       body: FutureBuilder<Item?>(
         future: _item,
         builder: (context, snapshot) {
@@ -72,7 +74,7 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
           final item = snapshot.data;
           if (item == null) {
             return const EmptyState(
-                icon: Icons.error_outline, message: 'הפריט לא נמצא.');
+                icon: Icons.error_outline, message: 'Item not found.');
           }
           return Form(
             key: _formKey,
@@ -81,34 +83,38 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
               children: [
                 Text('${item.name} · ${item.code}',
                     style: Theme.of(context).textTheme.titleMedium),
-                Text('אפשר לדווח עד ${formatDateTime(deadline)}.'),
+                Text('You can report until ${formatDateTime(deadline)}.',
+                    style: const TextStyle(
+                        color: AppColors.muted, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 20),
                 DropdownButtonFormField<String>(
                   initialValue: _component,
-                  decoration: const InputDecoration(labelText: 'רכיב'),
+                  decoration: const InputDecoration(labelText: 'Component'),
                   items: [
                     for (final c in item.components)
                       DropdownMenuItem(value: c.name, child: Text(c.name)),
                   ],
                   onChanged: (v) => setState(() => _component = v),
-                  validator: (v) => v == null ? 'יש לבחור רכיב' : null,
+                  validator: (v) => v == null ? 'Choose a component' : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _description,
                   maxLines: 3,
                   decoration: const InputDecoration(
-                    labelText: 'מה מצאתם?',
-                    hintText: 'לדוגמה: חסר חיישן אחד, הכבל קרוע',
+                    labelText: 'What did you find?',
+                    hintText: 'For example: one sensor is missing, the cable is torn',
                   ),
                   validator: (v) => (v == null || v.trim().length < 5)
-                      ? 'יש לתאר את הבעיה, לפחות 5 תווים'
+                      ? 'Describe the problem, at least 5 characters'
                       : null,
                 ),
                 const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: _busy ? null : _submit,
-                  child: const Text('שליחת דיווח'),
+                PrimaryCtaButton(
+                  label: 'Send report',
+                  icon: Icons.send_rounded,
+                  busy: _busy,
+                  onPressed: _submit,
                 ),
               ],
             ),

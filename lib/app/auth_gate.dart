@@ -46,9 +46,9 @@ class _AuthGateState extends State<AuthGate> {
         if (snapshot.hasError) {
           return Scaffold(
             body: EmptyState(
-              icon: Icons.cloud_off,
+              icon: Icons.cloud_off_outlined,
               message: friendlyError(snapshot.error!),
-              actionLabel: 'נסו שוב',
+              actionLabel: 'Try again',
               onAction: () => setState(() => _bootstrap = _start()),
             ),
           );
