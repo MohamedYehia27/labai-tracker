@@ -1,0 +1,139 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_colors.dart';
+
+/// Floating dark navigation bar with a raised coral QR-scan button in the
+/// centre. Tabs: Home, Catalog, [scan], My loans, Profile.
+class BottomNavBar extends StatelessWidget {
+  const BottomNavBar({
+    super.key,
+    required this.index,
+    required this.onSelect,
+    required this.onScan,
+  });
+
+  final int index;
+  final ValueChanged<int> onSelect;
+  final VoidCallback onScan;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: SizedBox(
+          height: 78,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.bottomCenter,
+            children: [
+              Container(
+                height: 64,
+                decoration: BoxDecoration(
+                  color: AppColors.ink,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.ink.withValues(alpha: 0.25),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    _Item(
+                        icon: Icons.home_outlined,
+                        label: 'Home',
+                        on: index == 0,
+                        onTap: () => onSelect(0)),
+                    _Item(
+                        icon: Icons.grid_view_outlined,
+                        label: 'Catalog',
+                        on: index == 1,
+                        onTap: () => onSelect(1)),
+                    const Expanded(child: SizedBox()),
+                    _Item(
+                        icon: Icons.assignment_outlined,
+                        label: 'My loans',
+                        on: index == 2,
+                        onTap: () => onSelect(2)),
+                    _Item(
+                        icon: Icons.person_outline,
+                        label: 'Profile',
+                        on: index == 3,
+                        onTap: () => onSelect(3)),
+                  ],
+                ),
+              ),
+              Positioned(
+                top: 0,
+                child: Semantics(
+                  button: true,
+                  label: 'Scan QR code',
+                  child: Material(
+                    color: AppColors.coral,
+                    shape: const CircleBorder(
+                        side: BorderSide(color: AppColors.background, width: 4)),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: onScan,
+                      child: const SizedBox.square(
+                        dimension: 64,
+                        child: Icon(Icons.qr_code_scanner,
+                            color: AppColors.ink, size: 30),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Item extends StatelessWidget {
+  const _Item({
+    required this.icon,
+    required this.label,
+    required this.on,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = on ? AppColors.lime : Colors.white.withValues(alpha: 0.78);
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: on,
+        label: label,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: color, size: 24),
+              const SizedBox(height: 3),
+              Text(label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      color: color, fontSize: 11, fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

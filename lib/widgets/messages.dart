@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../data/loan_repository.dart';
+import '../theme/app_colors.dart';
 
-/// Turns any error into a short Hebrew message (NFR-15).
+/// Turns any error into a short English message (NFR-15).
 String friendlyError(Object error) {
   if (error is LoanException) return error.message;
   final text = error.toString();
   if (text.contains('permission-denied')) {
-    return 'אין הרשאה לפעולה הזו. בדקו את כללי האבטחה של Firestore.';
+    return 'Permission denied. Check the Firestore security rules.';
   }
   if (text.contains('unavailable') || text.contains('network')) {
-    return 'אין חיבור לשרת. בדקו את החיבור לאינטרנט ונסו שוב.';
+    return 'No connection to the server. Check your internet and try again.';
   }
-  return 'משהו השתבש. נסו שוב בעוד רגע.';
+  return 'Something went wrong. Please try again in a moment.';
 }
 
 void showMessage(BuildContext context, String message, {bool error = false}) {
@@ -47,12 +48,32 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: Theme.of(context).colorScheme.outline),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
+            Container(
+              width: 72,
+              height: 72,
+              decoration: const BoxDecoration(
+                color: AppColors.violetTint,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 34, color: AppColors.violetOnTint),
+            ),
+            const SizedBox(height: 16),
+            Text(message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: AppColors.muted,
+                    fontWeight: FontWeight.w600,
+                    height: 1.4)),
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 12),
-              OutlinedButton(onPressed: onAction, child: Text(actionLabel!)),
+              const SizedBox(height: 16),
+              FilledButton.tonal(
+                onPressed: onAction,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.violetTint,
+                  foregroundColor: AppColors.violetOnTint,
+                ),
+                child: Text(actionLabel!),
+              ),
             ],
           ],
         ),
