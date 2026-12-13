@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+import '../data/catalog_seed.dart';
 import '../data/seed_data.dart';
 import '../models/app_user.dart';
 import '../screens/home_shell.dart';
@@ -29,6 +30,11 @@ class _AuthGateState extends State<AuthGate> {
   Future<String> _start() async {
     final uid = await Services.auth.ensureSignedIn();
     await seedDemoItemsIfEmpty(FirebaseFirestore.instance);
+    try {
+      await seedCatalogIfEmpty(FirebaseFirestore.instance);
+    } catch (_) {
+      // Seeding is debug-only; the catalog screens show their own error state.
+    }
     return uid;
   }
 

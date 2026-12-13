@@ -1,14 +1,19 @@
-/// Date formatting without extra packages: "27.11 · 16:00".
+/// Date formatting without extra packages: "27 Nov · 16:00".
 String formatDateTime(DateTime d) {
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
   String two(int n) => n.toString().padLeft(2, '0');
-  return '${two(d.day)}.${two(d.month)} · ${two(d.hour)}:${two(d.minute)}';
+  return '${d.day} ${months[d.month - 1]} · ${two(d.hour)}:${two(d.minute)}';
 }
 
-/// "בעוד 5 שעות" / "באיחור של 3 שעות".
+/// "in 5 hours" / "3 hours overdue".
 String formatRemaining(DateTime dueAt, DateTime now) {
   final diff = dueAt.difference(now);
   final hours = diff.inHours.abs();
   final minutes = diff.inMinutes.abs();
-  final amount = hours >= 1 ? '$hours שעות' : '$minutes דקות';
-  return diff.isNegative ? 'באיחור של $amount' : 'בעוד $amount';
+  String unit(int n, String word) => '$n $word${n == 1 ? '' : 's'}';
+  final amount = hours >= 1 ? unit(hours, 'hour') : unit(minutes, 'minute');
+  return diff.isNegative ? '$amount overdue' : 'in $amount';
 }

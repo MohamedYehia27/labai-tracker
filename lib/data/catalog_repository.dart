@@ -1,0 +1,84 @@
+import 'dart:async';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import '../models/catalog.dart';
+
+/// Live catalog: listens to categories, models, units and branches once and
+/// publishes a combined [Catalog] every time any of them changes.
+class CatalogRepository {
+  CatalogRepository({FirebaseFirestore? db})
+      : _db = db ?? FirebaseFirestore.instance;
+
+  final FirebaseFirestore _db;
+
+  final StreamController<Catalog> _controller = StreamController.broadcast();
+  final List<StreamSubscription<dynamic>> _subs = [];
+  bool _started = false;
+
+  List<EquipmentCategory>? _categories;
+  List<EquipmentModel>? _models;
+  List<EquipmentUnit>? _units;
+  List<Branch>? _branches;
+
+  Catalog? _latest;
+  Object? _lastError;
+
+  /// The most recent catalog, so a new listener can paint immediately.
+  Catalog? get latest => _latest;
+
+  /// The last stream error, if the listeners failed (e.g. permission denied).
+  Object? get lastError => _lastError;
+
+  Stream<Catalog> watch() {
+    _start();
+    return _controller.stream;
+  }
+
+  void _start() {
+    if (_started) return;
+    _started = true;
+    _listen<EquipmentCategory>('categories', EquipmentCategory.fromDoc,
+        (v) => _categories = v);
+    _listen<EquipmentModel>('models', EquipmentModel.fromDoc, (v) => _models = v);
+    _listen<EquipmentUnit>('units', EquipmentUnit.fromDoc, (v) => _units = v);
+    _listen<Branch>('branches', Branch.fromDoc, (v) => _branches = v);
+  }
+
+  void _listen<T>(
+    String collection,
+    T Function(DocumentSnapshot<Map<String, dynamic>>) parse,
+    void Function(List<T>) assign,
+  ) {
+    _subs.add(_db.collection(collection).snapshots().listen(
+      (snapshot) {
+        assign(snapshot.docs.map(parse).toList());
+        _lastError = null;
+        _emit();
+      },
+      onError: (Object e, StackTrace s) {
+        _lastError = e;
+        _controller.addError(e, s);
+      },
+    ));
+  }
+
+  void _emit() {
+    final c = _categories, m = _models, u = _units, b = _branches;
+    if (c == null || m == null || u == null || b == null) return;
+    _latest = Catalog(categories: c, models: m, units: u, branches: b);
+    _controller.add(_latest!);
+  }
+
+  /// Restarts the listeners, e.g. after a permission error was fixed.
+  Future<void> retry() async {
+    for (final s in _subs) {
+      await s.cancel();
+    }
+    _subs.clear();
+    _started = false;
+    _categories = _models = _units = _branches = null;
+    _lastError = null;
+    _start();
+  }
+}

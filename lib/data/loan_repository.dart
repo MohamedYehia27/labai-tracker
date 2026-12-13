@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../domain/loan_rules.dart';
 import '../models/app_user.dart';
+import '../models/catalog.dart';
 import '../models/enums.dart';
 import '../models/item.dart';
 import '../models/item_component.dart';
@@ -28,6 +29,20 @@ class LoanRepository {
 
   DocumentReference<Map<String, dynamic>> _item(String id) =>
       _db.collection('items').doc(id);
+
+  DocumentReference<Map<String, dynamic>> _unit(String id) =>
+      _db.collection('units').doc(id);
+
+  /// The catalog keeps a `units` document for items that are also in the
+  /// catalog (same code). Keeps availability counts live. Best effort: if the
+  /// unit cannot be read (not seeded, or rules not updated) it is skipped.
+  Future<bool> _hasUnit(String id) async {
+    try {
+      return (await _unit(id).get()).exists;
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// FR-8: all loans of the student, newest first.
   /// Sorted on the client so no composite index is needed.
@@ -60,15 +75,16 @@ class LoanRepository {
     if (reason != null) throw LoanException(reason);
 
     final loanRef = _loans.doc();
+    final syncUnit = await _hasUnit(item.id);
     final now = DateTime.now();
     final dueAt = LoanRules.dueDate(item.category, now);
 
     await _db.runTransaction((tx) async {
       final snapshot = await tx.get(_item(item.id));
-      if (!snapshot.exists) throw LoanException('הפריט לא נמצא במערכת.');
+      if (!snapshot.exists) throw LoanException('This item was not found in the system.');
       final fresh = Item.fromDoc(snapshot);
       if (fresh.status != ItemStatus.available) {
-        throw LoanException('הפריט מושאל כרגע.');
+        throw LoanException('This item is on loan right now.');
       }
       tx.set(loanRef, {
         'itemId': item.id,
@@ -89,6 +105,12 @@ class LoanRepository {
         'currentLoanId': loanRef.id,
         'updatedAt': FieldValue.serverTimestamp(),
       });
+      if (syncUnit) {
+        tx.update(_unit(item.id), {
+          'status': UnitStatus.loaned.key,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      }
     });
 
     return Loan(
@@ -120,12 +142,13 @@ class LoanRepository {
       reportedPreExisting: reportedPreExisting,
     );
     final loanRef = _loans.doc(loan.id);
+    final syncUnit = await _hasUnit(loan.itemId);
 
     await _db.runTransaction((tx) async {
       final snapshot = await tx.get(loanRef);
-      if (!snapshot.exists) throw LoanException('ההשאלה לא נמצאה.');
+      if (!snapshot.exists) throw LoanException('Loan not found.');
       if (!Loan.fromDoc(snapshot).isActive) {
-        throw LoanException('ההשאלה הזו כבר הוחזרה.');
+        throw LoanException('This loan was already returned.');
       }
       tx.update(loanRef, {
         'status':
@@ -140,6 +163,15 @@ class LoanRepository {
         'currentLoanId': outcome.complete ? null : loan.id,
         'updatedAt': FieldValue.serverTimestamp(),
       });
+      if (syncUnit) {
+        tx.update(_unit(loan.itemId), {
+          'status': (outcome.complete
+                  ? UnitStatus.available
+                  : UnitStatus.maintenance)
+              .key,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      }
     });
 
     return outcome;

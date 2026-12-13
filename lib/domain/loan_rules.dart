@@ -53,15 +53,15 @@ class LoanRules {
     required int activeLoans,
   }) {
     if (status != ItemStatus.available) {
-      return 'הפריט אינו זמין כרגע. הסטטוס שלו: ${status.label}.';
+      return 'This item is not available right now. Its status: ${status.label}.';
     }
     if (needsApproval) {
-      return 'פריט זה דורש אישור צוות. השאלה באישור צוות תתווסף בספרינט הבא, '
-          'בינתיים פנו לאיש הצוות במעבדה.';
+      return 'This item needs staff approval. Borrowing with approval arrives in '
+          'the next sprint, for now please ask the lab staff.';
     }
     if (activeLoans >= maxActiveLoans) {
-      return 'הגעת למספר ההשאלות הפעילות המרבי, $maxActiveLoans. '
-          'יש להחזיר פריט לפני השאלה חדשה.';
+      return 'You reached the maximum of $maxActiveLoans active loans. '
+          'Return an item before borrowing a new one.';
     }
     return null;
   }

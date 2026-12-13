@@ -1,0 +1,266 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+/// Catalog data model: category -> many models -> many physical units.
+/// Firestore collections: `categories`, `models`, `units`, `branches`.
+/// Availability ("6 of 8 free") is always computed from the units.
+
+enum UnitStatus { available, loaned, reserved, maintenance }
+
+extension UnitStatusX on UnitStatus {
+  String get key => name;
+
+  String get label => switch (this) {
+        UnitStatus.available => 'Available',
+        UnitStatus.loaned => 'On loan',
+        UnitStatus.reserved => 'Reserved',
+        UnitStatus.maintenance => 'Maintenance',
+      };
+
+  static UnitStatus fromKey(Object? key) => UnitStatus.values.firstWhere(
+        (s) => s.name == key,
+        orElse: () => UnitStatus.maintenance,
+      );
+}
+
+class EquipmentCategory {
+  const EquipmentCategory({
+    required this.id,
+    required this.name,
+    required this.iconKey,
+    required this.colorHex,
+    this.order = 0,
+  });
+
+  final String id;
+  final String name;
+  final String iconKey;
+  final String colorHex;
+  final int order;
+
+  factory EquipmentCategory.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? const <String, dynamic>{};
+    return EquipmentCategory(
+      id: doc.id,
+      name: d['name'] as String? ?? doc.id,
+      iconKey: d['iconKey'] as String? ?? 'board',
+      colorHex: d['colorHex'] as String? ?? '#6D3BFF',
+      order: (d['order'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        'name': name,
+        'iconKey': iconKey,
+        'colorHex': colorHex,
+        'order': order,
+      };
+}
+
+class ModelConfiguration {
+  const ModelConfiguration({required this.name, required this.specs});
+
+  final String name;
+  final String specs;
+
+  factory ModelConfiguration.fromMap(Map<String, dynamic> m) =>
+      ModelConfiguration(
+        name: m['name'] as String? ?? '',
+        specs: m['specs'] as String? ?? '',
+      );
+
+  Map<String, dynamic> toMap() => {'name': name, 'specs': specs};
+}
+
+class EquipmentModel {
+  const EquipmentModel({
+    required this.id,
+    required this.categoryId,
+    required this.name,
+    required this.specs,
+    this.tags = const [],
+    this.os = '',
+    this.configurations = const [],
+    this.boxContents = const [],
+    this.imageUrl,
+    this.order = 0,
+  });
+
+  final String id;
+  final String categoryId;
+  final String name;
+  final String specs;
+  final List<String> tags;
+
+  /// "win", "mac", "linux" or empty for non-computers.
+  final String os;
+  final List<ModelConfiguration> configurations;
+
+  /// What the box should contain; used by the return check.
+  final List<String> boxContents;
+  final String? imageUrl;
+  final int order;
+
+  factory EquipmentModel.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? const <String, dynamic>{};
+    List<String> strings(Object? v) =>
+        (v as List?)?.map((e) => e.toString()).toList() ?? const [];
+    return EquipmentModel(
+      id: doc.id,
+      categoryId: d['categoryId'] as String? ?? '',
+      name: d['name'] as String? ?? doc.id,
+      specs: d['specs'] as String? ?? '',
+      tags: strings(d['tags']),
+      os: d['os'] as String? ?? '',
+      configurations: ((d['configurations'] as List?) ?? const [])
+          .map((e) =>
+              ModelConfiguration.fromMap(Map<String, dynamic>.from(e as Map)))
+          .toList(),
+      boxContents: strings(d['boxContents']),
+      imageUrl: d['imageUrl'] as String?,
+      order: (d['order'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        'categoryId': categoryId,
+        'name': name,
+        'specs': specs,
+        'tags': tags,
+        'os': os,
+        'configurations': configurations.map((c) => c.toMap()).toList(),
+        'boxContents': boxContents,
+        'imageUrl': imageUrl,
+        'order': order,
+      };
+}
+
+class EquipmentUnit {
+  const EquipmentUnit({
+    required this.id,
+    required this.modelId,
+    required this.configName,
+    required this.branchId,
+    required this.status,
+    required this.qrCode,
+  });
+
+  final String id;
+  final String modelId;
+  final String configName;
+  final String branchId;
+  final UnitStatus status;
+  final String qrCode;
+
+  bool get isFree => status == UnitStatus.available;
+
+  factory EquipmentUnit.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? const <String, dynamic>{};
+    return EquipmentUnit(
+      id: doc.id,
+      modelId: d['modelId'] as String? ?? '',
+      configName: d['configName'] as String? ?? '',
+      branchId: d['branchId'] as String? ?? '',
+      status: UnitStatusX.fromKey(d['status']),
+      qrCode: d['qrCode'] as String? ?? doc.id,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        'modelId': modelId,
+        'configName': configName,
+        'branchId': branchId,
+        'status': status.key,
+        'qrCode': qrCode,
+      };
+}
+
+class Branch {
+  const Branch({
+    required this.id,
+    required this.name,
+    required this.hours,
+    required this.location,
+  });
+
+  final String id;
+  final String name;
+  final String hours;
+  final String location;
+
+  factory Branch.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? const <String, dynamic>{};
+    return Branch(
+      id: doc.id,
+      name: d['name'] as String? ?? doc.id,
+      hours: d['hours'] as String? ?? '',
+      location: d['location'] as String? ?? '',
+    );
+  }
+
+  Map<String, dynamic> toMap() =>
+      {'name': name, 'hours': hours, 'location': location};
+}
+
+/// An immutable snapshot of the whole catalog with computed availability.
+class Catalog {
+  Catalog({
+    required List<EquipmentCategory> categories,
+    required List<EquipmentModel> models,
+    required this.units,
+    required this.branches,
+  })  : categories = [...categories]
+          ..sort((a, b) => a.order.compareTo(b.order)),
+        models = [...models]..sort((a, b) {
+            final byOrder = a.order.compareTo(b.order);
+            return byOrder != 0 ? byOrder : a.name.compareTo(b.name);
+          }) {
+    for (final m in this.models) {
+      _modelsByCategory.putIfAbsent(m.categoryId, () => []).add(m);
+    }
+    for (final u in units) {
+      _unitsByModel.putIfAbsent(u.modelId, () => []).add(u);
+    }
+  }
+
+  final List<EquipmentCategory> categories;
+  final List<EquipmentModel> models;
+  final List<EquipmentUnit> units;
+  final List<Branch> branches;
+
+  final Map<String, List<EquipmentModel>> _modelsByCategory = {};
+  final Map<String, List<EquipmentUnit>> _unitsByModel = {};
+
+  bool get isEmpty => models.isEmpty;
+  int get totalUnits => units.length;
+  int get freeNow => units.where((u) => u.isFree).length;
+
+  EquipmentCategory? category(String id) =>
+      categories.where((c) => c.id == id).firstOrNull;
+  EquipmentModel? model(String id) =>
+      models.where((m) => m.id == id).firstOrNull;
+  Branch? branch(String id) => branches.where((b) => b.id == id).firstOrNull;
+
+  List<EquipmentModel> modelsOf(String categoryId) =>
+      _modelsByCategory[categoryId] ?? const [];
+
+  List<EquipmentUnit> unitsOf(String modelId) =>
+      _unitsByModel[modelId] ?? const [];
+
+  int total(String modelId, {String? configName, String? branchId}) =>
+      _filter(modelId, configName, branchId).length;
+
+  int free(String modelId, {String? configName, String? branchId}) =>
+      _filter(modelId, configName, branchId).where((u) => u.isFree).length;
+
+  Iterable<EquipmentUnit> _filter(
+          String modelId, String? configName, String? branchId) =>
+      unitsOf(modelId).where((u) =>
+          (configName == null || u.configName == configName) &&
+          (branchId == null || u.branchId == branchId));
+
+  int categoryUnits(String categoryId) =>
+      modelsOf(categoryId).fold(0, (n, m) => n + total(m.id));
+
+  int categoryFree(String categoryId) =>
+      modelsOf(categoryId).fold(0, (n, m) => n + free(m.id));
+}

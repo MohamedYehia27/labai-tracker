@@ -45,5 +45,31 @@ service cloud.firestore {
         && request.resource.data.description.size() >= 5;
       allow update, delete: if false;
     }
+
+    // Catalog (Sprint 02 redesign): categories -> models -> units, plus branches.
+    // The debug-only seed writes them on first run. Sprint 03 limits writes to staff.
+    match /categories/{id} {
+      allow read, create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    match /models/{id} {
+      allow read, create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    match /branches/{id} {
+      allow read, create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    match /units/{id} {
+      allow read, create: if signedIn();
+      // Borrowing and returning change only these fields.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'updatedAt']);
+      allow delete: if false;
+    }
   }
 }

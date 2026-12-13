@@ -39,7 +39,7 @@ void main() {
       expect(
         LoanRules.borrowBlockReason(
             status: ItemStatus.borrowed, needsApproval: false, activeLoans: 0),
-        contains('אינו זמין'),
+        contains('not available'),
       );
     });
 
@@ -47,7 +47,7 @@ void main() {
       expect(
         LoanRules.borrowBlockReason(
             status: ItemStatus.available, needsApproval: true, activeLoans: 0),
-        contains('אישור צוות'),
+        contains('staff approval'),
       );
     });
 
@@ -57,7 +57,7 @@ void main() {
             status: ItemStatus.available,
             needsApproval: false,
             activeLoans: LoanRules.maxActiveLoans),
-        contains('המרבי'),
+        contains('maximum'),
       );
     });
   });

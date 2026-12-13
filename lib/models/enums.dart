@@ -1,4 +1,4 @@
-/// Enums shared by the app, with their Firestore keys and Hebrew labels.
+/// Enums shared by the app, with their Firestore keys and English labels.
 /// Kept free of Firebase imports so the business rules can be unit tested.
 library;
 
@@ -16,9 +16,9 @@ extension ItemCategoryX on ItemCategory {
       };
 
   String get label => switch (this) {
-        ItemCategory.kit => 'ערכה',
-        ItemCategory.laptop => 'מחשב נייד',
-        ItemCategory.workstation => 'תחנת עבודה',
+        ItemCategory.kit => 'Kit',
+        ItemCategory.laptop => 'Laptop',
+        ItemCategory.workstation => 'Workstation',
       };
 
   static ItemCategory fromKey(Object? key) => ItemCategory.values.firstWhere(
@@ -36,10 +36,10 @@ extension ItemStatusX on ItemStatus {
       };
 
   String get label => switch (this) {
-        ItemStatus.available => 'זמין',
-        ItemStatus.borrowed => 'מושאל',
-        ItemStatus.inReview => 'בבדיקה',
-        ItemStatus.broken => 'לא תקין',
+        ItemStatus.available => 'Available',
+        ItemStatus.borrowed => 'Borrowed',
+        ItemStatus.inReview => 'In review',
+        ItemStatus.broken => 'Broken',
       };
 
   static ItemStatus fromKey(Object? key) => ItemStatus.values.firstWhere(
@@ -56,9 +56,9 @@ extension LoanStatusX on LoanStatus {
       };
 
   String get label => switch (this) {
-        LoanStatus.active => 'פעילה',
-        LoanStatus.inReview => 'בבדיקת צוות',
-        LoanStatus.closed => 'הוחזרה',
+        LoanStatus.active => 'Active',
+        LoanStatus.inReview => 'In staff review',
+        LoanStatus.closed => 'Returned',
       };
 
   static LoanStatus fromKey(Object? key) => LoanStatus.values.firstWhere(
