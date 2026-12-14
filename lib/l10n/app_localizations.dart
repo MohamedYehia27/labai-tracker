@@ -1947,6 +1947,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This code is not valid for lab staff. If you are an admin, use the Admin option.'**
   String get staffCodeUseAdmin;
+
+  /// No description provided for @welcomeToApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to LabAI Tracker'**
+  String get welcomeToApp;
 }
 
 class _AppLocalizationsDelegate

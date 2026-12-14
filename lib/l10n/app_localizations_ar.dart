@@ -1157,4 +1157,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get staffCodeUseAdmin =>
       'هذا الرمز غير صالح لموظف مختبر. إذا كنت مديرًا فاستخدم خيار المدير.';
+
+  @override
+  String get welcomeToApp => 'مرحبًا بك في LabAI Tracker';
 }

@@ -88,6 +88,10 @@ void main() {
       await tester.pump();
       final l = lookupAppLocalizations(Locale(lang));
       expect(find.text(l.whoAreYou), findsOneWidget);
+      expect(find.text(l.welcomeToApp), findsOneWidget);
+      expect(l.welcomeToApp, contains('LabAI Tracker'));
+      expect(tester.getTopLeft(find.text(l.welcomeToApp)).dy,
+          lessThan(tester.getTopLeft(find.text(l.whoAreYou)).dy));
       expect(find.text(l.iAmStudent), findsOneWidget);
       expect(find.text(l.iAmStaff), findsOneWidget);
 

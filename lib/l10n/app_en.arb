@@ -883,5 +883,6 @@
   "adminLoginTitle": "Admin sign-in",
   "adminLoginHint": "Enter your full name and your admin 6-digit code.",
   "adminCodeNotAdmin": "This code is not for an admin.",
-  "staffCodeUseAdmin": "This code is not valid for lab staff. If you are an admin, use the Admin option."
+  "staffCodeUseAdmin": "This code is not valid for lab staff. If you are an admin, use the Admin option.",
+  "welcomeToApp": "Welcome to LabAI Tracker"
 }

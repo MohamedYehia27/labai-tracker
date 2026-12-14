@@ -213,9 +213,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 60),
-            Text(l.whoAreYou,
+            Text(l.welcomeToApp,
                 style:
                     const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 12),
+            Text(l.whoAreYou,
+                style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.muted)),
             const SizedBox(height: 28),
             option(Icons.school_outlined, l.iAmStudent, l.iAmStudentHint,
                 _Who.student),
