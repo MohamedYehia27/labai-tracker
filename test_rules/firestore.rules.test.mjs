@@ -403,8 +403,16 @@ test('active staff open their own shift at the server time', async () => {
   await assertSucceeds(openShift('staff1', 'Sam', '111111'));
 });
 
-test('an admin can work a shift too', async () => {
-  await assertSucceeds(openShift('admin1', 'Ann', '222222'));
+test('an admin cannot open a shift for themselves', async () => {
+  await assertFails(openShift('admin1', 'Ann', '222222'));
+  // not even the marker alone
+  await assertFails(setDoc(doc(as('admin1'), 'openShifts/admin1'), { shiftId: 's1' }));
+});
+
+test('the admin still reads and corrects shifts of staff', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertSucceeds(getDoc(doc(as('admin1'), 'shifts/s1')));
+  await assertSucceeds(adminEdit({ endAt: ago(3600e3) }, 's1', { dropMarker: 'staff1' }));
 });
 
 test('a shift start time from the phone clock is refused', async () => {

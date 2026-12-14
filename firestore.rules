@@ -69,6 +69,12 @@ service cloud.firestore {
                         roleOf(get(userPath(request.auth.uid)).data));
     }
 
+    // Only a plain, active staff member (not an admin) works shifts.
+    function isShiftWorker() {
+      return isStaff()
+        && roleOf(get(userPath(request.auth.uid)).data) == 'staff';
+    }
+
     function isAdmin() {
       return isStaff()
         && roleOf(get(userPath(request.auth.uid)).data) == 'admin';
@@ -198,7 +204,7 @@ service cloud.firestore {
     }
 
     // ---- shifts: staff working hours ----
-    // A shift is opened and closed by its owner with the server time
+    // A shift is opened by an active staff member (never an admin) and closed by its owner with the server time
     // (request.time), never the phone's. openShifts/{uid} exists exactly
     // while that person has an open shift, so a second one cannot be opened.
     // Staff read their own shifts only; an admin reads and corrects all of
@@ -207,7 +213,7 @@ service cloud.firestore {
       allow read: if isAdmin()
         || (isStaff() && resource.data.uid == request.auth.uid);
 
-      allow create: if isStaff()
+      allow create: if isShiftWorker()
         && request.resource.data.keys().hasOnly(
              ['uid', 'fullName', 'code', 'startAt', 'endAt',
               'editedBy', 'editedByName', 'editedAt'])
@@ -262,7 +268,7 @@ service cloud.firestore {
     // Marker of an open shift, one per person.
     match /openShifts/{uid} {
       allow read: if isAdmin() || (isOwner(uid) && isStaff());
-      allow create: if isOwner(uid) && isStaff()
+      allow create: if isOwner(uid) && isShiftWorker()
         && request.resource.data.keys().hasOnly(['shiftId'])
         && request.resource.data.shiftId is string
         && !exists(shiftPath(request.resource.data.shiftId))
