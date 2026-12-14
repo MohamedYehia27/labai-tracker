@@ -370,13 +370,25 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                 PrimaryCtaButton(
                   label: l.reserveAction,
                   icon: Icons.event_available_rounded,
-                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => ReserveScreen(
-                        user: widget.user,
-                        modelId: model.id,
-                        configName: configFilter),
-                  )),
+                  onPressed: widget.user.isStaff
+                      ? null
+                      : () => Navigator.of(context).push(MaterialPageRoute(
+                            builder: (_) => ReserveScreen(
+                                user: widget.user,
+                                modelId: model.id,
+                                configName: configFilter),
+                          )),
                 ),
+                if (widget.user.isStaff)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(l.reserveStudentsOnly,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: AppColors.muted,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13)),
+                  ),
               ],
             ),
           ),

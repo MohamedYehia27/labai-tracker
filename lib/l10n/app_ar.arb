@@ -214,7 +214,7 @@
   "depositRefunded": "التأمين المُسترد",
   "statusCancelled": "ملغى",
   "statusExpired": "منتهي",
-  "navStaff": "الموظفون",
+  "navStaff": "الطاقم",
   "refundToStudent": "المبلغ المُسترد للطالب: {amount}",
   "extraOwedNote": "التأمين لا يغطي كل شيء: متبقٍ {amount}.",
   "returnDueSummary": "موعد الإرجاع {date}",
@@ -300,5 +300,6 @@
   "codeCopied": "تم نسخ الرمز.",
   "cannotDisableSelf": "لا يمكنك تعطيل نفسك.",
   "noStaffYet": "لا يوجد موظفون بعد.",
-  "you": "أنت"
+  "you": "أنت",
+  "reserveStudentsOnly": "الحجز متاح للطلاب فقط"
 }

@@ -30,7 +30,7 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  int _tab = 0;
+  NavTab _tab = NavTab.home;
   StreamSubscription<List<Reservation>>? _sub;
   List<Reservation> _latest = const [];
   Timer? _tick;
@@ -66,29 +66,40 @@ class _HomeShellState extends State<HomeShell> {
     super.dispose();
   }
 
+  Widget _page(NavTab t) {
+    switch (t) {
+      case NavTab.home:
+        return HomeTab(user: widget.user);
+      case NavTab.catalog:
+        return CatalogScreen(user: widget.user);
+      case NavTab.myLoans:
+        return MyLoansScreen(user: widget.user);
+      case NavTab.staff:
+        return StaffDashboardScreen(user: widget.user);
+      case NavTab.admin:
+        return AdminScreen(user: widget.user);
+      case NavTab.profile:
+        return ProfileScreen(user: widget.user);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final staff = widget.user.isStaff;
-    final pages = [
-      HomeTab(user: widget.user),
-      CatalogScreen(user: widget.user),
-      MyLoansScreen(user: widget.user),
-      ProfileScreen(user: widget.user),
-      if (staff) StaffDashboardScreen(user: widget.user),
-      if (widget.user.isAdmin) AdminScreen(user: widget.user),
-    ];
+    final tabs =
+        navTabsFor(staff: widget.user.isStaff, admin: widget.user.isAdmin);
+    final dark = _tab == NavTab.home || _tab == NavTab.profile;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: (_tab == 0 || _tab == 3)
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
         extendBody: true,
-        body: IndexedStack(index: _tab, children: pages),
+        body: IndexedStack(
+          index: tabs.indexOf(_tab),
+          children: [for (final t in tabs) _page(t)],
+        ),
         bottomNavigationBar: BottomNavBar(
-          index: _tab,
-          staff: staff,
-          admin: widget.user.isAdmin,
-          onSelect: (i) => setState(() => _tab = i),
+          tabs: tabs,
+          current: _tab,
+          onSelect: (t) => setState(() => _tab = t),
           onScan: () => openScanFlow(context, widget.user),
         ),
       ),

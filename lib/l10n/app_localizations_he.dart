@@ -1112,4 +1112,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get you => 'אתם';
+
+  @override
+  String get reserveStudentsOnly => 'ההזמנה זמינה לסטודנטים בלבד';
 }

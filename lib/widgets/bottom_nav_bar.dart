@@ -4,34 +4,76 @@ import '../l10n/l10n.dart';
 
 import '../theme/app_colors.dart';
 
+/// The tabs the bar can show.
+enum NavTab { home, catalog, myLoans, staff, admin, profile }
+
+/// Tabs for each role, in display order. The first two sit left of the scan
+/// button, the rest right of it.
+List<NavTab> navTabsFor({required bool staff, required bool admin}) {
+  if (admin) {
+    return const [NavTab.home, NavTab.catalog, NavTab.staff, NavTab.admin, NavTab.profile];
+  }
+  if (staff) {
+    return const [NavTab.home, NavTab.catalog, NavTab.staff, NavTab.profile];
+  }
+  return const [NavTab.home, NavTab.catalog, NavTab.myLoans, NavTab.profile];
+}
+
 /// Floating dark navigation bar with a raised coral QR-scan button in the
-/// centre. Tabs: Home, Catalog, [scan], My loans, Profile.
+/// exact centre. Two tabs sit before the button and the rest after it; the
+/// two halves are equally wide, so the button never covers a tab.
 class BottomNavBar extends StatelessWidget {
   const BottomNavBar({
     super.key,
-    required this.index,
+    required this.tabs,
+    required this.current,
     required this.onSelect,
     required this.onScan,
-    this.staff = false,
-    this.admin = false,
   });
 
-  final int index;
-  final ValueChanged<int> onSelect;
+  final List<NavTab> tabs;
+  final NavTab current;
+  final ValueChanged<NavTab> onSelect;
   final VoidCallback onScan;
 
-  /// Staff get one more tab (index 4) before Profile.
-  final bool staff;
+  static const double _button = 58;
 
-  /// Admins get one more tab (index 5) after Staff.
-  final bool admin;
+  (IconData, String) _look(BuildContext context, NavTab t) {
+    final l = context.l10n;
+    switch (t) {
+      case NavTab.home:
+        return (Icons.home_outlined, l.navHome);
+      case NavTab.catalog:
+        return (Icons.grid_view_outlined, l.navCatalog);
+      case NavTab.myLoans:
+        return (Icons.assignment_outlined, l.navMyLoans);
+      case NavTab.staff:
+        return (Icons.badge_outlined, l.navStaff);
+      case NavTab.admin:
+        return (Icons.admin_panel_settings_outlined, l.navAdmin);
+      case NavTab.profile:
+        return (Icons.person_outline, l.navProfile);
+    }
+  }
+
+  Widget _item(BuildContext context, NavTab t) {
+    final (icon, label) = _look(context, t);
+    return _Item(
+        key: ValueKey('nav-${t.name}'),
+        icon: icon,
+        label: label,
+        on: current == t,
+        onTap: () => onSelect(t));
+  }
 
   @override
   Widget build(BuildContext context) {
+    final before = tabs.take(2).toList();
+    final after = tabs.skip(2).toList();
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
         child: SizedBox(
           height: 78,
           child: Stack(
@@ -53,39 +95,17 @@ class BottomNavBar extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    _Item(
-                        icon: Icons.home_outlined,
-                        label: context.l10n.navHome,
-                        on: index == 0,
-                        onTap: () => onSelect(0)),
-                    _Item(
-                        icon: Icons.grid_view_outlined,
-                        label: context.l10n.navCatalog,
-                        on: index == 1,
-                        onTap: () => onSelect(1)),
-                    const Expanded(child: SizedBox()),
-                    _Item(
-                        icon: Icons.assignment_outlined,
-                        label: context.l10n.navMyLoans,
-                        on: index == 2,
-                        onTap: () => onSelect(2)),
-                    if (staff)
-                      _Item(
-                          icon: Icons.badge_outlined,
-                          label: context.l10n.navStaff,
-                          on: index == 4,
-                          onTap: () => onSelect(4)),
-                    if (admin)
-                      _Item(
-                          icon: Icons.admin_panel_settings_outlined,
-                          label: context.l10n.navAdmin,
-                          on: index == 5,
-                          onTap: () => onSelect(5)),
-                    _Item(
-                        icon: Icons.person_outline,
-                        label: context.l10n.navProfile,
-                        on: index == 3,
-                        onTap: () => onSelect(3)),
+                    Expanded(
+                      child: Row(children: [
+                        for (final t in before) _item(context, t),
+                      ]),
+                    ),
+                    const SizedBox(width: _button + 4),
+                    Expanded(
+                      child: Row(children: [
+                        for (final t in after) _item(context, t),
+                      ]),
+                    ),
                   ],
                 ),
               ),
@@ -99,12 +119,13 @@ class BottomNavBar extends StatelessWidget {
                     shape: const CircleBorder(
                         side: BorderSide(color: AppColors.background, width: 4)),
                     child: InkWell(
+                      key: const ValueKey('nav-scan'),
                       customBorder: const CircleBorder(),
                       onTap: onScan,
                       child: const SizedBox.square(
-                        dimension: 64,
+                        dimension: _button,
                         child: Icon(Icons.qr_code_scanner,
-                            color: Colors.white, size: 30),
+                            color: Colors.white, size: 28),
                       ),
                     ),
                   ),
@@ -120,6 +141,7 @@ class BottomNavBar extends StatelessWidget {
 
 class _Item extends StatelessWidget {
   const _Item({
+    super.key,
     required this.icon,
     required this.label,
     required this.on,
@@ -147,11 +169,18 @@ class _Item extends StatelessWidget {
             children: [
               Icon(icon, color: color, size: 24),
               const SizedBox(height: 3),
-              Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                      color: color, fontSize: 11, fontWeight: FontWeight.w700)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      maxLines: 1,
+                      style: TextStyle(
+                          color: color,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700)),
+                ),
+              ),
             ],
           ),
         ),

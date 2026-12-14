@@ -824,7 +824,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusExpired => 'منتهي';
 
   @override
-  String get navStaff => 'الموظفون';
+  String get navStaff => 'الطاقم';
 
   @override
   String refundToStudent(String amount) {
@@ -1134,4 +1134,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get you => 'أنت';
+
+  @override
+  String get reserveStudentsOnly => 'الحجز متاح للطلاب فقط';
 }

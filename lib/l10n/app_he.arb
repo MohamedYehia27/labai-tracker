@@ -300,5 +300,6 @@
   "codeCopied": "הקוד הועתק.",
   "cannotDisableSelf": "אי אפשר להשבית את עצמכם.",
   "noStaffYet": "אין אנשי צוות עדיין.",
-  "you": "אתם"
+  "you": "אתם",
+  "reserveStudentsOnly": "ההזמנה זמינה לסטודנטים בלבד"
 }

@@ -1126,4 +1126,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get you => 'you';
+
+  @override
+  String get reserveStudentsOnly => 'Reserving is available to students only';
 }

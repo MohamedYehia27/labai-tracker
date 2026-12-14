@@ -1905,6 +1905,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'you'**
   String get you;
+
+  /// No description provided for @reserveStudentsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserving is available to students only'**
+  String get reserveStudentsOnly;
 }
 
 class _AppLocalizationsDelegate

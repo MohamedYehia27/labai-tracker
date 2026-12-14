@@ -876,5 +876,6 @@
   "codeCopied": "Code copied.",
   "cannotDisableSelf": "You cannot disable yourself.",
   "noStaffYet": "No staff members yet.",
-  "you": "you"
+  "you": "you",
+  "reserveStudentsOnly": "Reserving is available to students only"
 }
