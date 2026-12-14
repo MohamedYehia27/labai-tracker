@@ -3,10 +3,12 @@ rules_version = '2';
 // Firestore security rules for LabAI Tracker, Sprint 02.
 //
 // Roles: every user has users/{uid}.role ("student", "staff" or "admin").
-// A student profile has no staffCode. A staff or admin profile can only be
+// A student profile has no login code. A staff or admin profile can only be
 // created with the 6-digit code of an ACTIVE staffRoster document whose role
-// matches; the code is stored in users/{uid}.staffCode. Nobody can change
-// their role or code afterwards. Staff and admin permissions are checked on
+// matches. The code is stored in users/{uid}/private/auth, which only its
+// owner can read (nobody else can ever read another user's code); the rules
+// read it with get(). users/{uid} itself is readable by its owner only.
+// Nobody can change their role or code afterwards. Staff and admin permissions are checked on
 // every request against the roster, so a disabled roster entry loses its
 // permissions immediately. staffRoster is readable and writable by admins only.
 // The first admin is one staffRoster document added by hand in the console.
@@ -31,6 +33,11 @@ service cloud.firestore {
       return /databases/$(database)/documents/users/$(uid);
     }
 
+    // The private document that holds a staff member's login code.
+    function authPath(uid) {
+      return /databases/$(database)/documents/users/$(uid)/private/auth;
+    }
+
     function rosterPath(code) {
       return /databases/$(database)/documents/staffRoster/$(code);
     }
@@ -39,13 +46,13 @@ service cloud.firestore {
       return data.get('role', 'student');
     }
 
-    // The roster entry of a user document: active, and with the same role.
-    function rosterAllows(data) {
-      return data.get('staffCode', '') is string
-        && data.get('staffCode', '').matches('[0-9]{6}')
-        && exists(rosterPath(data.get('staffCode', '')))
-        && get(rosterPath(data.get('staffCode', ''))).data.active == true
-        && get(rosterPath(data.get('staffCode', ''))).data.role == roleOf(data);
+    // A login code that exists on the roster, is active, and has this role.
+    function rosterAllows(code, role) {
+      return code is string
+        && code.matches('[0-9]{6}')
+        && exists(rosterPath(code))
+        && get(rosterPath(code)).data.active == true
+        && get(rosterPath(code)).data.role == role;
     }
 
     // The caller is staff or admin AND their roster entry is still active.
@@ -53,7 +60,9 @@ service cloud.firestore {
       return signedIn()
         && exists(userPath(request.auth.uid))
         && roleOf(get(userPath(request.auth.uid)).data) in ['staff', 'admin']
-        && rosterAllows(get(userPath(request.auth.uid)).data);
+        && exists(authPath(request.auth.uid))
+        && rosterAllows(get(authPath(request.auth.uid)).data.code,
+                        roleOf(get(userPath(request.auth.uid)).data));
     }
 
     function isAdmin() {
@@ -61,10 +70,14 @@ service cloud.firestore {
         && roleOf(get(userPath(request.auth.uid)).data) == 'admin';
     }
 
-    // A profile is a plain student, or staff/admin backed by an active roster.
-    function profileOk(data) {
-      return (roleOf(data) == 'student' && !('staffCode' in data))
-        || (roleOf(data) in ['staff', 'admin'] && rosterAllows(data));
+    // The profile that exists AFTER this request is a plain student, or
+    // staff/admin whose private/auth (written in the same batch) holds an
+    // active roster code of the same role.
+    function profileOk(uid, data) {
+      return (roleOf(data) == 'student' && !existsAfter(authPath(uid)))
+        || (roleOf(data) in ['staff', 'admin']
+            && existsAfter(authPath(uid))
+            && rosterAllows(getAfter(authPath(uid)).data.code, roleOf(data)));
     }
 
     function resPath(resId) {
@@ -106,18 +119,29 @@ service cloud.firestore {
 
     // ---- users ----
     match /users/{uid} {
-      allow read: if isOwner(uid) || isStaff();
-      // A new profile is a student, or staff/admin with an active roster code.
-      allow create: if isOwner(uid) && profileOk(request.resource.data);
-      // Role and code never change. The only exception is a profile that is
-      // not finished yet (no fullName, e.g. it only stores the language).
+      // Only the owner reads a profile: nobody sees another user's data.
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && profileOk(uid, request.resource.data);
+      // The role never changes. The only exception is a profile that is not
+      // finished yet (no fullName, e.g. it only stores the language).
       allow update: if isOwner(uid)
-        && ((roleOf(request.resource.data) == roleOf(resource.data)
-              && request.resource.data.get('staffCode', null)
-                   == resource.data.get('staffCode', null))
+        && (roleOf(request.resource.data) == roleOf(resource.data)
             || (!('fullName' in resource.data)
-                && profileOk(request.resource.data)));
+                && profileOk(uid, request.resource.data)));
       allow delete: if false;
+
+      // The login code of a staff member or admin. Owner-only, written once
+      // together with the profile, never changed or deleted.
+      match /private/auth {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['code'])
+          && existsAfter(userPath(uid))
+          && roleOf(getAfter(userPath(uid)).data) in ['staff', 'admin']
+          && rosterAllows(request.resource.data.code,
+                          roleOf(getAfter(userPath(uid)).data));
+        allow update, delete: if false;
+      }
     }
 
     // ---- staffRoster: admins only ----
@@ -138,7 +162,7 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['active'])
-        && !(code == get(userPath(request.auth.uid)).data.staffCode
+        && !(code == get(authPath(request.auth.uid)).data.code
              && request.resource.data.active == false);
       allow delete: if false;
     }

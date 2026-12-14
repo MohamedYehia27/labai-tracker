@@ -8,7 +8,7 @@ import {
   assertSucceeds,
   assertFails,
 } from '@firebase/rules-unit-testing';
-import { doc, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, collection, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, getDocs, serverTimestamp } from 'firebase/firestore';
 
 let env;
 const entry = (id, start = '2026-12-20', end = '2026-12-26') =>
@@ -39,9 +39,12 @@ beforeEach(async () => {
     await setDoc(doc(db, 'staffRoster/222222'), { fullName: 'Ann', role: 'admin', active: true, createdAt: 1, createdBy: 'root' });
     await setDoc(doc(db, 'staffRoster/333333'), { fullName: 'Dan', role: 'staff', active: false, createdAt: 1, createdBy: 'admin1' });
     await setDoc(doc(db, 'staffRoster/444444'), { fullName: 'Tom', role: 'staff', active: true, createdAt: 1, createdBy: 'admin1' });
-    await setDoc(doc(db, 'users/staff1'), { fullName: 'Sam', role: 'staff', staffCode: '111111' });
-    await setDoc(doc(db, 'users/admin1'), { fullName: 'Ann', role: 'admin', staffCode: '222222' });
-    await setDoc(doc(db, 'users/disabled1'), { fullName: 'Dan', role: 'staff', staffCode: '333333' });
+    await setDoc(doc(db, 'users/staff1'), { fullName: 'Sam', role: 'staff' });
+    await setDoc(doc(db, 'users/staff1/private/auth'), { code: '111111' });
+    await setDoc(doc(db, 'users/admin1'), { fullName: 'Ann', role: 'admin' });
+    await setDoc(doc(db, 'users/admin1/private/auth'), { code: '222222' });
+    await setDoc(doc(db, 'users/disabled1'), { fullName: 'Dan', role: 'staff' });
+    await setDoc(doc(db, 'users/disabled1/private/auth'), { code: '333333' });
     await setDoc(doc(db, 'units/L-07'), {
       modelId: 'latitude-5440', status: 'available',
       bookings: [entry('other', '2026-12-01', '2026-12-03')],
@@ -52,6 +55,16 @@ beforeEach(async () => {
 });
 
 const as = (uid) => env.authenticatedContext(uid).firestore();
+
+// What the app does at staff sign-in: the profile and its private login code
+// are written in ONE batch.
+const staffLogin = (uid, role, code, extra = {}) => {
+  const db = as(uid);
+  const batch = writeBatch(db);
+  batch.set(doc(db, `users/${uid}`), { fullName: 'Name', role, ...extra });
+  batch.set(doc(db, `users/${uid}/private/auth`), { code });
+  return batch.commit();
+};
 
 // ---------- users and roles ----------
 test('a new profile can only be a student', async () => {
@@ -204,51 +217,81 @@ test('nobody creates or deletes units or catalog documents from the app', async 
 
 // ---------- staff and admin login (staffRoster) ----------
 test('a correct active code creates a staff profile', async () => {
-  await assertSucceeds(setDoc(doc(as('newstaff'), 'users/newstaff'),
-    { fullName: 'New Staff', role: 'staff', staffCode: '111111' }));
+  await assertSucceeds(staffLogin('newstaff', 'staff', '111111'));
 });
 
 test('a correct admin code creates an admin profile', async () => {
-  await assertSucceeds(setDoc(doc(as('newadmin'), 'users/newadmin'),
-    { fullName: 'New Admin', role: 'admin', staffCode: '222222' }));
+  await assertSucceeds(staffLogin('newadmin', 'admin', '222222'));
 });
 
 test('a wrong code is refused', async () => {
-  await assertFails(setDoc(doc(as('x1'), 'users/x1'),
-    { fullName: 'X', role: 'staff', staffCode: '999999' }));
+  await assertFails(staffLogin('x1', 'staff', '999999'));
 });
 
 test('a disabled code is refused', async () => {
-  await assertFails(setDoc(doc(as('x2'), 'users/x2'),
-    { fullName: 'X', role: 'staff', staffCode: '333333' }));
+  await assertFails(staffLogin('x2', 'staff', '333333'));
 });
 
 test('a staff code cannot be used to become admin', async () => {
-  await assertFails(setDoc(doc(as('x3'), 'users/x3'),
-    { fullName: 'X', role: 'admin', staffCode: '111111' }));
+  await assertFails(staffLogin('x3', 'admin', '111111'));
 });
 
-test('a student profile cannot carry a staff code', async () => {
-  await assertFails(setDoc(doc(as('x4'), 'users/x4'),
-    { fullName: 'X', role: 'student', staffCode: '111111' }));
+test('a student profile cannot carry a private login code', async () => {
+  await assertFails(staffLogin('x4', 'student', '111111'));
+});
+
+test('a profile without its private code cannot be staff', async () => {
+  await assertFails(setDoc(doc(as('x5'), 'users/x5'), { fullName: 'X', role: 'staff' }));
 });
 
 test('staff login works after the language-only profile exists', async () => {
   await env.withSecurityRulesDisabled(async (ctx) => {
     await setDoc(doc(ctx.firestore(), 'users/lang1'), { language: 'he' });
   });
-  await assertSucceeds(setDoc(doc(as('lang1'), 'users/lang1'),
-    { fullName: 'L', role: 'staff', staffCode: '111111', language: 'he' }));
+  await assertSucceeds(staffLogin('lang1', 'staff', '111111', { language: 'he' }));
 });
 
 test('staff cannot make themselves admin or change their code', async () => {
   await assertFails(updateDoc(doc(as('staff1'), 'users/staff1'), { role: 'admin' }));
-  await assertFails(updateDoc(doc(as('staff1'), 'users/staff1'), { staffCode: '222222' }));
+  await assertFails(updateDoc(doc(as('staff1'), 'users/staff1/private/auth'), { code: '222222' }));
+  await assertFails(setDoc(doc(as('staff1'), 'users/staff1/private/auth'), { code: '222222' }));
+  await assertFails(deleteDoc(doc(as('staff1'), 'users/staff1/private/auth')));
   await assertSucceeds(updateDoc(doc(as('staff1'), 'users/staff1'), { language: 'ar' }));
 });
 
+// ---------- the login code is private ----------
+test('a staff member cannot read the admin\'s login code or profile', async () => {
+  await assertFails(getDoc(doc(as('staff1'), 'users/admin1/private/auth')));
+  await assertFails(getDoc(doc(as('staff1'), 'users/admin1')));
+});
+
+test('a student cannot read anybody\'s login code or profile', async () => {
+  await assertFails(getDoc(doc(as('alice'), 'users/admin1/private/auth')));
+  await assertFails(getDoc(doc(as('alice'), 'users/staff1')));
+});
+
+test('even an admin cannot read another admin\'s or a staff member\'s code', async () => {
+  await assertFails(getDoc(doc(as('admin1'), 'users/staff1/private/auth')));
+  await assertFails(getDoc(doc(as('admin1'), 'users/staff1')));
+});
+
+test('the owner reads their own profile and login code', async () => {
+  await assertSucceeds(getDoc(doc(as('admin1'), 'users/admin1')));
+  await assertSucceeds(getDoc(doc(as('admin1'), 'users/admin1/private/auth')));
+});
+
+test('nobody can write a private code document for another user', async () => {
+  await assertFails(setDoc(doc(as('staff1'), 'users/alice/private/auth'), { code: '111111' }));
+  await assertFails(setDoc(doc(as('alice'), 'users/alice/private/auth'), { code: '111111' }));
+});
+
+test('listing users or private documents is refused', async () => {
+  await assertFails(getDocs(collection(as('staff1'), 'users')));
+  await assertFails(getDocs(collection(as('staff1'), 'users/admin1/private')));
+});
+
 test('a student cannot turn into staff after the profile is finished', async () => {
-  await assertFails(updateDoc(doc(as('alice'), 'users/alice'), { role: 'staff', staffCode: '111111' }));
+  await assertFails(updateDoc(doc(as('alice'), 'users/alice'), { role: 'staff' }));
 });
 
 test('staff and students cannot read the roster', async () => {
