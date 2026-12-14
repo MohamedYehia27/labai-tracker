@@ -54,10 +54,11 @@ class AuthService {
     });
   }
 
-  /// Staff and admin login: the profile is created with the roster code, and
-  /// firestore.rules accept it only when `staffRoster/{code}` exists, is
-  /// active and has the same role. The role is NOT chosen by the user: it is
-  /// read from the roster first by trying `staff`, then `admin`.
+  /// Staff and admin login. The profile and the private login code
+  /// (`users/{uid}/private/auth`, readable only by this user) are written in
+  /// ONE batch; firestore.rules accept them only when `staffRoster/{code}`
+  /// exists, is active and has the same role. The role is read from the
+  /// roster by trying `staff`, then `admin`.
   Future<void> saveStaffProfile({
     required String uid,
     required String fullName,
@@ -66,19 +67,38 @@ class AuthService {
   }) async {
     for (final role in const ['staff', 'admin']) {
       try {
-        await _db.collection('users').doc(uid).set({
+        final user = _db.collection('users').doc(uid);
+        final batch = _db.batch();
+        batch.set(user, {
           'fullName': fullName.trim(),
           'role': role,
-          'staffCode': code,
           if (language != null) 'language': language,
           'createdAt': FieldValue.serverTimestamp(),
         });
+        batch.set(user.collection('private').doc('auth'), {'code': code});
+        await batch.commit();
         return;
       } on FirebaseException catch (e) {
         if (e.code != 'permission-denied') rethrow;
       }
     }
     throw InvalidStaffCodeException();
+  }
+
+  /// The signed-in staff member's own login code (only the owner can read
+  /// it). Used to stop an admin from disabling their own entry.
+  Future<String?> ownStaffCode(String uid) async {
+    try {
+      final doc = await _db
+          .collection('users')
+          .doc(uid)
+          .collection('private')
+          .doc('auth')
+          .get();
+      return doc.data()?['code'] as String?;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Signs out. The next start signs in as a new anonymous user.

@@ -25,6 +25,10 @@ class AdminScreen extends StatefulWidget {
 class _AdminScreenState extends State<AdminScreen> {
   late final Stream<List<StaffMember>> _stream = Services.roster.watchAll();
 
+  /// The admin's own login code, read from their private document.
+  late final Future<String?> _ownCode =
+      Services.auth.ownStaffCode(widget.user.uid);
+
   Future<void> _showCode(String name, String code) => showDialog<void>(
         context: context,
         barrierDismissible: false,
@@ -203,20 +207,24 @@ class _AdminScreenState extends State<AdminScreen> {
                   return EmptyState(
                       icon: Icons.groups_outlined, message: l.noStaffYet);
                 }
-                return ListView.separated(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 130),
-                  itemCount: members.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 10),
-                  itemBuilder: (context, i) {
-                    final m = members[i];
-                    final self = m.code == widget.user.staffCode;
-                    return _MemberCard(
-                      member: m,
-                      self: self,
-                      onToggle: self ? null : () => _toggle(m),
-                      onRegenerate: self ? null : () => _regenerate(m),
-                    );
-                  },
+                return FutureBuilder<String?>(
+                  future: _ownCode,
+                  builder: (context, own) => ListView.separated(
+                    padding:
+                        const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 130),
+                    itemCount: members.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 10),
+                    itemBuilder: (context, i) {
+                      final m = members[i];
+                      final self = m.code == own.data;
+                      return _MemberCard(
+                        member: m,
+                        self: self,
+                        onToggle: self ? null : () => _toggle(m),
+                        onRegenerate: self ? null : () => _regenerate(m),
+                      );
+                    },
+                  ),
                 );
               },
             ),

@@ -8,7 +8,6 @@ class AppUser {
     required this.studentNo,
     this.language,
     this.role = 'student',
-    this.staffCode,
   });
 
   final String uid;
@@ -21,9 +20,6 @@ class AppUser {
   /// "student", "staff" or "admin". Staff and admin profiles are created
   /// with a login code from `staffRoster` (see firestore.rules).
   final String role;
-
-  /// The roster code this profile was created with (staff and admin only).
-  final String? staffCode;
 
   /// Staff and admins both have the staff permissions.
   bool get isStaff => role == 'staff' || role == 'admin';
@@ -40,7 +36,6 @@ class AppUser {
       studentNo: data['studentNo'] as String? ?? '',
       language: data['language'] as String?,
       role: data['role'] as String? ?? 'student',
-      staffCode: data['staffCode'] as String?,
     );
   }
 }
