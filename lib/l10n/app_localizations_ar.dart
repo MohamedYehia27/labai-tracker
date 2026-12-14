@@ -9,9 +9,6 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'LabAI Tracker';
-
-  @override
   String get close => 'إغلاق';
 
   @override
@@ -433,10 +430,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get returnedStat => 'أُعيدت';
 
   @override
-  String get aboutApp =>
-      'LabAI Tracker · كلية كينيرت الأكاديمية. استعر بمسح رمز QR وأعد بفحص بالصورة.';
-
-  @override
   String get languageRow => 'اللغة';
 
   @override
@@ -591,9 +584,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String codeNotRecognised(String code) {
     return 'الرمز $code غير معروف.';
   }
-
-  @override
-  String get welcomeTitle => 'مرحبًا بك في LabAI Tracker';
 
   @override
   String get fillDetails => 'قبل أول إعارة، أدخل بياناتك.';
@@ -1159,9 +1149,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذا الرمز غير صالح لموظف. إذا كنت مديرًا فاستخدم خيار المدير.';
 
   @override
-  String get welcomeToApp => 'مرحبًا بك في LabAI Tracker';
-
-  @override
   String get shiftCardTitle => 'وردية العمل';
 
   @override
@@ -1289,5 +1276,15 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String shiftHours(String hm) {
     return '$hm س';
+  }
+
+  @override
+  String welcomeTo(String appName) {
+    return 'مرحبًا بك في $appName';
+  }
+
+  @override
+  String aboutApp(String appName) {
+    return '$appName · كلية كينيرت الأكاديمية. استعر بمسح رمز QR وأعد بفحص بالصورة.';
   }
 }

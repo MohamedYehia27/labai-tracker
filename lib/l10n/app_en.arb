@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-  "appTitle": "LabAI Tracker",
   "close": "Close",
   "cancel": "Cancel",
   "continueAction": "Continue",
@@ -312,7 +311,6 @@
   },
   "yourActivity": "Your activity",
   "returnedStat": "Returned",
-  "aboutApp": "LabAI Tracker · Kinneret Academic College. Borrow with a QR scan, return with a photo check.",
   "languageRow": "Language",
   "chooseLanguage": "Choose your language",
   "aiReturnTitle": "AI return check",
@@ -420,7 +418,6 @@
       }
     }
   },
-  "welcomeTitle": "Welcome to LabAI Tracker",
   "fillDetails": "Before your first loan, fill in your details.",
   "fullName": "Full name",
   "enterFullName": "Enter your full name",
@@ -884,7 +881,6 @@
   "adminLoginHint": "Enter your full name and your admin 6-digit code.",
   "adminCodeNotAdmin": "This code is not for an admin.",
   "staffCodeUseAdmin": "This code is not valid for staff. If you are an admin, use the Admin option.",
-  "welcomeToApp": "Welcome to LabAI Tracker",
   "shiftCardTitle": "Work shift",
   "startShift": "Start shift",
   "endShift": "End shift",
@@ -965,5 +961,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "welcomeTo": "Welcome to {appName}",
+  "@welcomeTo": {"placeholders": {"appName": {"type": "String"}}},
+  "aboutApp": "{appName} · Kinneret Academic College. Borrow with a QR scan, return with a photo check.",
+  "@aboutApp": {"placeholders": {"appName": {"type": "String"}}}
 }

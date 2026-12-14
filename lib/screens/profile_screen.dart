@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app/app_info.dart';
 import '../app/services.dart';
 import '../l10n/l10n.dart';
 import '../models/app_user.dart';
@@ -194,7 +195,7 @@ class ProfileScreen extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              context.l10n.aboutApp,
+                              context.l10n.aboutApp(appName),
                               style: const TextStyle(
                                   color: AppColors.muted,
                                   fontWeight: FontWeight.w600,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app/app_info.dart';
 import '../app/services.dart';
 import '../data/auth_service.dart';
 import '../domain/staff_code.dart';
@@ -100,7 +101,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
             ? l.adminLoginTitle
             : staff
                 ? l.staffLoginTitle
-                : l.welcomeTitle),
+                : l.welcomeTo(appName)),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           tooltip: l.back,
@@ -213,7 +214,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 60),
-            Text(l.welcomeToApp,
+            Text(l.welcomeTo(appName),
                 style:
                     const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
             const SizedBox(height: 12),

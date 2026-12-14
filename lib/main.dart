@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'app/app_info.dart';
 import 'app/auth_gate.dart';
 import 'app/services.dart';
 import 'firebase_options.dart';
@@ -26,7 +27,7 @@ class LabAiApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) => MaterialApp(
-        onGenerateTitle: (context) => context.l10n.appTitle,
+        title: appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(controller.code),
         locale: controller.locale,

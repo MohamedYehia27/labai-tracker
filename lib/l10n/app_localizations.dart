@@ -100,12 +100,6 @@ abstract class AppLocalizations {
     Locale('he')
   ];
 
-  /// No description provided for @appTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'LabAI Tracker'**
-  String get appTitle;
-
   /// No description provided for @close.
   ///
   /// In en, this message translates to:
@@ -718,12 +712,6 @@ abstract class AppLocalizations {
   /// **'Returned'**
   String get returnedStat;
 
-  /// No description provided for @aboutApp.
-  ///
-  /// In en, this message translates to:
-  /// **'LabAI Tracker · Kinneret Academic College. Borrow with a QR scan, return with a photo check.'**
-  String get aboutApp;
-
   /// No description provided for @languageRow.
   ///
   /// In en, this message translates to:
@@ -999,12 +987,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The code {code} is not recognised.'**
   String codeNotRecognised(String code);
-
-  /// No description provided for @welcomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to LabAI Tracker'**
-  String get welcomeTitle;
 
   /// No description provided for @fillDetails.
   ///
@@ -1948,12 +1930,6 @@ abstract class AppLocalizations {
   /// **'This code is not valid for staff. If you are an admin, use the Admin option.'**
   String get staffCodeUseAdmin;
 
-  /// No description provided for @welcomeToApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to LabAI Tracker'**
-  String get welcomeToApp;
-
   /// No description provided for @shiftCardTitle.
   ///
   /// In en, this message translates to:
@@ -2187,6 +2163,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hm} h'**
   String shiftHours(String hm);
+
+  /// No description provided for @welcomeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {appName}'**
+  String welcomeTo(String appName);
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} · Kinneret Academic College. Borrow with a QR scan, return with a photo check.'**
+  String aboutApp(String appName);
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,5 @@
 {
   "@@locale": "he",
-  "appTitle": "LabAI Tracker",
   "close": "סגירה",
   "cancel": "ביטול",
   "continueAction": "המשך",
@@ -103,7 +102,6 @@
   "studentNo": "מס׳ סטודנט {no}",
   "yourActivity": "הפעילות שלך",
   "returnedStat": "הוחזרו",
-  "aboutApp": "LabAI Tracker · המכללה האקדמית כנרת. משאילים בסריקת QR ומחזירים עם בדיקת תמונה.",
   "languageRow": "שפה",
   "chooseLanguage": "בחרו שפה",
   "aiReturnTitle": "בדיקת החזרה עם AI",
@@ -150,7 +148,6 @@
   "pointCamera": "כוונו את המצלמה לקוד שעל הפריט",
   "enterManually": "הקלדת קוד ידנית",
   "codeNotRecognised": "הקוד {code} לא מזוהה במערכת.",
-  "welcomeTitle": "ברוכים הבאים ל-LabAI Tracker",
   "fillDetails": "לפני ההשאלה הראשונה, מלאו את הפרטים שלכם.",
   "fullName": "שם מלא",
   "enterFullName": "יש להזין שם מלא",
@@ -308,7 +305,6 @@
   "adminLoginHint": "הזינו שם מלא וקוד מנהל בן 6 ספרות.",
   "adminCodeNotAdmin": "הקוד הזה אינו של מנהל.",
   "staffCodeUseAdmin": "הקוד אינו תקף לעובד. אם אתם מנהלים, השתמשו באפשרות מנהל.",
-  "welcomeToApp": "ברוכים הבאים ל-LabAI Tracker",
   "shiftCardTitle": "משמרת עבודה",
   "startShift": "תחילת משמרת",
   "endShift": "סיום משמרת",
@@ -347,5 +343,7 @@
   "shiftEndLabel": "סיום",
   "shiftEndBeforeStart": "הסיום חייב להיות אחרי ההתחלה ולא בעתיד.",
   "shiftCorrected": "המשמרת עודכנה.",
-  "shiftHours": "{hm} ש׳"
+  "shiftHours": "{hm} ש׳",
+  "welcomeTo": "ברוכים הבאים ל-{appName}",
+  "aboutApp": "{appName} · המכללה האקדמית כנרת. משאילים בסריקת QR ומחזירים עם בדיקת תמונה."
 }

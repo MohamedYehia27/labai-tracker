@@ -9,9 +9,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'LabAI Tracker';
-
-  @override
   String get close => 'Close';
 
   @override
@@ -415,10 +412,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get returnedStat => 'Returned';
 
   @override
-  String get aboutApp =>
-      'LabAI Tracker · Kinneret Academic College. Borrow with a QR scan, return with a photo check.';
-
-  @override
   String get languageRow => 'Language';
 
   @override
@@ -576,9 +569,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String codeNotRecognised(String code) {
     return 'The code $code is not recognised.';
   }
-
-  @override
-  String get welcomeTitle => 'Welcome to LabAI Tracker';
 
   @override
   String get fillDetails => 'Before your first loan, fill in your details.';
@@ -1151,9 +1141,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This code is not valid for staff. If you are an admin, use the Admin option.';
 
   @override
-  String get welcomeToApp => 'Welcome to LabAI Tracker';
-
-  @override
   String get shiftCardTitle => 'Work shift';
 
   @override
@@ -1282,5 +1269,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String shiftHours(String hm) {
     return '$hm h';
+  }
+
+  @override
+  String welcomeTo(String appName) {
+    return 'Welcome to $appName';
+  }
+
+  @override
+  String aboutApp(String appName) {
+    return '$appName · Kinneret Academic College. Borrow with a QR scan, return with a photo check.';
   }
 }

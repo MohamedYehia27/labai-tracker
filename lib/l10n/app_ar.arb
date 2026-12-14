@@ -1,6 +1,5 @@
 {
   "@@locale": "ar",
-  "appTitle": "LabAI Tracker",
   "close": "إغلاق",
   "cancel": "إلغاء",
   "continueAction": "متابعة",
@@ -103,7 +102,6 @@
   "studentNo": "رقم الطالب {no}",
   "yourActivity": "نشاطك",
   "returnedStat": "أُعيدت",
-  "aboutApp": "LabAI Tracker · كلية كينيرت الأكاديمية. استعر بمسح رمز QR وأعد بفحص بالصورة.",
   "languageRow": "اللغة",
   "chooseLanguage": "اختر لغتك",
   "aiReturnTitle": "فحص الإرجاع بالذكاء الاصطناعي",
@@ -150,7 +148,6 @@
   "pointCamera": "وجّه الكاميرا نحو الرمز على الصنف",
   "enterManually": "إدخال الرمز يدويًا",
   "codeNotRecognised": "الرمز {code} غير معروف.",
-  "welcomeTitle": "مرحبًا بك في LabAI Tracker",
   "fillDetails": "قبل أول إعارة، أدخل بياناتك.",
   "fullName": "الاسم الكامل",
   "enterFullName": "أدخل اسمك الكامل",
@@ -308,7 +305,6 @@
   "adminLoginHint": "أدخل اسمك الكامل ورمز دخول المدير المكوّن من 6 أرقام.",
   "adminCodeNotAdmin": "هذا الرمز ليس لمدير.",
   "staffCodeUseAdmin": "هذا الرمز غير صالح لموظف. إذا كنت مديرًا فاستخدم خيار المدير.",
-  "welcomeToApp": "مرحبًا بك في LabAI Tracker",
   "shiftCardTitle": "وردية العمل",
   "startShift": "بدء الوردية",
   "endShift": "إنهاء الوردية",
@@ -347,5 +343,7 @@
   "shiftEndLabel": "النهاية",
   "shiftEndBeforeStart": "يجب أن تكون النهاية بعد البداية وليست في المستقبل.",
   "shiftCorrected": "تم تحديث الوردية.",
-  "shiftHours": "{hm} س"
+  "shiftHours": "{hm} س",
+  "welcomeTo": "مرحبًا بك في {appName}",
+  "aboutApp": "{appName} · كلية كينيرت الأكاديمية. استعر بمسح رمز QR وأعد بفحص بالصورة."
 }

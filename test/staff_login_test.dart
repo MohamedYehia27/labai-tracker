@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:labai_tracker/app/app_info.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:labai_tracker/domain/staff_code.dart';
 import 'package:labai_tracker/l10n/l10n.dart';
@@ -88,9 +89,9 @@ void main() {
       await tester.pump();
       final l = lookupAppLocalizations(Locale(lang));
       expect(find.text(l.whoAreYou), findsOneWidget);
-      expect(find.text(l.welcomeToApp), findsOneWidget);
-      expect(l.welcomeToApp, contains('LabAI Tracker'));
-      expect(tester.getTopLeft(find.text(l.welcomeToApp)).dy,
+      expect(find.text(l.welcomeTo(appName)), findsOneWidget);
+      expect(l.welcomeTo(appName), contains('Grab&Go'));
+      expect(tester.getTopLeft(find.text(l.welcomeTo(appName))).dy,
           lessThan(tester.getTopLeft(find.text(l.whoAreYou)).dy));
       expect(find.text(l.iAmStudent), findsOneWidget);
       expect(find.text(l.iAmStaff), findsOneWidget);
