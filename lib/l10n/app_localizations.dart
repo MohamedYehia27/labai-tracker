@@ -1729,7 +1729,7 @@ abstract class AppLocalizations {
   /// No description provided for @iAmStaff.
   ///
   /// In en, this message translates to:
-  /// **'Lab staff'**
+  /// **'Staff'**
   String get iAmStaff;
 
   /// No description provided for @iAmStaffHint.
@@ -1945,7 +1945,7 @@ abstract class AppLocalizations {
   /// No description provided for @staffCodeUseAdmin.
   ///
   /// In en, this message translates to:
-  /// **'This code is not valid for lab staff. If you are an admin, use the Admin option.'**
+  /// **'This code is not valid for staff. If you are an admin, use the Admin option.'**
   String get staffCodeUseAdmin;
 
   /// No description provided for @welcomeToApp.

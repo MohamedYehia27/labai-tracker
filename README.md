@@ -178,7 +178,7 @@ node scripts/set_prices.mjs --apply    # writes dailyPrice and deviceValue
 
 After choosing the language the app asks **who are you?**
 - **Student:** full name + student number (`role = "student"`).
-- **Lab staff:** full name + a 6-digit login code given by an admin. The code is the id of a document in the `staffRoster` collection (`fullName`, `role` = `staff` or `admin`, `active`, `createdAt`, `createdBy`). The profile is created with the role stored in the roster, and the login code is kept in `users/{uid}/private/auth`, which only its owner can read (nobody else, not even an admin or other staff, can read another person's code or profile); a wrong or disabled code shows "login code is not correct". Staff permissions are checked against the roster on every request, so disabling an entry removes the permissions at once.
+- **Staff:** full name + a 6-digit login code given by an admin. The code is the id of a document in the `staffRoster` collection (`fullName`, `role` = `staff` or `admin`, `active`, `createdAt`, `createdBy`). The profile is created with the role stored in the roster, and the login code is kept in `users/{uid}/private/auth`, which only its owner can read (nobody else, not even an admin or other staff, can read another person's code or profile); a wrong or disabled code shows "login code is not correct". Staff permissions are checked against the roster on every request, so disabling an entry removes the permissions at once.
 - **Admin:** everything staff can do, plus an **Admin** tab: staff list, add a staff member (random unused 6-digit code, shown once with a Copy button), disable/enable, new code (creates a new entry and disables the old one). An admin cannot disable themselves.
 - **Sign out** (Profile tab) returns to the language screen.
 
@@ -186,7 +186,7 @@ After choosing the language the app asks **who are you?**
 1. Firebase console > Firestore Database > Start collection > `staffRoster`.
 2. Document ID: a 6-digit number you choose (this is your login code).
 3. Fields: `fullName` (string), `role` = `admin` (string), `active` = `true` (boolean), `createdAt` (timestamp), `createdBy` = `console` (string).
-4. In the app choose **Lab staff**, enter the same name and the code. You become an admin and can add everybody else from the Admin tab.
+4. In the app choose **Staff**, enter the same name and the code. You become an admin and can add everybody else from the Admin tab.
 
 Known limit: the 6-digit code space is one million values. The rules reject a wrong code, but Spark has no rate limiting, so keep the codes private and disable members who leave.
 

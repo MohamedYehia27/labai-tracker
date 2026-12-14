@@ -1030,7 +1030,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get iAmStudentHint => 'Borrow lab equipment';
 
   @override
-  String get iAmStaff => 'Lab staff';
+  String get iAmStaff => 'Staff';
 
   @override
   String get iAmStaffHint => 'Sign in with the code from the admin';
@@ -1148,7 +1148,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get staffCodeUseAdmin =>
-      'This code is not valid for lab staff. If you are an admin, use the Admin option.';
+      'This code is not valid for staff. If you are an admin, use the Admin option.';
 
   @override
   String get welcomeToApp => 'Welcome to LabAI Tracker';

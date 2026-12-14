@@ -271,7 +271,7 @@
   "whoAreYou": "من أنت؟",
   "iAmStudent": "طالب",
   "iAmStudentHint": "استعارة معدات المختبر",
-  "iAmStaff": "موظف مختبر",
+  "iAmStaff": "موظف",
   "iAmStaffHint": "الدخول برمز من المدير",
   "staffLoginTitle": "دخول الموظفين",
   "staffLoginHint": "أدخل اسمك الكامل ورمز الدخول المكوّن من 6 أرقام.",
@@ -307,6 +307,6 @@
   "adminLoginTitle": "دخول المدير",
   "adminLoginHint": "أدخل اسمك الكامل ورمز دخول المدير المكوّن من 6 أرقام.",
   "adminCodeNotAdmin": "هذا الرمز ليس لمدير.",
-  "staffCodeUseAdmin": "هذا الرمز غير صالح لموظف مختبر. إذا كنت مديرًا فاستخدم خيار المدير.",
+  "staffCodeUseAdmin": "هذا الرمز غير صالح لموظف. إذا كنت مديرًا فاستخدم خيار المدير.",
   "welcomeToApp": "مرحبًا بك في LabAI Tracker"
 }

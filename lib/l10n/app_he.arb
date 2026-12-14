@@ -271,7 +271,7 @@
   "whoAreYou": "מי אתם?",
   "iAmStudent": "סטודנט",
   "iAmStudentHint": "השאלת ציוד מעבדה",
-  "iAmStaff": "צוות מעבדה",
+  "iAmStaff": "עובד",
   "iAmStaffHint": "כניסה עם קוד מהמנהל",
   "staffLoginTitle": "כניסת צוות",
   "staffLoginHint": "הזינו שם מלא וקוד כניסה בן 6 ספרות.",
@@ -307,6 +307,6 @@
   "adminLoginTitle": "כניסת מנהל",
   "adminLoginHint": "הזינו שם מלא וקוד מנהל בן 6 ספרות.",
   "adminCodeNotAdmin": "הקוד הזה אינו של מנהל.",
-  "staffCodeUseAdmin": "הקוד אינו תקף לצוות מעבדה. אם אתם מנהלים, השתמשו באפשרות מנהל.",
+  "staffCodeUseAdmin": "הקוד אינו תקף לעובד. אם אתם מנהלים, השתמשו באפשרות מנהל.",
   "welcomeToApp": "ברוכים הבאים ל-LabAI Tracker"
 }

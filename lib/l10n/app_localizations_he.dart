@@ -1018,7 +1018,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get iAmStudentHint => 'השאלת ציוד מעבדה';
 
   @override
-  String get iAmStaff => 'צוות מעבדה';
+  String get iAmStaff => 'עובד';
 
   @override
   String get iAmStaffHint => 'כניסה עם קוד מהמנהל';
@@ -1133,7 +1133,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get staffCodeUseAdmin =>
-      'הקוד אינו תקף לצוות מעבדה. אם אתם מנהלים, השתמשו באפשרות מנהל.';
+      'הקוד אינו תקף לעובד. אם אתם מנהלים, השתמשו באפשרות מנהל.';
 
   @override
   String get welcomeToApp => 'ברוכים הבאים ל-LabAI Tracker';

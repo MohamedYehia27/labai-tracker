@@ -826,7 +826,7 @@
   "whoAreYou": "Who are you?",
   "iAmStudent": "Student",
   "iAmStudentHint": "Borrow lab equipment",
-  "iAmStaff": "Lab staff",
+  "iAmStaff": "Staff",
   "iAmStaffHint": "Sign in with the code from the admin",
   "staffLoginTitle": "Staff sign-in",
   "staffLoginHint": "Enter your full name and your 6-digit code.",
@@ -883,6 +883,6 @@
   "adminLoginTitle": "Admin sign-in",
   "adminLoginHint": "Enter your full name and your admin 6-digit code.",
   "adminCodeNotAdmin": "This code is not for an admin.",
-  "staffCodeUseAdmin": "This code is not valid for lab staff. If you are an admin, use the Admin option.",
+  "staffCodeUseAdmin": "This code is not valid for staff. If you are an admin, use the Admin option.",
   "welcomeToApp": "Welcome to LabAI Tracker"
 }

@@ -1038,7 +1038,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get iAmStudentHint => 'استعارة معدات المختبر';
 
   @override
-  String get iAmStaff => 'موظف مختبر';
+  String get iAmStaff => 'موظف';
 
   @override
   String get iAmStaffHint => 'الدخول برمز من المدير';
@@ -1156,7 +1156,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get staffCodeUseAdmin =>
-      'هذا الرمز غير صالح لموظف مختبر. إذا كنت مديرًا فاستخدم خيار المدير.';
+      'هذا الرمز غير صالح لموظف. إذا كنت مديرًا فاستخدم خيار المدير.';
 
   @override
   String get welcomeToApp => 'مرحبًا بك في LabAI Tracker';
