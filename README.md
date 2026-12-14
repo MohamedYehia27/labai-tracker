@@ -174,13 +174,25 @@ node scripts/set_prices.mjs            # dry run
 node scripts/set_prices.mjs --apply    # writes dailyPrice and deviceValue
 ```
 
-### Staff role
+### Roles and staff login
 
-Roles are never set from the app. In the Firebase console: Firestore Database > `users` > your user id > edit field `role` to `staff`. Restart the app: a **Staff** tab appears. Set it back to `student` to return to the student view. (Find your uid in the document id of your `users` document.)
+After choosing the language the app asks **who are you?**
+- **Student:** full name + student number (`role = "student"`).
+- **Lab staff:** full name + a 6-digit login code given by an admin. The code is the id of a document in the `staffRoster` collection (`fullName`, `role` = `staff` or `admin`, `active`, `createdAt`, `createdBy`). The profile is created with the role stored in the roster; a wrong or disabled code shows "login code is not correct". Staff permissions are checked against the roster on every request, so disabling an entry removes the permissions at once.
+- **Admin:** everything staff can do, plus an **Admin** tab: staff list, add a staff member (random unused 6-digit code, shown once with a Copy button), disable/enable, new code (creates a new entry and disables the old one). An admin cannot disable themselves.
+- **Sign out** (Profile tab) returns to the language screen.
+
+**Adding the first admin by hand** (once, in the Firebase console; choose your own code and do not write it in the code or this README):
+1. Firebase console > Firestore Database > Start collection > `staffRoster`.
+2. Document ID: a 6-digit number you choose (this is your login code).
+3. Fields: `fullName` (string), `role` = `admin` (string), `active` = `true` (boolean), `createdAt` (timestamp), `createdBy` = `console` (string).
+4. In the app choose **Lab staff**, enter the same name and the code. You become an admin and can add everybody else from the Admin tab.
+
+Known limit: the 6-digit code space is one million values. The rules reject a wrong code, but Spark has no rate limiting, so keep the codes private and disable members who leave.
 
 ### Security rules
 
-`firestore.rules`: a profile can only be created as `student` and nobody can change their own role; reservations and payments are readable only by their student and staff; students create only their own `reserved` booking and can only cancel it; only staff set `active` / `returned`, record payments and change unit status. The booking calendar (`units/{id}.bookings`) is protected without Cloud Functions using `getAfter` / `existsAfter`: a student can add exactly one entry only together with a new `reserved` reservation of theirs (same unit, start and end date, created in the same transaction), and can remove an entry only when their own reservation becomes `cancelled` or `expired` in the same transaction. Staff can change anything on a unit; any other change by a student is refused. Because students only append, expired entries stay in the array and are ignored when reading (`isBookingLive`); staff may clean them. Rules tests (Firebase Emulator, needs Java): `npm install` then `npm run test:rules` (18 tests in `test_rules/`).
+`firestore.rules`: a profile can only be created as `student` and nobody can change their own role; reservations and payments are readable only by their student and staff; students create only their own `reserved` booking and can only cancel it; only active staff set `active` / `returned`, record payments and change unit status. The booking calendar (`units/{id}.bookings`) is protected without Cloud Functions using `getAfter` / `existsAfter`: a student can add exactly one entry only together with a new `reserved` reservation of theirs (same unit, start and end date, created in the same transaction), and can remove an entry only when their own reservation becomes `cancelled` or `expired` in the same transaction. Staff can change anything on a unit; any other change by a student is refused. Because students only append, expired entries stay in the array and are ignored when reading (`isBookingLive`); staff may clean them. Rules tests (Firebase Emulator, needs Java): `npm install` then `npm run test:rules` (37 tests in `test_rules/`).
 
 ### Responsibility table
 
