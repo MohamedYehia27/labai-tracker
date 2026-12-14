@@ -1027,4 +1027,111 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifChannelName => 'تذكيرات الحجز';
+
+  @override
+  String get whoAreYou => 'من أنت؟';
+
+  @override
+  String get iAmStudent => 'طالب';
+
+  @override
+  String get iAmStudentHint => 'استعارة معدات المختبر';
+
+  @override
+  String get iAmStaff => 'موظف مختبر';
+
+  @override
+  String get iAmStaffHint => 'الدخول برمز من المدير';
+
+  @override
+  String get staffLoginTitle => 'دخول الموظفين';
+
+  @override
+  String get staffLoginHint =>
+      'أدخل اسمك الكامل ورمز الدخول المكوّن من 6 أرقام.';
+
+  @override
+  String get staffCodeLabel => 'رمز الدخول (6 أرقام)';
+
+  @override
+  String get staffCodeWrong => 'رمز الدخول غير صحيح.';
+
+  @override
+  String get staffLoginAction => 'تسجيل الدخول';
+
+  @override
+  String get logoutAction => 'تسجيل الخروج';
+
+  @override
+  String get logoutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get logoutBody => 'ستعود إلى شاشة اختيار اللغة وتسجّل الدخول من جديد.';
+
+  @override
+  String get navAdmin => 'إدارة';
+
+  @override
+  String get addStaffTitle => 'إضافة موظف';
+
+  @override
+  String get addStaffAction => 'إضافة موظف';
+
+  @override
+  String get roleStaff => 'موظف';
+
+  @override
+  String get roleAdmin => 'مدير';
+
+  @override
+  String get memberActive => 'فعّال';
+
+  @override
+  String get memberDisabled => 'معطّل';
+
+  @override
+  String addedOn(String date) {
+    return 'أُضيف $date';
+  }
+
+  @override
+  String get disableAction => 'تعطيل';
+
+  @override
+  String get enableAction => 'تفعيل';
+
+  @override
+  String get newCodeAction => 'رمز جديد';
+
+  @override
+  String get newCodeTitle => 'توليد رمز جديد؟';
+
+  @override
+  String newCodeBody(String name) {
+    return 'سيتوقف رمز $name القديم فورًا ويُنشأ رمز جديد.';
+  }
+
+  @override
+  String codeForTitle(String name) {
+    return 'رمز $name';
+  }
+
+  @override
+  String get codeShownOnce =>
+      'يُعرض هذا الرمز مرة واحدة فقط. انسخه وسلّمه للشخص.';
+
+  @override
+  String get copyCode => 'نسخ';
+
+  @override
+  String get codeCopied => 'تم نسخ الرمز.';
+
+  @override
+  String get cannotDisableSelf => 'لا يمكنك تعطيل نفسك.';
+
+  @override
+  String get noStaffYet => 'لا يوجد موظفون بعد.';
+
+  @override
+  String get you => 'أنت';
 }

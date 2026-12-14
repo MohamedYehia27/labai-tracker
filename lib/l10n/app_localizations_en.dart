@@ -1019,4 +1019,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifChannelName => 'Booking reminders';
+
+  @override
+  String get whoAreYou => 'Who are you?';
+
+  @override
+  String get iAmStudent => 'Student';
+
+  @override
+  String get iAmStudentHint => 'Borrow lab equipment';
+
+  @override
+  String get iAmStaff => 'Lab staff';
+
+  @override
+  String get iAmStaffHint => 'Sign in with the code from the admin';
+
+  @override
+  String get staffLoginTitle => 'Staff sign-in';
+
+  @override
+  String get staffLoginHint => 'Enter your full name and your 6-digit code.';
+
+  @override
+  String get staffCodeLabel => 'Login code (6 digits)';
+
+  @override
+  String get staffCodeWrong => 'The login code is not correct.';
+
+  @override
+  String get staffLoginAction => 'Sign in';
+
+  @override
+  String get logoutAction => 'Sign out';
+
+  @override
+  String get logoutTitle => 'Sign out?';
+
+  @override
+  String get logoutBody =>
+      'You will return to the language screen and sign in again.';
+
+  @override
+  String get navAdmin => 'Admin';
+
+  @override
+  String get addStaffTitle => 'Add a staff member';
+
+  @override
+  String get addStaffAction => 'Add staff';
+
+  @override
+  String get roleStaff => 'Staff';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get memberActive => 'Active';
+
+  @override
+  String get memberDisabled => 'Disabled';
+
+  @override
+  String addedOn(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String get disableAction => 'Disable';
+
+  @override
+  String get enableAction => 'Enable';
+
+  @override
+  String get newCodeAction => 'New code';
+
+  @override
+  String get newCodeTitle => 'Generate a new code?';
+
+  @override
+  String newCodeBody(String name) {
+    return 'The old code of $name stops working at once and a new one is created.';
+  }
+
+  @override
+  String codeForTitle(String name) {
+    return 'Code for $name';
+  }
+
+  @override
+  String get codeShownOnce =>
+      'This code is shown only once. Copy it and give it to the person.';
+
+  @override
+  String get copyCode => 'Copy';
+
+  @override
+  String get codeCopied => 'Code copied.';
+
+  @override
+  String get cannotDisableSelf => 'You cannot disable yourself.';
+
+  @override
+  String get noStaffYet => 'No staff members yet.';
+
+  @override
+  String get you => 'you';
 }

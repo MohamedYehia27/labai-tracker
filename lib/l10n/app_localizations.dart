@@ -1707,6 +1707,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking reminders'**
   String get notifChannelName;
+
+  /// No description provided for @whoAreYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you?'**
+  String get whoAreYou;
+
+  /// No description provided for @iAmStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get iAmStudent;
+
+  /// No description provided for @iAmStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow lab equipment'**
+  String get iAmStudentHint;
+
+  /// No description provided for @iAmStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab staff'**
+  String get iAmStaff;
+
+  /// No description provided for @iAmStaffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the code from the admin'**
+  String get iAmStaffHint;
+
+  /// No description provided for @staffLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff sign-in'**
+  String get staffLoginTitle;
+
+  /// No description provided for @staffLoginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name and your 6-digit code.'**
+  String get staffLoginHint;
+
+  /// No description provided for @staffCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Login code (6 digits)'**
+  String get staffCodeLabel;
+
+  /// No description provided for @staffCodeWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'The login code is not correct.'**
+  String get staffCodeWrong;
+
+  /// No description provided for @staffLoginAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get staffLoginAction;
+
+  /// No description provided for @logoutAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get logoutAction;
+
+  /// No description provided for @logoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get logoutTitle;
+
+  /// No description provided for @logoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will return to the language screen and sign in again.'**
+  String get logoutBody;
+
+  /// No description provided for @navAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get navAdmin;
+
+  /// No description provided for @addStaffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a staff member'**
+  String get addStaffTitle;
+
+  /// No description provided for @addStaffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add staff'**
+  String get addStaffAction;
+
+  /// No description provided for @roleStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get roleStaff;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @memberActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get memberActive;
+
+  /// No description provided for @memberDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get memberDisabled;
+
+  /// No description provided for @addedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String addedOn(String date);
+
+  /// No description provided for @disableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get disableAction;
+
+  /// No description provided for @enableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get enableAction;
+
+  /// No description provided for @newCodeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get newCodeAction;
+
+  /// No description provided for @newCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a new code?'**
+  String get newCodeTitle;
+
+  /// No description provided for @newCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The old code of {name} stops working at once and a new one is created.'**
+  String newCodeBody(String name);
+
+  /// No description provided for @codeForTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Code for {name}'**
+  String codeForTitle(String name);
+
+  /// No description provided for @codeShownOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is shown only once. Copy it and give it to the person.'**
+  String get codeShownOnce;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied.'**
+  String get codeCopied;
+
+  /// No description provided for @cannotDisableSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot disable yourself.'**
+  String get cannotDisableSelf;
+
+  /// No description provided for @noStaffYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff members yet.'**
+  String get noStaffYet;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'you'**
+  String get you;
 }
 
 class _AppLocalizationsDelegate

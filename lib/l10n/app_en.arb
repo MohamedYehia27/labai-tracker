@@ -822,5 +822,59 @@
       }
     }
   },
-  "notifChannelName": "Booking reminders"
+  "notifChannelName": "Booking reminders",
+  "whoAreYou": "Who are you?",
+  "iAmStudent": "Student",
+  "iAmStudentHint": "Borrow lab equipment",
+  "iAmStaff": "Lab staff",
+  "iAmStaffHint": "Sign in with the code from the admin",
+  "staffLoginTitle": "Staff sign-in",
+  "staffLoginHint": "Enter your full name and your 6-digit code.",
+  "staffCodeLabel": "Login code (6 digits)",
+  "staffCodeWrong": "The login code is not correct.",
+  "staffLoginAction": "Sign in",
+  "logoutAction": "Sign out",
+  "logoutTitle": "Sign out?",
+  "logoutBody": "You will return to the language screen and sign in again.",
+  "navAdmin": "Admin",
+  "addStaffTitle": "Add a staff member",
+  "addStaffAction": "Add staff",
+  "roleStaff": "Staff",
+  "roleAdmin": "Admin",
+  "memberActive": "Active",
+  "memberDisabled": "Disabled",
+  "addedOn": "Added {date}",
+  "@addedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "disableAction": "Disable",
+  "enableAction": "Enable",
+  "newCodeAction": "New code",
+  "newCodeTitle": "Generate a new code?",
+  "newCodeBody": "The old code of {name} stops working at once and a new one is created.",
+  "@newCodeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codeForTitle": "Code for {name}",
+  "@codeForTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codeShownOnce": "This code is shown only once. Copy it and give it to the person.",
+  "copyCode": "Copy",
+  "codeCopied": "Code copied.",
+  "cannotDisableSelf": "You cannot disable yourself.",
+  "noStaffYet": "No staff members yet.",
+  "you": "you"
 }

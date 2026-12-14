@@ -1007,4 +1007,109 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get notifChannelName => 'תזכורות להזמנות';
+
+  @override
+  String get whoAreYou => 'מי אתם?';
+
+  @override
+  String get iAmStudent => 'סטודנט';
+
+  @override
+  String get iAmStudentHint => 'השאלת ציוד מעבדה';
+
+  @override
+  String get iAmStaff => 'צוות מעבדה';
+
+  @override
+  String get iAmStaffHint => 'כניסה עם קוד מהמנהל';
+
+  @override
+  String get staffLoginTitle => 'כניסת צוות';
+
+  @override
+  String get staffLoginHint => 'הזינו שם מלא וקוד כניסה בן 6 ספרות.';
+
+  @override
+  String get staffCodeLabel => 'קוד כניסה (6 ספרות)';
+
+  @override
+  String get staffCodeWrong => 'קוד הכניסה שגוי.';
+
+  @override
+  String get staffLoginAction => 'כניסה';
+
+  @override
+  String get logoutAction => 'התנתקות';
+
+  @override
+  String get logoutTitle => 'להתנתק?';
+
+  @override
+  String get logoutBody => 'תחזרו למסך בחירת השפה ותצטרכו להיכנס מחדש.';
+
+  @override
+  String get navAdmin => 'ניהול';
+
+  @override
+  String get addStaffTitle => 'הוספת איש צוות';
+
+  @override
+  String get addStaffAction => 'הוספת איש צוות';
+
+  @override
+  String get roleStaff => 'צוות';
+
+  @override
+  String get roleAdmin => 'מנהל';
+
+  @override
+  String get memberActive => 'פעיל';
+
+  @override
+  String get memberDisabled => 'מושבת';
+
+  @override
+  String addedOn(String date) {
+    return 'נוסף $date';
+  }
+
+  @override
+  String get disableAction => 'השבתה';
+
+  @override
+  String get enableAction => 'הפעלה';
+
+  @override
+  String get newCodeAction => 'קוד חדש';
+
+  @override
+  String get newCodeTitle => 'ליצור קוד חדש?';
+
+  @override
+  String newCodeBody(String name) {
+    return 'הקוד הישן של $name יפסיק לעבוד מיד ויווצר קוד חדש.';
+  }
+
+  @override
+  String codeForTitle(String name) {
+    return 'הקוד של $name';
+  }
+
+  @override
+  String get codeShownOnce => 'הקוד מוצג פעם אחת בלבד. העתיקו ומסרו אותו לאדם.';
+
+  @override
+  String get copyCode => 'העתקה';
+
+  @override
+  String get codeCopied => 'הקוד הועתק.';
+
+  @override
+  String get cannotDisableSelf => 'אי אפשר להשבית את עצמכם.';
+
+  @override
+  String get noStaffYet => 'אין אנשי צוות עדיין.';
+
+  @override
+  String get you => 'אתם';
 }
