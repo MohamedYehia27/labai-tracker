@@ -1160,4 +1160,134 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get welcomeToApp => 'مرحبًا بك في LabAI Tracker';
+
+  @override
+  String get shiftCardTitle => 'وردية العمل';
+
+  @override
+  String get startShift => 'بدء الوردية';
+
+  @override
+  String get endShift => 'إنهاء الوردية';
+
+  @override
+  String get shiftNone => 'لا توجد وردية مفتوحة.';
+
+  @override
+  String shiftRunning(String time) {
+    return 'الوردية جارية: $time';
+  }
+
+  @override
+  String get shiftStarted => 'بدأت الوردية.';
+
+  @override
+  String get shiftEnded => 'انتهت الوردية.';
+
+  @override
+  String get endShiftTitle => 'إنهاء الوردية؟';
+
+  @override
+  String get endShiftBody => 'يُسجَّل وقت الانتهاء الآن ولا يمكنك تعديله.';
+
+  @override
+  String get myHours => 'ساعاتي';
+
+  @override
+  String hoursThisMonth(String hours) {
+    return 'هذا الشهر: $hours ساعة';
+  }
+
+  @override
+  String get noShiftsThisMonth => 'لا توجد ورديات هذا الشهر بعد.';
+
+  @override
+  String get shiftInProgress => 'جارية';
+
+  @override
+  String shiftCorrectedBy(String name) {
+    return 'صُحِّحت بواسطة $name';
+  }
+
+  @override
+  String get hourlyWageLabel => 'أجر الساعة (₪)';
+
+  @override
+  String get hourlyWageInvalid => 'أدخل أجرًا بين 0 و1000.';
+
+  @override
+  String hourlyWageValue(String amount) {
+    return '$amount ₪ للساعة';
+  }
+
+  @override
+  String get hourlyWageNotSet => 'أجر الساعة غير محدد';
+
+  @override
+  String get editWageAction => 'أجر الساعة';
+
+  @override
+  String get wageSaved => 'تم حفظ الأجر.';
+
+  @override
+  String get saveAction => 'حفظ';
+
+  @override
+  String get hoursAndPayroll => 'الساعات والرواتب';
+
+  @override
+  String get previousMonth => 'الشهر السابق';
+
+  @override
+  String get nextMonth => 'الشهر التالي';
+
+  @override
+  String get colEmployee => 'الموظف';
+
+  @override
+  String get colShifts => 'الورديات';
+
+  @override
+  String get colHours => 'الساعات';
+
+  @override
+  String get colWage => 'أجر الساعة';
+
+  @override
+  String get colSalary => 'الراتب';
+
+  @override
+  String get payrollTotal => 'المجموع';
+
+  @override
+  String get noShiftsInMonth => 'لا توجد ورديات في هذا الشهر.';
+
+  @override
+  String openShiftsNote(int count) {
+    return '$count وردية مفتوحة لا تُحسب قبل إغلاقها.';
+  }
+
+  @override
+  String get closeShiftAction => 'إغلاق الوردية';
+
+  @override
+  String get editShiftTimes => 'تصحيح الوقت';
+
+  @override
+  String get shiftStartLabel => 'البداية';
+
+  @override
+  String get shiftEndLabel => 'النهاية';
+
+  @override
+  String get shiftEndBeforeStart =>
+      'يجب أن تكون النهاية بعد البداية وليست في المستقبل.';
+
+  @override
+  String get shiftCorrected => 'تم تحديث الوردية.';
+
+  @override
+  String shiftHours(String hm) {
+    return '$hm س';
+  }
 }

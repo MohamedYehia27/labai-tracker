@@ -884,5 +884,86 @@
   "adminLoginHint": "Enter your full name and your admin 6-digit code.",
   "adminCodeNotAdmin": "This code is not for an admin.",
   "staffCodeUseAdmin": "This code is not valid for staff. If you are an admin, use the Admin option.",
-  "welcomeToApp": "Welcome to LabAI Tracker"
+  "welcomeToApp": "Welcome to LabAI Tracker",
+  "shiftCardTitle": "Work shift",
+  "startShift": "Start shift",
+  "endShift": "End shift",
+  "shiftNone": "No shift is open.",
+  "shiftRunning": "Shift running: {time}",
+  "@shiftRunning": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftStarted": "Shift started.",
+  "shiftEnded": "Shift ended.",
+  "endShiftTitle": "End this shift?",
+  "endShiftBody": "The end time is recorded now and cannot be changed by you.",
+  "myHours": "My hours",
+  "hoursThisMonth": "This month: {hours} h",
+  "@hoursThisMonth": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "noShiftsThisMonth": "No shifts this month yet.",
+  "shiftInProgress": "In progress",
+  "shiftCorrectedBy": "Corrected by {name}",
+  "@shiftCorrectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyWageLabel": "Hourly wage (₪)",
+  "hourlyWageInvalid": "Enter a wage from 0 to 1000.",
+  "hourlyWageValue": "₪ {amount} per hour",
+  "@hourlyWageValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyWageNotSet": "Hourly wage not set",
+  "editWageAction": "Hourly wage",
+  "wageSaved": "Wage saved.",
+  "saveAction": "Save",
+  "hoursAndPayroll": "Hours and payroll",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "colEmployee": "Employee",
+  "colShifts": "Shifts",
+  "colHours": "Hours",
+  "colWage": "Wage/h",
+  "colSalary": "Salary",
+  "payrollTotal": "Total",
+  "noShiftsInMonth": "No shifts in this month.",
+  "openShiftsNote": "{count} open shift(s) are not counted until they are closed.",
+  "@openShiftsNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closeShiftAction": "Close shift",
+  "editShiftTimes": "Correct times",
+  "shiftStartLabel": "Start",
+  "shiftEndLabel": "End",
+  "shiftEndBeforeStart": "The end must be after the start and not in the future.",
+  "shiftCorrected": "Shift updated.",
+  "shiftHours": "{hm} h",
+  "@shiftHours": {
+    "placeholders": {
+      "hm": {
+        "type": "String"
+      }
+    }
+  }
 }

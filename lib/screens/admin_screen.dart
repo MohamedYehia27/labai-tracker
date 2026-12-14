@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/status_badge.dart';
+import 'payroll_screen.dart';
 
 /// Admin tab: the staff list and its management. Codes are shown once, in a
 /// dialog, when they are created; they are never stored in the app.
@@ -73,7 +74,7 @@ class _AdminScreenState extends State<AdminScreen> {
       );
 
   Future<void> _add() async {
-    final result = await showDialog<({String name, String role})>(
+    final result = await showDialog<({String name, String role, double? wage})>(
       context: context,
       builder: (context) => const AddStaffDialog(),
     );
@@ -81,9 +82,27 @@ class _AdminScreenState extends State<AdminScreen> {
     final fullName = result.name;
     final role = result.role;
     try {
-      final code = await Services.roster
-          .add(fullName: fullName, role: role, adminUid: widget.user.uid);
+      final code = await Services.roster.add(
+          fullName: fullName,
+          role: role,
+          adminUid: widget.user.uid,
+          hourlyWage: result.wage);
       if (mounted) await _showCode(fullName, code);
+    } catch (e) {
+      if (mounted) showMessage(context, friendlyError(context, e), error: true);
+    }
+  }
+
+  Future<void> _editWage(StaffMember m) async {
+    final l = context.l10n;
+    final wage = await showDialog<double>(
+      context: context,
+      builder: (context) => EditWageDialog(initial: m.hourlyWage),
+    );
+    if (wage == null || !mounted) return;
+    try {
+      await Services.roster.setHourlyWage(m.code, wage);
+      if (mounted) showMessage(context, l.wageSaved);
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(context, e), error: true);
     }
@@ -116,8 +135,8 @@ class _AdminScreenState extends State<AdminScreen> {
     );
     if (ok != true || !mounted) return;
     try {
-      final code =
-          await Services.roster.regenerate(member: m, adminUid: widget.user.uid);
+      final code = await Services.roster
+          .regenerate(member: m, adminUid: widget.user.uid);
       if (mounted) await _showCode(m.fullName, code);
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(context, e), error: true);
@@ -148,6 +167,18 @@ class _AdminScreenState extends State<AdminScreen> {
                   label: Text(l.addStaffAction),
                 ),
               ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 8),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => PayrollScreen(admin: widget.user))),
+                icon: const Icon(Icons.schedule_rounded),
+                label: Text(l.hoursAndPayroll),
+              ),
             ),
           ),
           Expanded(
@@ -185,6 +216,7 @@ class _AdminScreenState extends State<AdminScreen> {
                         self: self,
                         onToggle: self ? null : () => _toggle(m),
                         onRegenerate: self ? null : () => _regenerate(m),
+                        onWage: () => _editWage(m),
                       );
                     },
                   ),
@@ -204,12 +236,14 @@ class _MemberCard extends StatelessWidget {
     required this.self,
     required this.onToggle,
     required this.onRegenerate,
+    required this.onWage,
   });
 
   final StaffMember member;
   final bool self;
   final VoidCallback? onToggle;
   final VoidCallback? onRegenerate;
+  final VoidCallback onWage;
 
   @override
   Widget build(BuildContext context) {
@@ -241,15 +275,25 @@ class _MemberCard extends StatelessWidget {
                 '${m.createdAt == null ? '' : ' · ${l.addedOn(formatDayYear(m.createdAt!, lang))}'}',
                 style: const TextStyle(
                     color: AppColors.muted, fontWeight: FontWeight.w600)),
+            Text(
+                m.hourlyWage == null
+                    ? l.hourlyWageNotSet
+                    : l.hourlyWageValue(_wageText(m.hourlyWage!)),
+                style: const TextStyle(
+                    color: AppColors.muted, fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
             if (self)
               Text(l.cannotDisableSelf,
-                  style: const TextStyle(
-                      color: AppColors.muted, fontSize: 12))
-            else
-              Wrap(
-                spacing: 8,
-                children: [
+                  style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton.icon(
+                  onPressed: onWage,
+                  icon: const Icon(Icons.payments_outlined),
+                  label: Text(l.editWageAction),
+                ),
+                if (!self) ...[
                   TextButton.icon(
                     onPressed: onToggle,
                     icon: Icon(m.active
@@ -263,7 +307,8 @@ class _MemberCard extends StatelessWidget {
                     label: Text(l.newCodeAction),
                   ),
                 ],
-              ),
+              ],
+            ),
           ],
         ),
       ),
@@ -271,8 +316,18 @@ class _MemberCard extends StatelessWidget {
   }
 }
 
+/// "49" for 49.0, "42.5" for 42.5.
+String _wageText(double w) =>
+    w == w.roundToDouble() ? w.toInt().toString() : w.toString();
 
-/// The "add staff" dialog. It owns its text controller: created in
+/// Parses a wage typed by the admin: 0 to 1000, "," or "." as the separator.
+double? parseWage(String text) {
+  final v = double.tryParse(westernDigits(text.trim()).replaceAll(',', '.'));
+  if (v == null || v < 0 || v > 1000) return null;
+  return v;
+}
+
+/// The "add staff" dialog. It owns its text controllers: created in
 /// [initState] and disposed only when the dialog's own state is removed, so
 /// the closing animation never touches a disposed controller.
 class AddStaffDialog extends StatefulWidget {
@@ -284,19 +339,25 @@ class AddStaffDialog extends StatefulWidget {
 
 class _AddStaffDialogState extends State<AddStaffDialog> {
   late final TextEditingController _name;
+  late final TextEditingController _wage;
   String _role = 'staff';
 
   @override
   void initState() {
     super.initState();
     _name = TextEditingController();
+    _wage = TextEditingController();
   }
 
   @override
   void dispose() {
     _name.dispose();
+    _wage.dispose();
     super.dispose();
   }
+
+  bool get _wageOk =>
+      _wage.text.trim().isEmpty || parseWage(_wage.text) != null;
 
   @override
   Widget build(BuildContext context) {
@@ -311,6 +372,17 @@ class _AddStaffDialogState extends State<AddStaffDialog> {
               controller: _name,
               autofocus: true,
               decoration: InputDecoration(labelText: l.fullName),
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _wage,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(
+                  labelText: l.hourlyWageLabel,
+                  errorText: _wageOk ? null : l.hourlyWageInvalid),
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 14),
@@ -330,11 +402,72 @@ class _AddStaffDialogState extends State<AddStaffDialog> {
             onPressed: () => Navigator.of(context).pop(),
             child: Text(l.cancel)),
         FilledButton(
-            onPressed: _name.text.trim().length >= 2
-                ? () => Navigator.of(context)
-                    .pop((name: _name.text.trim(), role: _role))
+            onPressed: _name.text.trim().length >= 2 && _wageOk
+                ? () => Navigator.of(context).pop((
+                      name: _name.text.trim(),
+                      role: _role,
+                      wage: parseWage(_wage.text),
+                    ))
                 : null,
             child: Text(l.addStaffAction)),
+      ],
+    );
+  }
+}
+
+/// Changes the hourly wage of one person. Owns its controller.
+class EditWageDialog extends StatefulWidget {
+  const EditWageDialog({super.key, this.initial});
+
+  final double? initial;
+
+  @override
+  State<EditWageDialog> createState() => _EditWageDialogState();
+}
+
+class _EditWageDialogState extends State<EditWageDialog> {
+  late final TextEditingController _wage;
+
+  @override
+  void initState() {
+    super.initState();
+    _wage = TextEditingController(
+        text: widget.initial == null ? '' : _wageText(widget.initial!));
+  }
+
+  @override
+  void dispose() {
+    _wage.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final parsed = parseWage(_wage.text);
+    return AlertDialog(
+      title: Text(l.editWageAction),
+      content: TextField(
+        controller: _wage,
+        autofocus: true,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        textDirection: TextDirection.ltr,
+        decoration: InputDecoration(
+            labelText: l.hourlyWageLabel,
+            errorText: _wage.text.trim().isEmpty || parsed != null
+                ? null
+                : l.hourlyWageInvalid),
+        onChanged: (_) => setState(() {}),
+      ),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.cancel)),
+        FilledButton(
+            onPressed: parsed == null
+                ? null
+                : () => Navigator.of(context).pop(parseWage(_wage.text)),
+            child: Text(l.saveAction)),
       ],
     );
   }

@@ -10,7 +10,9 @@ class StaffMember {
     required this.active,
     this.createdAt,
     this.createdBy = '',
-  });
+    this.hourlyWage,
+    String? memberId,
+  }) : memberId = memberId ?? code;
 
   final String code;
   final String fullName;
@@ -20,6 +22,12 @@ class StaffMember {
   final bool active;
   final DateTime? createdAt;
   final String createdBy;
+
+  /// Hourly wage in shekels (admins only can read it), or null if not set.
+  final double? hourlyWage;
+
+  /// Stays the same when the person gets a new login code.
+  final String memberId;
 
   bool get isAdmin => role == 'admin';
 
@@ -32,6 +40,8 @@ class StaffMember {
       active: d['active'] as bool? ?? false,
       createdAt: (d['createdAt'] as Timestamp?)?.toDate(),
       createdBy: d['createdBy'] as String? ?? '',
+      hourlyWage: (d['hourlyWage'] as num?)?.toDouble(),
+      memberId: d['memberId'] as String?,
     );
   }
 }

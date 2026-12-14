@@ -6,7 +6,7 @@ import 'package:labai_tracker/screens/admin_screen.dart';
 void main() {
   testWidgets('add-staff dialog opens, closes and reopens without errors',
       (tester) async {
-    ({String name, String role})? result;
+    ({String name, String role, double? wage})? result;
     await tester.pumpWidget(MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -27,7 +27,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     expect(find.byType(AddStaffDialog), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'Dana Levi');
+    await tester.enterText(find.byType(TextField).first, 'Dana Levi');
     await tester.pump();
     await tester.tap(find.byType(TextButton).last);
     await tester.pump();
@@ -39,15 +39,15 @@ void main() {
     // Open again: starts empty, add button disabled, then submit.
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
+    expect(tester.widget<TextField>(find.byType(TextField).first).controller!.text,
         isEmpty);
     expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
         isNull);
-    await tester.enterText(find.byType(TextField), 'Sam Cohen');
+    await tester.enterText(find.byType(TextField).first, 'Sam Cohen');
     await tester.pump();
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
-    expect(result, (name: 'Sam Cohen', role: 'staff'));
+    expect(result, (name: 'Sam Cohen', role: 'staff', wage: null));
     expect(tester.takeException(), isNull);
   });
 }

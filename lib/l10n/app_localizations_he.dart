@@ -1137,4 +1137,133 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get welcomeToApp => 'ברוכים הבאים ל-LabAI Tracker';
+
+  @override
+  String get shiftCardTitle => 'משמרת עבודה';
+
+  @override
+  String get startShift => 'תחילת משמרת';
+
+  @override
+  String get endShift => 'סיום משמרת';
+
+  @override
+  String get shiftNone => 'אין משמרת פתוחה.';
+
+  @override
+  String shiftRunning(String time) {
+    return 'משמרת פעילה: $time';
+  }
+
+  @override
+  String get shiftStarted => 'המשמרת התחילה.';
+
+  @override
+  String get shiftEnded => 'המשמרת הסתיימה.';
+
+  @override
+  String get endShiftTitle => 'לסיים את המשמרת?';
+
+  @override
+  String get endShiftBody => 'זמן הסיום יירשם עכשיו ולא תוכלו לשנות אותו.';
+
+  @override
+  String get myHours => 'השעות שלי';
+
+  @override
+  String hoursThisMonth(String hours) {
+    return 'החודש: $hours שעות';
+  }
+
+  @override
+  String get noShiftsThisMonth => 'אין עדיין משמרות החודש.';
+
+  @override
+  String get shiftInProgress => 'פעילה';
+
+  @override
+  String shiftCorrectedBy(String name) {
+    return 'תוקנה על ידי $name';
+  }
+
+  @override
+  String get hourlyWageLabel => 'שכר לשעה (₪)';
+
+  @override
+  String get hourlyWageInvalid => 'הזינו שכר בין 0 ל-1000.';
+
+  @override
+  String hourlyWageValue(String amount) {
+    return '$amount ₪ לשעה';
+  }
+
+  @override
+  String get hourlyWageNotSet => 'שכר לשעה לא הוגדר';
+
+  @override
+  String get editWageAction => 'שכר לשעה';
+
+  @override
+  String get wageSaved => 'השכר נשמר.';
+
+  @override
+  String get saveAction => 'שמירה';
+
+  @override
+  String get hoursAndPayroll => 'שעות ושכר';
+
+  @override
+  String get previousMonth => 'החודש הקודם';
+
+  @override
+  String get nextMonth => 'החודש הבא';
+
+  @override
+  String get colEmployee => 'עובד';
+
+  @override
+  String get colShifts => 'משמרות';
+
+  @override
+  String get colHours => 'שעות';
+
+  @override
+  String get colWage => 'שכר לשעה';
+
+  @override
+  String get colSalary => 'שכר';
+
+  @override
+  String get payrollTotal => 'סך הכול';
+
+  @override
+  String get noShiftsInMonth => 'אין משמרות בחודש הזה.';
+
+  @override
+  String openShiftsNote(int count) {
+    return '$count משמרות פתוחות לא נספרות עד שיסגרו.';
+  }
+
+  @override
+  String get closeShiftAction => 'סגירת משמרת';
+
+  @override
+  String get editShiftTimes => 'תיקון זמנים';
+
+  @override
+  String get shiftStartLabel => 'התחלה';
+
+  @override
+  String get shiftEndLabel => 'סיום';
+
+  @override
+  String get shiftEndBeforeStart => 'הסיום חייב להיות אחרי ההתחלה ולא בעתיד.';
+
+  @override
+  String get shiftCorrected => 'המשמרת עודכנה.';
+
+  @override
+  String shiftHours(String hm) {
+    return '$hm ש׳';
+  }
 }

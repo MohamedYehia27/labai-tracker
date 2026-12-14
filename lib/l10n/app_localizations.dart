@@ -1953,6 +1953,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome to LabAI Tracker'**
   String get welcomeToApp;
+
+  /// No description provided for @shiftCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Work shift'**
+  String get shiftCardTitle;
+
+  /// No description provided for @startShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Start shift'**
+  String get startShift;
+
+  /// No description provided for @endShift.
+  ///
+  /// In en, this message translates to:
+  /// **'End shift'**
+  String get endShift;
+
+  /// No description provided for @shiftNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No shift is open.'**
+  String get shiftNone;
+
+  /// No description provided for @shiftRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift running: {time}'**
+  String shiftRunning(String time);
+
+  /// No description provided for @shiftStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift started.'**
+  String get shiftStarted;
+
+  /// No description provided for @shiftEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift ended.'**
+  String get shiftEnded;
+
+  /// No description provided for @endShiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this shift?'**
+  String get endShiftTitle;
+
+  /// No description provided for @endShiftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The end time is recorded now and cannot be changed by you.'**
+  String get endShiftBody;
+
+  /// No description provided for @myHours.
+  ///
+  /// In en, this message translates to:
+  /// **'My hours'**
+  String get myHours;
+
+  /// No description provided for @hoursThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: {hours} h'**
+  String hoursThisMonth(String hours);
+
+  /// No description provided for @noShiftsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No shifts this month yet.'**
+  String get noShiftsThisMonth;
+
+  /// No description provided for @shiftInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get shiftInProgress;
+
+  /// No description provided for @shiftCorrectedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected by {name}'**
+  String shiftCorrectedBy(String name);
+
+  /// No description provided for @hourlyWageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly wage (₪)'**
+  String get hourlyWageLabel;
+
+  /// No description provided for @hourlyWageInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a wage from 0 to 1000.'**
+  String get hourlyWageInvalid;
+
+  /// No description provided for @hourlyWageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'₪ {amount} per hour'**
+  String hourlyWageValue(String amount);
+
+  /// No description provided for @hourlyWageNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly wage not set'**
+  String get hourlyWageNotSet;
+
+  /// No description provided for @editWageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly wage'**
+  String get editWageAction;
+
+  /// No description provided for @wageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Wage saved.'**
+  String get wageSaved;
+
+  /// No description provided for @saveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveAction;
+
+  /// No description provided for @hoursAndPayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and payroll'**
+  String get hoursAndPayroll;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @colEmployee.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee'**
+  String get colEmployee;
+
+  /// No description provided for @colShifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifts'**
+  String get colShifts;
+
+  /// No description provided for @colHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get colHours;
+
+  /// No description provided for @colWage.
+  ///
+  /// In en, this message translates to:
+  /// **'Wage/h'**
+  String get colWage;
+
+  /// No description provided for @colSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get colSalary;
+
+  /// No description provided for @payrollTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get payrollTotal;
+
+  /// No description provided for @noShiftsInMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No shifts in this month.'**
+  String get noShiftsInMonth;
+
+  /// No description provided for @openShiftsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open shift(s) are not counted until they are closed.'**
+  String openShiftsNote(int count);
+
+  /// No description provided for @closeShiftAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close shift'**
+  String get closeShiftAction;
+
+  /// No description provided for @editShiftTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct times'**
+  String get editShiftTimes;
+
+  /// No description provided for @shiftStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get shiftStartLabel;
+
+  /// No description provided for @shiftEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get shiftEndLabel;
+
+  /// No description provided for @shiftEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end must be after the start and not in the future.'**
+  String get shiftEndBeforeStart;
+
+  /// No description provided for @shiftCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift updated.'**
+  String get shiftCorrected;
+
+  /// No description provided for @shiftHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hm} h'**
+  String shiftHours(String hm);
 }
 
 class _AppLocalizationsDelegate

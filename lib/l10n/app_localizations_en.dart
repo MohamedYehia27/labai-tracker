@@ -1152,4 +1152,135 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeToApp => 'Welcome to LabAI Tracker';
+
+  @override
+  String get shiftCardTitle => 'Work shift';
+
+  @override
+  String get startShift => 'Start shift';
+
+  @override
+  String get endShift => 'End shift';
+
+  @override
+  String get shiftNone => 'No shift is open.';
+
+  @override
+  String shiftRunning(String time) {
+    return 'Shift running: $time';
+  }
+
+  @override
+  String get shiftStarted => 'Shift started.';
+
+  @override
+  String get shiftEnded => 'Shift ended.';
+
+  @override
+  String get endShiftTitle => 'End this shift?';
+
+  @override
+  String get endShiftBody =>
+      'The end time is recorded now and cannot be changed by you.';
+
+  @override
+  String get myHours => 'My hours';
+
+  @override
+  String hoursThisMonth(String hours) {
+    return 'This month: $hours h';
+  }
+
+  @override
+  String get noShiftsThisMonth => 'No shifts this month yet.';
+
+  @override
+  String get shiftInProgress => 'In progress';
+
+  @override
+  String shiftCorrectedBy(String name) {
+    return 'Corrected by $name';
+  }
+
+  @override
+  String get hourlyWageLabel => 'Hourly wage (₪)';
+
+  @override
+  String get hourlyWageInvalid => 'Enter a wage from 0 to 1000.';
+
+  @override
+  String hourlyWageValue(String amount) {
+    return '₪ $amount per hour';
+  }
+
+  @override
+  String get hourlyWageNotSet => 'Hourly wage not set';
+
+  @override
+  String get editWageAction => 'Hourly wage';
+
+  @override
+  String get wageSaved => 'Wage saved.';
+
+  @override
+  String get saveAction => 'Save';
+
+  @override
+  String get hoursAndPayroll => 'Hours and payroll';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get colEmployee => 'Employee';
+
+  @override
+  String get colShifts => 'Shifts';
+
+  @override
+  String get colHours => 'Hours';
+
+  @override
+  String get colWage => 'Wage/h';
+
+  @override
+  String get colSalary => 'Salary';
+
+  @override
+  String get payrollTotal => 'Total';
+
+  @override
+  String get noShiftsInMonth => 'No shifts in this month.';
+
+  @override
+  String openShiftsNote(int count) {
+    return '$count open shift(s) are not counted until they are closed.';
+  }
+
+  @override
+  String get closeShiftAction => 'Close shift';
+
+  @override
+  String get editShiftTimes => 'Correct times';
+
+  @override
+  String get shiftStartLabel => 'Start';
+
+  @override
+  String get shiftEndLabel => 'End';
+
+  @override
+  String get shiftEndBeforeStart =>
+      'The end must be after the start and not in the future.';
+
+  @override
+  String get shiftCorrected => 'Shift updated.';
+
+  @override
+  String shiftHours(String hm) {
+    return '$hm h';
+  }
 }

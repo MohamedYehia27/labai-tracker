@@ -13,6 +13,7 @@ import '../../widgets/skeleton.dart';
 import '../../widgets/status_badge.dart';
 import '../scan_flow.dart';
 import 'handover_screen.dart';
+import 'shift_card.dart';
 import 'receive_return_screen.dart';
 
 /// F5-1, F5-2, F5-7: staff tab. Pickups (today first), active loans and
@@ -27,7 +28,8 @@ class StaffDashboardScreen extends StatefulWidget {
 }
 
 class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
-  late final Stream<List<Reservation>> _stream = Services.reservations.watchOpen();
+  late final Stream<List<Reservation>> _stream =
+      Services.reservations.watchOpen();
 
   @override
   Widget build(BuildContext context) {
@@ -56,10 +58,11 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
               .where((r) => r.isReserved && !r.isExpiredAt(now))
               .toList()
             ..sort((a, b) => a.startDate.compareTo(b.startDate));
-          final active = all.where((r) => r.isActive && !r.isOverdueAt(now)).toList();
+          final active =
+              all.where((r) => r.isActive && !r.isOverdueAt(now)).toList();
           final overdue = all.where((r) => r.isOverdueAt(now)).toList();
           return DefaultTabController(
-            length: 3,
+            length: 4,
             child: Column(
               children: [
                 Padding(
@@ -81,11 +84,15 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                     ],
                   ),
                 ),
+                ShiftCard(user: widget.user),
                 TabBar(
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
                   tabs: [
                     Tab(text: l.tabPickups(pickups.length)),
                     Tab(text: l.tabActive(active.length)),
                     Tab(text: l.tabOverdue(overdue.length)),
+                    Tab(text: l.myHours),
                   ],
                 ),
                 Expanded(
@@ -94,6 +101,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                       _list(context, pickups, l.noPickups, today),
                       _list(context, active, l.noActiveLoans, today),
                       _list(context, overdue, l.noOverdue, today),
+                      MyHoursTab(user: widget.user),
                     ],
                   ),
                 ),
@@ -183,7 +191,8 @@ class _Card extends StatelessWidget {
               if (r.isReserved && !r.payment.readyForHandover)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text(l.paymentPending(formatMoney(r.payment.dueAtHandover)),
+                  child: Text(
+                      l.paymentPending(formatMoney(r.payment.dueAtHandover)),
                       style: const TextStyle(
                           color: AppColors.lowStock,
                           fontWeight: FontWeight.w700,

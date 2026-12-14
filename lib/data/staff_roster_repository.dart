@@ -33,6 +33,7 @@ class StaffRosterRepository {
     required String fullName,
     required String role,
     required String adminUid,
+    double? hourlyWage,
   }) async {
     for (var attempt = 0; attempt < 20; attempt++) {
       final code = StaffCode.generate(_random, (_) => false);
@@ -45,6 +46,9 @@ class StaffRosterRepository {
           'active': true,
           'createdAt': FieldValue.serverTimestamp(),
           'createdBy': adminUid,
+          if (hourlyWage != null) 'hourlyWage': hourlyWage,
+          // The first code is the person's id for ever (hours and pay).
+          'memberId': code,
         });
         return true;
       });
@@ -55,6 +59,10 @@ class StaffRosterRepository {
 
   Future<void> setActive(String code, bool active) =>
       _roster.doc(code).update({'active': active});
+
+  /// Sets the hourly wage (shekels); admins only.
+  Future<void> setHourlyWage(String code, double wage) =>
+      _roster.doc(code).update({'hourlyWage': wage});
 
   /// A new code for the same person: a new document is created and the old
   /// one is disabled, in one batch. Returns the new code.
@@ -73,6 +81,8 @@ class StaffRosterRepository {
           'active': true,
           'createdAt': FieldValue.serverTimestamp(),
           'createdBy': adminUid,
+          if (member.hourlyWage != null) 'hourlyWage': member.hourlyWage,
+          'memberId': member.memberId,
         });
         tx.update(_roster.doc(member.code), {'active': false});
         return true;

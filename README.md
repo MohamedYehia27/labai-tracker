@@ -200,3 +200,12 @@ Known limit: the 6-digit code space is one million values. The rules reject a wr
 |---|---|
 | F4 reservations, F6 expiry/reminders | Mohamed |
 | F5 staff screens, F7 pricing | Mohamed |
+
+## Staff hours and pay
+
+- **Shifts:** a staff member (or admin) starts and ends a shift from the Staff tab. Start and end are the **server time** (`request.time`), never the phone clock. Only one shift can be open at a time (`openShifts/{uid}` marker). "My hours" lists this month's shifts and the total, with no wage or salary.
+- **Wage:** the hourly wage (0-1000 ₪) is a field of the `staffRoster` document, which only admins can read, so staff never see it. The admin sets it when adding a person and can change it from the Admin tab.
+- **Payroll (admin):** Admin tab > "Hours and payroll": choose the month, see shifts, hours (h:mm), wage and salary per person and the grand total. A shift counts in the month it **started** in (Jerusalem time). Open shifts are not counted until closed. A person with a new login code keeps one row (`memberId`).
+- **Corrections:** an admin can close a forgotten shift or correct its times; every correction stores `editedBy`, `editedByName` and `editedAt` (server time) and shows "Corrected by ..." on the shift. Shifts are never deleted.
+- **Rules:** see the `shifts` and `openShifts` sections of `firestore.rules`; covered by tests in `test_rules` (66 tests in total).
+
