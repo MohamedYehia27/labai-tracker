@@ -62,7 +62,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
               all.where((r) => r.isActive && !r.isOverdueAt(now)).toList();
           final overdue = all.where((r) => r.isOverdueAt(now)).toList();
           return DefaultTabController(
-            length: 4,
+            length: widget.user.isAdmin ? 3 : 4,
             child: Column(
               children: [
                 Padding(
@@ -84,7 +84,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                     ],
                   ),
                 ),
-                ShiftCard(user: widget.user),
+                if (!widget.user.isAdmin) ShiftCard(user: widget.user),
                 TabBar(
                   isScrollable: true,
                   tabAlignment: TabAlignment.start,
@@ -92,7 +92,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                     Tab(text: l.tabPickups(pickups.length)),
                     Tab(text: l.tabActive(active.length)),
                     Tab(text: l.tabOverdue(overdue.length)),
-                    Tab(text: l.myHours),
+                    if (!widget.user.isAdmin) Tab(text: l.myHours),
                   ],
                 ),
                 Expanded(
@@ -101,7 +101,7 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                       _list(context, pickups, l.noPickups, today),
                       _list(context, active, l.noActiveLoans, today),
                       _list(context, overdue, l.noOverdue, today),
-                      MyHoursTab(user: widget.user),
+                      if (!widget.user.isAdmin) MyHoursTab(user: widget.user),
                     ],
                   ),
                 ),

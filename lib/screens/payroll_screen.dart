@@ -110,8 +110,9 @@ class _PayrollScreenState extends State<PayrollScreen> {
                       child: SkeletonList(count: 4, itemHeight: 60),
                     );
                   }
-                  final summary =
-                      ShiftRules.summarize(snap.data!, rosterSnap.data!);
+                  final summary = ShiftRules.summarize(
+                      snap.data!, rosterSnap.data!,
+                      role: 'staff');
                   if (summary.rows.isEmpty) {
                     return EmptyState(
                         icon: Icons.timer_off_outlined,
@@ -301,7 +302,8 @@ class _PayrollDetailScreenState extends State<PayrollDetailScreen> {
                 child: SkeletonList(count: 3, itemHeight: 70),
               );
             }
-            final summary = ShiftRules.summarize(snap.data!, rosterSnap.data!);
+            final summary = ShiftRules.summarize(snap.data!, rosterSnap.data!,
+                role: 'staff');
             final row = summary.rows
                 .where((r) => r.key == widget.memberKey)
                 .firstOrNull;

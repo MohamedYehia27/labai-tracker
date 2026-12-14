@@ -15,6 +15,7 @@ Shift shift(String id, String code, DateTime start, DateTime? end,
 
 StaffMember member(String code,
         {String name = 'Sam',
+        String role = 'staff',
         bool active = true,
         double? wage,
         String? memberId,
@@ -22,7 +23,7 @@ StaffMember member(String code,
     StaffMember(
         code: code,
         fullName: name,
-        role: 'staff',
+        role: role,
         active: active,
         hourlyWage: wage,
         memberId: memberId,
@@ -160,6 +161,23 @@ void main() {
           s.rows.every((r) => r.wage == null && r.salaryAgorot == 0), isTrue);
       expect(s.totalMinutes, 240);
       expect(s.totalSalaryAgorot, 0);
+    });
+
+    test('the payroll lists staff only, not admins', () {
+      final roster = [
+        member('111111', name: 'Sam', wage: 40),
+        member('222222', name: 'Ann', role: 'admin', wage: 90),
+      ];
+      final shifts = [
+        shift('a', '111111', d1, d1.add(const Duration(hours: 2))),
+        shift('b', '222222', d1, d1.add(const Duration(hours: 5)), name: 'Ann'),
+        shift('c', '999999', d1, d1.add(const Duration(hours: 1)),
+            name: 'Gone'),
+      ];
+      final s = ShiftRules.summarize(shifts, roster, role: 'staff');
+      expect(s.rows.map((r) => r.name), ['Sam']);
+      expect(s.totalMinutes, 120);
+      expect(s.totalSalaryAgorot, 8000);
     });
 
     test('an empty month has no rows and a zero total', () {

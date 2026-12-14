@@ -100,9 +100,14 @@ class ShiftRules {
 
   /// Groups the month's shifts by person and prices them. A person who got a
   /// new login code keeps one row: roster entries share a member id.
-  static PayrollSummary summarize(
-      List<Shift> shifts, List<StaffMember> roster) {
+  /// With [role] only the shifts of people with that roster role are listed
+  /// (the payroll screen uses `staff`: admins do not work shifts).
+  static PayrollSummary summarize(List<Shift> shifts, List<StaffMember> roster,
+      {String? role}) {
     final byCode = {for (final m in roster) m.code: m};
+    if (role != null) {
+      shifts = shifts.where((s) => byCode[s.code]?.role == role).toList();
+    }
     final groups = <String, List<Shift>>{};
     for (final s in shifts) {
       final key = byCode[s.code]?.memberId ?? s.code;
