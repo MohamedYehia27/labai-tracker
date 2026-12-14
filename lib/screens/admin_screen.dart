@@ -73,50 +73,13 @@ class _AdminScreenState extends State<AdminScreen> {
       );
 
   Future<void> _add() async {
-    final l = context.l10n;
-    final name = TextEditingController();
-    var role = 'staff';
-    final ok = await showDialog<bool>(
+    final result = await showDialog<({String name, String role})>(
       context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setLocal) => AlertDialog(
-          title: Text(l.addStaffTitle),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: name,
-                autofocus: true,
-                decoration: InputDecoration(labelText: l.fullName),
-                onChanged: (_) => setLocal(() {}),
-              ),
-              const SizedBox(height: 14),
-              SegmentedButton<String>(
-                segments: [
-                  ButtonSegment(value: 'staff', label: Text(l.roleStaff)),
-                  ButtonSegment(value: 'admin', label: Text(l.roleAdmin)),
-                ],
-                selected: {role},
-                onSelectionChanged: (s) => setLocal(() => role = s.first),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: Text(l.cancel)),
-            FilledButton(
-                onPressed: name.text.trim().length >= 2
-                    ? () => Navigator.of(context).pop(true)
-                    : null,
-                child: Text(l.addStaffAction)),
-          ],
-        ),
-      ),
+      builder: (context) => const AddStaffDialog(),
     );
-    final fullName = name.text.trim();
-    name.dispose();
-    if (ok != true || !mounted) return;
+    if (result == null || !mounted) return;
+    final fullName = result.name;
+    final role = result.role;
     try {
       final code = await Services.roster
           .add(fullName: fullName, role: role, adminUid: widget.user.uid);
@@ -304,6 +267,75 @@ class _MemberCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+/// The "add staff" dialog. It owns its text controller: created in
+/// [initState] and disposed only when the dialog's own state is removed, so
+/// the closing animation never touches a disposed controller.
+class AddStaffDialog extends StatefulWidget {
+  const AddStaffDialog({super.key});
+
+  @override
+  State<AddStaffDialog> createState() => _AddStaffDialogState();
+}
+
+class _AddStaffDialogState extends State<AddStaffDialog> {
+  late final TextEditingController _name;
+  String _role = 'staff';
+
+  @override
+  void initState() {
+    super.initState();
+    _name = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AlertDialog(
+      title: Text(l.addStaffTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _name,
+              autofocus: true,
+              decoration: InputDecoration(labelText: l.fullName),
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: 14),
+            SegmentedButton<String>(
+              segments: [
+                ButtonSegment(value: 'staff', label: Text(l.roleStaff)),
+                ButtonSegment(value: 'admin', label: Text(l.roleAdmin)),
+              ],
+              selected: {_role},
+              onSelectionChanged: (s) => setState(() => _role = s.first),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.cancel)),
+        FilledButton(
+            onPressed: _name.text.trim().length >= 2
+                ? () => Navigator.of(context)
+                    .pop((name: _name.text.trim(), role: _role))
+                : null,
+            child: Text(l.addStaffAction)),
+      ],
     );
   }
 }
