@@ -8,7 +8,7 @@ import {
   assertSucceeds,
   assertFails,
 } from '@firebase/rules-unit-testing';
-import { doc, collection, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, getDocs, serverTimestamp } from 'firebase/firestore';
+import { doc, collection, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, getDocs, serverTimestamp, Timestamp } from 'firebase/firestore';
 
 let env;
 const entry = (id, start = '2026-12-20', end = '2026-12-26') =>
@@ -353,4 +353,215 @@ test('a staff member whose roster entry was disabled cannot hand over', async ()
 
 test('an admin has the staff permissions', async () => {
   await assertSucceeds(updateDoc(doc(as('admin1'), 'reservations/mine'), { status: 'active' }));
+});
+
+// ---------- shifts (staff hours) ----------
+const ago = (ms) => Timestamp.fromMillis(Date.now() - ms);
+const shiftData = (uid, name, code, over = {}) => ({
+  uid, fullName: name, code, startAt: serverTimestamp(), endAt: null,
+  editedBy: null, editedByName: null, editedAt: null, ...over,
+});
+// What the app does to start a shift: the shift and its "open" marker, one batch.
+const openShift = (uid, name, code, id = 's1', over = {}) => {
+  const db = as(uid);
+  const batch = writeBatch(db);
+  batch.set(doc(db, `shifts/${id}`), shiftData(uid, name, code, over));
+  batch.set(doc(db, `openShifts/${uid}`), { shiftId: id });
+  return batch.commit();
+};
+// What the app does to end it: endAt and the marker removal, one batch.
+const closeShift = (uid, id = 's1', endAt = serverTimestamp()) => {
+  const db = as(uid);
+  const batch = writeBatch(db);
+  batch.update(doc(db, `shifts/${id}`), { endAt });
+  batch.delete(doc(db, `openShifts/${uid}`));
+  return batch.commit();
+};
+// An open shift that already exists (set up without the rules).
+const seedOpenShift = (uid, name, code, id = 's1', startAt = ago(3 * 3600e3)) =>
+  env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, `shifts/${id}`), shiftData(uid, name, code, { startAt }));
+    await setDoc(doc(db, `openShifts/${uid}`), { shiftId: id });
+  });
+const seedClosedShift = (uid, name, code, id = 'c1') =>
+  env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), `shifts/${id}`),
+      shiftData(uid, name, code, { startAt: ago(10 * 3600e3), endAt: ago(6 * 3600e3) }));
+  });
+const adminEdit = (changes, id = 's1', extra = {}) => {
+  const db = as('admin1');
+  const batch = writeBatch(db);
+  batch.update(doc(db, `shifts/${id}`), {
+    editedBy: 'admin1', editedByName: 'Ann', editedAt: serverTimestamp(), ...changes,
+  });
+  if (extra.dropMarker) batch.delete(doc(db, `openShifts/${extra.dropMarker}`));
+  return batch.commit();
+};
+
+test('active staff open their own shift at the server time', async () => {
+  await assertSucceeds(openShift('staff1', 'Sam', '111111'));
+});
+
+test('an admin can work a shift too', async () => {
+  await assertSucceeds(openShift('admin1', 'Ann', '222222'));
+});
+
+test('a shift start time from the phone clock is refused', async () => {
+  await assertFails(openShift('staff1', 'Sam', '111111', 's1', { startAt: ago(3600e3) }));
+  await assertFails(openShift('staff1', 'Sam', '111111', 's1', { startAt: Timestamp.fromMillis(Date.now() + 3600e3) }));
+});
+
+test('nobody opens a shift for somebody else, or under another name or code', async () => {
+  const db = as('staff1');
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'shifts/s1'), shiftData('admin1', 'Ann', '222222'));
+  batch.set(doc(db, 'openShifts/admin1'), { shiftId: 's1' });
+  await assertFails(batch.commit());
+  await assertFails(openShift('staff1', 'Someone else', '111111'));
+  await assertFails(openShift('staff1', 'Sam', '444444'));
+});
+
+test('students and disabled staff cannot open a shift', async () => {
+  await assertFails(openShift('alice', 'Alice', '111111'));
+  await assertFails(openShift('disabled1', 'Dan', '333333'));
+});
+
+test('a second shift cannot be opened while one is open', async () => {
+  await assertSucceeds(openShift('staff1', 'Sam', '111111', 's1'));
+  await assertFails(openShift('staff1', 'Sam', '111111', 's2'));
+});
+
+test('a shift without its open marker is refused', async () => {
+  await assertFails(setDoc(doc(as('staff1'), 'shifts/s1'), shiftData('staff1', 'Sam', '111111')));
+});
+
+test('a new shift can start after the previous one was ended', async () => {
+  await assertSucceeds(openShift('staff1', 'Sam', '111111', 's1'));
+  await assertSucceeds(closeShift('staff1', 's1'));
+  await assertSucceeds(openShift('staff1', 'Sam', '111111', 's2'));
+});
+
+test('staff end their shift once, at the server time', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertFails(closeShift('staff1', 's1', ago(1000)));
+  await assertSucceeds(closeShift('staff1', 's1'));
+  // already closed: a second end is refused
+  const db = as('staff1');
+  await assertFails(updateDoc(doc(db, 'shifts/s1'), { endAt: serverTimestamp() }));
+});
+
+test('ending a shift must also remove the open marker, and not the other way', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertFails(updateDoc(doc(as('staff1'), 'shifts/s1'), { endAt: serverTimestamp() }));
+  await assertFails(deleteDoc(doc(as('staff1'), 'openShifts/staff1')));
+});
+
+test('staff cannot change times, name or owner of a shift, or delete it', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  const db = as('staff1');
+  await assertFails(updateDoc(doc(db, 'shifts/s1'), { startAt: ago(10 * 3600e3) }));
+  await assertFails(updateDoc(doc(db, 'shifts/s1'), { fullName: 'X' }));
+  await assertFails(updateDoc(doc(db, 'shifts/s1'), { editedBy: 'staff1' }));
+  await assertFails(deleteDoc(doc(db, 'shifts/s1')));
+  await seedClosedShift('staff1', 'Sam', '111111');
+  await assertFails(updateDoc(doc(db, 'shifts/c1'), { endAt: ago(1000) }));
+  await assertFails(deleteDoc(doc(db, 'shifts/c1')));
+});
+
+test('another staff member cannot end somebody else\'s shift', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  const db = as('admin1');
+  const batch = writeBatch(db);
+  // not the admin path either: no edit stamps
+  batch.update(doc(db, 'shifts/s1'), { endAt: serverTimestamp() });
+  batch.delete(doc(db, 'openShifts/staff1'));
+  await assertFails(batch.commit());
+});
+
+test('staff read their own shifts only; the admin reads all', async () => {
+  await seedClosedShift('staff1', 'Sam', '111111', 'c1');
+  await seedClosedShift('admin1', 'Ann', '222222', 'c2');
+  await assertSucceeds(getDoc(doc(as('staff1'), 'shifts/c1')));
+  await assertFails(getDoc(doc(as('staff1'), 'shifts/c2')));
+  await assertFails(getDoc(doc(as('alice'), 'shifts/c1')));
+  await assertSucceeds(getDoc(doc(as('admin1'), 'shifts/c1')));
+  await assertSucceeds(getDoc(doc(as('admin1'), 'shifts/c2')));
+});
+
+test('a query for all shifts is refused to staff, a query for their own is fine', async () => {
+  const { query, where } = await import('firebase/firestore');
+  await seedClosedShift('staff1', 'Sam', '111111', 'c1');
+  await assertFails(getDocs(collection(as('staff1'), 'shifts')));
+  await assertSucceeds(getDocs(query(collection(as('staff1'), 'shifts'), where('uid', '==', 'staff1'))));
+  await assertSucceeds(getDocs(collection(as('admin1'), 'shifts')));
+});
+
+test('staff cannot read the hourly wage (the roster is admin only)', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'staffRoster/555555'), { fullName: 'Wage', role: 'staff', active: true, createdAt: 1, createdBy: 'admin1', hourlyWage: 40 });
+  });
+  await assertFails(getDoc(doc(as('staff1'), 'staffRoster/555555')));
+  await assertFails(getDocs(collection(as('staff1'), 'staffRoster')));
+  await assertSucceeds(getDoc(doc(as('admin1'), 'staffRoster/555555')));
+});
+
+test('only an admin sets the hourly wage, a number from 0 to 1000', async () => {
+  await assertFails(updateDoc(doc(as('staff1'), 'staffRoster/111111'), { hourlyWage: 50 }));
+  await assertFails(updateDoc(doc(as('alice'), 'staffRoster/111111'), { hourlyWage: 50 }));
+  const db = as('admin1');
+  await assertSucceeds(updateDoc(doc(db, 'staffRoster/111111'), { hourlyWage: 42.5 }));
+  await assertSucceeds(updateDoc(doc(db, 'staffRoster/111111'), { hourlyWage: 0 }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/111111'), { hourlyWage: -1 }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/111111'), { hourlyWage: 5000 }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/111111'), { hourlyWage: '40' }));
+  // the wage cannot be changed together with other fields
+  await assertFails(updateDoc(doc(db, 'staffRoster/111111'), { hourlyWage: 40, role: 'admin' }));
+});
+
+test('a new roster entry may carry a wage and a member id', async () => {
+  const db = as('admin1');
+  const base = { fullName: 'New Person', role: 'staff', active: true, createdAt: serverTimestamp(), createdBy: 'admin1' };
+  await assertSucceeds(setDoc(doc(db, 'staffRoster/666666'), { ...base, hourlyWage: 38, memberId: '666666' }));
+  await assertFails(setDoc(doc(db, 'staffRoster/777777'), { ...base, hourlyWage: -5 }));
+  await assertFails(setDoc(doc(db, 'staffRoster/888888'), { ...base, bonus: 1 }));
+});
+
+test('an admin closes a forgotten shift; the correction records who and when', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertSucceeds(adminEdit({ endAt: ago(3600e3) }, 's1', { dropMarker: 'staff1' }));
+  const snap = await getDoc(doc(as('admin1'), 'shifts/s1'));
+  if (snap.data().editedBy !== 'admin1' || !snap.data().editedAt) throw new Error('correction not recorded');
+  // the employee can start a new shift afterwards
+  await assertSucceeds(openShift('staff1', 'Sam', '111111', 's2'));
+});
+
+test('an admin correction must be stamped with the admin and the server time', async () => {
+  await seedClosedShift('staff1', 'Sam', '111111');
+  const db = as('admin1');
+  await assertFails(updateDoc(doc(db, 'shifts/c1'), { endAt: ago(5 * 3600e3) }));
+  await assertFails(updateDoc(doc(db, 'shifts/c1'), { endAt: ago(5 * 3600e3), editedBy: 'admin1', editedByName: 'Ann', editedAt: ago(1000) }));
+  await assertFails(updateDoc(doc(db, 'shifts/c1'), { endAt: ago(5 * 3600e3), editedBy: 'someone', editedByName: 'Ann', editedAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(db, 'shifts/c1'), { endAt: ago(5 * 3600e3), editedBy: 'admin1', editedByName: 'Fake', editedAt: serverTimestamp() }));
+  await assertSucceeds(adminEdit({ endAt: ago(5 * 3600e3) }, 'c1'));
+  await assertSucceeds(adminEdit({ startAt: ago(11 * 3600e3) }, 'c1'));
+});
+
+test('an admin cannot close an open shift without removing its marker, or reopen a closed one', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertFails(adminEdit({ endAt: ago(3600e3) }));
+  await seedClosedShift('staff1', 'Sam', '111111');
+  await assertFails(adminEdit({ endAt: null }, 'c1'));
+});
+
+test('an admin cannot set an end before the start or a time in the future', async () => {
+  await seedClosedShift('staff1', 'Sam', '111111');
+  await assertFails(adminEdit({ endAt: ago(20 * 3600e3) }, 'c1'));
+  await assertFails(adminEdit({ endAt: Timestamp.fromMillis(Date.now() + 3600e3) }, 'c1'));
+  await assertFails(adminEdit({ uid: 'admin1', endAt: ago(5 * 3600e3) }, 'c1'));
+});
+
+test('nobody, not even an admin, deletes shifts', async () => {
+  await seedClosedShift('staff1', 'Sam', '111111');
+  await assertFails(deleteDoc(doc(as('admin1'), 'shifts/c1')));
 });

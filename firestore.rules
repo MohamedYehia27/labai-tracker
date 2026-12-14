@@ -13,6 +13,10 @@ rules_version = '2';
 // permissions immediately. staffRoster is readable and writable by admins only.
 // The first admin is one staffRoster document added by hand in the console.
 //
+// Shifts (staff hours): a staff member opens and closes their own shifts with
+// the SERVER time only; the hourly wage lives in staffRoster, which only
+// admins can read, so staff never see wages. See the shifts section.
+//
 // Limits of the Spark plan (no Cloud Functions): the booking calendar lives in
 // units/{id}.bookings. A student can only add one entry together with the
 // matching new reservation, or remove the entry of their own booking that is
@@ -78,6 +82,21 @@ service cloud.firestore {
         || (roleOf(data) in ['staff', 'admin']
             && existsAfter(authPath(uid))
             && rosterAllows(getAfter(authPath(uid)).data.code, roleOf(data)));
+    }
+
+    function shiftPath(id) {
+      return /databases/$(database)/documents/shifts/$(id);
+    }
+
+    function openShiftPath(uid) {
+      return /databases/$(database)/documents/openShifts/$(uid);
+    }
+
+    // The hourly wage (shekels) is optional, a number from 0 to 1000.
+    function wageOk(data) {
+      return !('hourlyWage' in data)
+        || (data.hourlyWage is number
+            && data.hourlyWage >= 0 && data.hourlyWage <= 1000);
     }
 
     function resPath(resId) {
@@ -153,18 +172,107 @@ service cloud.firestore {
       allow create: if isAdmin()
         && code.matches('[0-9]{6}')
         && request.resource.data.keys().hasOnly(
-             ['fullName', 'role', 'active', 'createdAt', 'createdBy'])
+             ['fullName', 'role', 'active', 'createdAt', 'createdBy',
+              'hourlyWage', 'memberId'])
         && request.resource.data.fullName is string
         && request.resource.data.fullName.size() >= 2
         && request.resource.data.role in ['staff', 'admin']
         && request.resource.data.active == true
-        && request.resource.data.createdBy == request.auth.uid;
+        && request.resource.data.createdBy == request.auth.uid
+        && wageOk(request.resource.data)
+        && (!('memberId' in request.resource.data)
+            || (request.resource.data.memberId is string
+                && request.resource.data.memberId.matches('[0-9]{6}')));
+      // Enable / disable (never your own code), or change the hourly wage.
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['active'])
         && !(code == get(authPath(request.auth.uid)).data.code
              && request.resource.data.active == false);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['hourlyWage'])
+        && request.resource.data.hourlyWage is number
+        && wageOk(request.resource.data);
       allow delete: if false;
+    }
+
+    // ---- shifts: staff working hours ----
+    // A shift is opened and closed by its owner with the server time
+    // (request.time), never the phone's. openShifts/{uid} exists exactly
+    // while that person has an open shift, so a second one cannot be opened.
+    // Staff read their own shifts only; an admin reads and corrects all of
+    // them (every correction records who and when). Nothing is deleted.
+    match /shifts/{shiftId} {
+      allow read: if isAdmin()
+        || (isStaff() && resource.data.uid == request.auth.uid);
+
+      allow create: if isStaff()
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'fullName', 'code', 'startAt', 'endAt',
+              'editedBy', 'editedByName', 'editedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.fullName
+             == get(userPath(request.auth.uid)).data.fullName
+        && request.resource.data.code
+             == get(authPath(request.auth.uid)).data.code
+        && request.resource.data.startAt == request.time
+        && request.resource.data.endAt == null
+        && request.resource.data.editedBy == null
+        && request.resource.data.editedByName == null
+        && request.resource.data.editedAt == null
+        && !exists(openShiftPath(request.auth.uid))
+        && existsAfter(openShiftPath(request.auth.uid))
+        && getAfter(openShiftPath(request.auth.uid)).data.shiftId == shiftId;
+
+      // The owner ends their own open shift, once, at the server time.
+      allow update: if isStaff()
+        && resource.data.uid == request.auth.uid
+        && resource.data.endAt == null
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['endAt'])
+        && request.resource.data.endAt == request.time
+        && !existsAfter(openShiftPath(request.auth.uid));
+
+      // An admin closes a forgotten shift or corrects the times. The change
+      // is stamped with the admin and the server time. A closed shift cannot
+      // be reopened, and closing an open one also removes its marker.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['startAt', 'endAt', 'editedBy', 'editedByName',
+                       'editedAt'])
+        && request.resource.data.editedBy == request.auth.uid
+        && request.resource.data.editedByName
+             == get(userPath(request.auth.uid)).data.fullName
+        && request.resource.data.editedAt == request.time
+        && request.resource.data.startAt is timestamp
+        && request.resource.data.startAt <= request.time
+        && (request.resource.data.endAt == null
+            || (request.resource.data.endAt is timestamp
+                && request.resource.data.endAt > request.resource.data.startAt
+                && request.resource.data.endAt <= request.time))
+        && (resource.data.endAt == null || request.resource.data.endAt != null)
+        && (request.resource.data.endAt == null
+            || resource.data.endAt != null
+            || !existsAfter(openShiftPath(resource.data.uid)));
+
+      allow delete: if false;
+    }
+
+    // Marker of an open shift, one per person.
+    match /openShifts/{uid} {
+      allow read: if isAdmin() || (isOwner(uid) && isStaff());
+      allow create: if isOwner(uid) && isStaff()
+        && request.resource.data.keys().hasOnly(['shiftId'])
+        && request.resource.data.shiftId is string
+        && !exists(shiftPath(request.resource.data.shiftId))
+        && existsAfter(shiftPath(request.resource.data.shiftId))
+        && getAfter(shiftPath(request.resource.data.shiftId)).data.uid == uid;
+      // Removed only together with the closing of its shift.
+      allow delete: if (isAdmin() || (isOwner(uid) && isStaff()))
+        && get(shiftPath(resource.data.shiftId)).data.endAt == null
+        && getAfter(shiftPath(resource.data.shiftId)).data.endAt != null;
+      allow update: if false;
     }
 
     // ---- reservations (F4 to F7) ----
