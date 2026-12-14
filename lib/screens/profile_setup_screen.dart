@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../data/auth_service.dart';
+import '../domain/staff_code.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
 import '../widgets/primary_cta_button.dart';
 
-/// First run: the student enters a name and student number.
-/// The name is saved on every loan for the staff.
+enum _Who { student, staff }
+
+/// First run, after the language: "Who are you?". A student enters a name and
+/// student number. A lab staff member enters a name and a 6-digit login code
+/// from the admin; the rules accept it only for an active roster entry.
 class ProfileSetupScreen extends StatefulWidget {
   const ProfileSetupScreen({super.key, required this.uid});
 
@@ -21,12 +26,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _studentNo = TextEditingController();
+  final _code = TextEditingController();
+  _Who? _who;
   bool _saving = false;
 
   @override
   void dispose() {
     _name.dispose();
     _studentNo.dispose();
+    _code.dispose();
     super.dispose();
   }
 
@@ -34,12 +42,25 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      await Services.auth.saveProfile(
-        uid: widget.uid,
-        fullName: _name.text,
-        studentNo: westernDigits(_studentNo.text),
-        language: Services.locale.code,
-      );
+      if (_who == _Who.student) {
+        await Services.auth.saveProfile(
+          uid: widget.uid,
+          fullName: _name.text,
+          studentNo: westernDigits(_studentNo.text),
+          language: Services.locale.code,
+        );
+      } else {
+        await Services.auth.saveStaffProfile(
+          uid: widget.uid,
+          fullName: _name.text,
+          code: StaffCode.normalize(_code.text),
+          language: Services.locale.code,
+        );
+      }
+    } on InvalidStaffCodeException {
+      if (mounted) {
+        showMessage(context, context.l10n.staffCodeWrong, error: true);
+      }
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(context, e), error: true);
     } finally {
@@ -50,14 +71,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    if (_who == null) return _choice(context);
+    final staff = _who == _Who.staff;
     return Scaffold(
-      appBar: AppBar(title: Text(l.welcomeTitle)),
+      appBar: AppBar(
+        title: Text(staff ? l.staffLoginTitle : l.welcomeTitle),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_rounded),
+          tooltip: l.back,
+          onPressed: _saving ? null : () => setState(() => _who = null),
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Text(l.fillDetails,
+            Text(staff ? l.staffLoginHint : l.fillDetails,
                 style: const TextStyle(
                     color: AppColors.muted, fontWeight: FontWeight.w600)),
             const SizedBox(height: 20),
@@ -70,24 +100,98 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   : null,
             ),
             const SizedBox(height: 16),
-            TextFormField(
-              controller: _studentNo,
-              decoration: InputDecoration(labelText: l.studentNumber),
-              textDirection: TextDirection.ltr,
-              textAlign: TextAlign.start,
-              keyboardType: TextInputType.number,
-              validator: (v) =>
-                  RegExp(r'^[0-9]{6,9}$').hasMatch(westernDigits(v?.trim() ?? ''))
-                      ? null
-                      : l.studentNoInvalid,
-            ),
+            if (!staff)
+              TextFormField(
+                controller: _studentNo,
+                decoration: InputDecoration(labelText: l.studentNumber),
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.start,
+                keyboardType: TextInputType.number,
+                validator: (v) => RegExp(r'^[0-9]{6,9}$')
+                        .hasMatch(westernDigits(v?.trim() ?? ''))
+                    ? null
+                    : l.studentNoInvalid,
+              )
+            else
+              TextFormField(
+                controller: _code,
+                decoration: InputDecoration(labelText: l.staffCodeLabel),
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.start,
+                keyboardType: TextInputType.number,
+                obscureText: true,
+                maxLength: StaffCode.length,
+                validator: (v) =>
+                    StaffCode.isValid(StaffCode.normalize(v ?? ''))
+                        ? null
+                        : l.staffCodeWrong,
+              ),
             const SizedBox(height: 24),
             PrimaryCtaButton(
-              label: l.saveContinue,
+              label: staff ? l.staffLoginAction : l.saveContinue,
               icon: Icons.arrow_forward_rounded,
               busy: _saving,
               onPressed: _save,
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _choice(BuildContext context) {
+    final l = context.l10n;
+    Widget option(IconData icon, String label, String hint, _Who who) => Card(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => setState(() => _who = who),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                children: [
+                  Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                        color: AppColors.tint,
+                        borderRadius: BorderRadius.circular(16)),
+                    child: Icon(icon, color: AppColors.onTint, size: 28),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(label,
+                            style: const TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.w800)),
+                        Text(hint,
+                            style: const TextStyle(
+                                color: AppColors.muted,
+                                fontWeight: FontWeight.w600)),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
+            ),
+          ),
+        );
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            const SizedBox(height: 60),
+            Text(l.whoAreYou,
+                style: const TextStyle(
+                    fontSize: 28, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 28),
+            option(Icons.school_outlined, l.iAmStudent, l.iAmStudentHint,
+                _Who.student),
+            const SizedBox(height: 14),
+            option(Icons.badge_outlined, l.iAmStaff, l.iAmStaffHint, _Who.staff),
           ],
         ),
       ),
