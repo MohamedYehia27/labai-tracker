@@ -8,15 +8,28 @@ import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
 import '../widgets/primary_cta_button.dart';
 
-enum _Who { student, staff }
+enum _Who { student, staff, admin }
+
+/// Signs a staff member or admin in; replaceable in tests.
+typedef StaffLogin = Future<void> Function({
+  required String uid,
+  required String fullName,
+  required String code,
+  required String role,
+  String? language,
+});
 
 /// First run, after the language: "Who are you?". A student enters a name and
 /// student number. A lab staff member enters a name and a 6-digit login code
-/// from the admin; the rules accept it only for an active roster entry.
+/// from the admin; an admin uses the third option. The rules accept a code
+/// only for an active roster entry with the chosen role.
 class ProfileSetupScreen extends StatefulWidget {
-  const ProfileSetupScreen({super.key, required this.uid});
+  const ProfileSetupScreen({super.key, required this.uid, this.staffLogin});
 
   final String uid;
+
+  /// Defaults to [AuthService.saveStaffProfile].
+  final StaffLogin? staffLogin;
 
   @override
   State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
@@ -50,16 +63,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           language: Services.locale.code,
         );
       } else {
-        await Services.auth.saveStaffProfile(
+        final login = widget.staffLogin ?? Services.auth.saveStaffProfile;
+        await login(
           uid: widget.uid,
           fullName: _name.text,
           code: StaffCode.normalize(_code.text),
+          role: _who == _Who.admin ? 'admin' : 'staff',
           language: Services.locale.code,
         );
       }
     } on InvalidStaffCodeException {
       if (mounted) {
-        showMessage(context, context.l10n.staffCodeWrong, error: true);
+        showMessage(
+            context,
+            _who == _Who.admin
+                ? context.l10n.adminCodeNotAdmin
+                : context.l10n.staffCodeUseAdmin,
+            error: true);
       }
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(context, e), error: true);
@@ -72,10 +92,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     if (_who == null) return _choice(context);
-    final staff = _who == _Who.staff;
+    final admin = _who == _Who.admin;
+    final staff = _who != _Who.student;
     return Scaffold(
       appBar: AppBar(
-        title: Text(staff ? l.staffLoginTitle : l.welcomeTitle),
+        title: Text(admin
+            ? l.adminLoginTitle
+            : staff
+                ? l.staffLoginTitle
+                : l.welcomeTitle),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
           tooltip: l.back,
@@ -87,7 +112,12 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Text(staff ? l.staffLoginHint : l.fillDetails,
+            Text(
+                admin
+                    ? l.adminLoginHint
+                    : staff
+                        ? l.staffLoginHint
+                        : l.fillDetails,
                 style: const TextStyle(
                     color: AppColors.muted, fontWeight: FontWeight.w600)),
             const SizedBox(height: 20),
@@ -95,9 +125,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               controller: _name,
               decoration: InputDecoration(labelText: l.fullName),
               textInputAction: TextInputAction.next,
-              validator: (v) => (v == null || v.trim().length < 2)
-                  ? l.enterFullName
-                  : null,
+              validator: (v) =>
+                  (v == null || v.trim().length < 2) ? l.enterFullName : null,
             ),
             const SizedBox(height: 16),
             if (!staff)
@@ -185,13 +214,17 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
           children: [
             const SizedBox(height: 60),
             Text(l.whoAreYou,
-                style: const TextStyle(
-                    fontSize: 28, fontWeight: FontWeight.w800)),
+                style:
+                    const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
             const SizedBox(height: 28),
             option(Icons.school_outlined, l.iAmStudent, l.iAmStudentHint,
                 _Who.student),
             const SizedBox(height: 14),
-            option(Icons.badge_outlined, l.iAmStaff, l.iAmStaffHint, _Who.staff),
+            option(
+                Icons.badge_outlined, l.iAmStaff, l.iAmStaffHint, _Who.staff),
+            const SizedBox(height: 14),
+            option(Icons.admin_panel_settings_outlined, l.iAmAdmin,
+                l.iAmAdminHint, _Who.admin),
           ],
         ),
       ),

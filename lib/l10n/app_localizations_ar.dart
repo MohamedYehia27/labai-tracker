@@ -1137,4 +1137,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reserveStudentsOnly => 'الحجز متاح للطلاب فقط';
+
+  @override
+  String get iAmAdmin => 'مدير';
+
+  @override
+  String get iAmAdminHint => 'إدارة الموظفين والرموز';
+
+  @override
+  String get adminLoginTitle => 'دخول المدير';
+
+  @override
+  String get adminLoginHint =>
+      'أدخل اسمك الكامل ورمز دخول المدير المكوّن من 6 أرقام.';
+
+  @override
+  String get adminCodeNotAdmin => 'هذا الرمز ليس لمدير.';
+
+  @override
+  String get staffCodeUseAdmin =>
+      'هذا الرمز غير صالح لموظف مختبر. إذا كنت مديرًا فاستخدم خيار المدير.';
 }

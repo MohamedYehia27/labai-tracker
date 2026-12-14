@@ -1115,4 +1115,23 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get reserveStudentsOnly => 'ההזמנה זמינה לסטודנטים בלבד';
+
+  @override
+  String get iAmAdmin => 'מנהל';
+
+  @override
+  String get iAmAdminHint => 'ניהול צוות וקודים';
+
+  @override
+  String get adminLoginTitle => 'כניסת מנהל';
+
+  @override
+  String get adminLoginHint => 'הזינו שם מלא וקוד מנהל בן 6 ספרות.';
+
+  @override
+  String get adminCodeNotAdmin => 'הקוד הזה אינו של מנהל.';
+
+  @override
+  String get staffCodeUseAdmin =>
+      'הקוד אינו תקף לצוות מעבדה. אם אתם מנהלים, השתמשו באפשרות מנהל.';
 }

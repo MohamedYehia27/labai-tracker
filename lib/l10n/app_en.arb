@@ -877,5 +877,11 @@
   "cannotDisableSelf": "You cannot disable yourself.",
   "noStaffYet": "No staff members yet.",
   "you": "you",
-  "reserveStudentsOnly": "Reserving is available to students only"
+  "reserveStudentsOnly": "Reserving is available to students only",
+  "iAmAdmin": "Admin",
+  "iAmAdminHint": "Manage staff and codes",
+  "adminLoginTitle": "Admin sign-in",
+  "adminLoginHint": "Enter your full name and your admin 6-digit code.",
+  "adminCodeNotAdmin": "This code is not for an admin.",
+  "staffCodeUseAdmin": "This code is not valid for lab staff. If you are an admin, use the Admin option."
 }

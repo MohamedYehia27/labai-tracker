@@ -301,5 +301,11 @@
   "cannotDisableSelf": "لا يمكنك تعطيل نفسك.",
   "noStaffYet": "لا يوجد موظفون بعد.",
   "you": "أنت",
-  "reserveStudentsOnly": "الحجز متاح للطلاب فقط"
+  "reserveStudentsOnly": "الحجز متاح للطلاب فقط",
+  "iAmAdmin": "مدير",
+  "iAmAdminHint": "إدارة الموظفين والرموز",
+  "adminLoginTitle": "دخول المدير",
+  "adminLoginHint": "أدخل اسمك الكامل ورمز دخول المدير المكوّن من 6 أرقام.",
+  "adminCodeNotAdmin": "هذا الرمز ليس لمدير.",
+  "staffCodeUseAdmin": "هذا الرمز غير صالح لموظف مختبر. إذا كنت مديرًا فاستخدم خيار المدير."
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:labai_tracker/domain/staff_code.dart';
 import 'package:labai_tracker/l10n/l10n.dart';
+import 'package:labai_tracker/data/auth_service.dart';
 import 'package:labai_tracker/models/app_user.dart';
 import 'package:labai_tracker/screens/profile_setup_screen.dart';
 
@@ -29,8 +30,7 @@ void main() {
         final code = StaffCode.generate(random, (_) => false);
         expect(StaffCode.isValid(code), isTrue, reason: code);
       }
-      expect(
-          StaffCode.generate(_Fixed(42), (_) => false), '000042');
+      expect(StaffCode.generate(_Fixed(42), (_) => false), '000042');
     });
 
     test('a used code is never returned', () {
@@ -49,7 +49,9 @@ void main() {
 
     test('the secure generator works and produces different codes', () {
       final r = Random.secure();
-      final codes = {for (var i = 0; i < 50; i++) StaffCode.generate(r, (_) => false)};
+      final codes = {
+        for (var i = 0; i < 50; i++) StaffCode.generate(r, (_) => false)
+      };
       expect(codes.length, greaterThan(40));
     });
   });
@@ -114,7 +116,110 @@ void main() {
     await tester.pump();
     expect(find.text(l.staffCodeWrong), findsOneWidget);
   });
+
+  group('admin option', () {
+    Future<void> open(
+        WidgetTester tester, String lang, StaffLogin login) async {
+      await tester.pumpWidget(MaterialApp(
+        locale: Locale(lang),
+        supportedLocales: AppLanguage.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: ProfileSetupScreen(uid: 'u', staffLogin: login),
+      ));
+      await tester.pump();
+    }
+
+    Future<void> submit(
+        WidgetTester tester, String card, String name, String code) async {
+      await tester.tap(find.text(card));
+      await tester.pump();
+      await tester.enterText(find.byType(TextFormField).at(0), name);
+      await tester.enterText(find.byType(TextFormField).at(1), code);
+      await tester.tap(find.byType(FilledButton));
+      await tester.pump();
+      await tester.pump();
+    }
+
+    for (final lang in AppLanguage.all.map((l) => l.code)) {
+      testWidgets('third card "admin" is shown and opens admin sign-in ($lang)',
+          (tester) async {
+        await open(tester, lang, _neverCalled);
+        final l = lookupAppLocalizations(Locale(lang));
+        expect(find.text(l.iAmStudent), findsOneWidget);
+        expect(find.text(l.iAmStaff), findsOneWidget);
+        expect(find.text(l.iAmAdmin), findsOneWidget);
+        expect(find.text(l.iAmAdminHint), findsOneWidget);
+        expect(
+            find.byIcon(Icons.admin_panel_settings_outlined), findsOneWidget);
+        await tester.tap(find.text(l.iAmAdmin));
+        await tester.pump();
+        expect(find.text(l.adminLoginTitle), findsOneWidget);
+        expect(find.text(l.staffCodeLabel), findsOneWidget);
+        expect(find.text(l.studentNumber), findsNothing);
+      });
+    }
+
+    testWidgets('admin card signs in with role admin', (tester) async {
+      String? role;
+      await open(tester, 'en', _capture((r) => role = r));
+      final l = lookupAppLocalizations(const Locale('en'));
+      await submit(tester, l.iAmAdmin, 'Dana Levi', '123456');
+      expect(role, 'admin');
+    });
+
+    testWidgets('staff card signs in with role staff', (tester) async {
+      String? role;
+      await open(tester, 'en', _capture((r) => role = r));
+      final l = lookupAppLocalizations(const Locale('en'));
+      await submit(tester, l.iAmStaff, 'Sam Cohen', '123456');
+      expect(role, 'staff');
+    });
+
+    testWidgets('a staff code on the admin card: "not for an admin"',
+        (tester) async {
+      await open(tester, 'en', _refuse);
+      final l = lookupAppLocalizations(const Locale('en'));
+      await submit(tester, l.iAmAdmin, 'Sam Cohen', '123456');
+      expect(find.text('This code is not for an admin.'), findsOneWidget);
+    });
+
+    testWidgets('an admin code on the staff card: "use the Admin option"',
+        (tester) async {
+      await open(tester, 'en', _refuse);
+      final l = lookupAppLocalizations(const Locale('en'));
+      await submit(tester, l.iAmStaff, 'Dana Levi', '123456');
+      expect(find.textContaining('use the Admin option'), findsOneWidget);
+    });
+
+    testWidgets('the new messages exist in all three languages',
+        (tester) async {
+      for (final lang in AppLanguage.all.map((l) => l.code)) {
+        final l = lookupAppLocalizations(Locale(lang));
+        expect(l.adminCodeNotAdmin, isNotEmpty);
+        expect(l.staffCodeUseAdmin, isNotEmpty);
+        expect(l.iAmAdminHint, isNotEmpty);
+      }
+      expect(lookupAppLocalizations(const Locale('ar')).adminCodeNotAdmin,
+          'هذا الرمز ليس لمدير.');
+    });
+  });
 }
+
+Future<void> _neverCalled(
+        {required String uid,
+        required String fullName,
+        required String code,
+        required String role,
+        String? language}) async =>
+    throw StateError('should not sign in');
+
+Future<void> _refuse(
+        {required String uid,
+        required String fullName,
+        required String code,
+        required String role,
+        String? language}) async =>
+    throw InvalidStaffCodeException();
 
 /// A "random" source that always returns the same number.
 class _Fixed implements Random {
@@ -131,3 +236,12 @@ class _Fixed implements Random {
   @override
   int nextInt(int max) => value;
 }
+
+StaffLogin _capture(void Function(String role) onRole) => ({
+      required String uid,
+      required String fullName,
+      required String code,
+      required String role,
+      String? language,
+    }) async =>
+        onRole(role);

@@ -54,35 +54,35 @@ class AuthService {
     });
   }
 
-  /// Staff and admin login. The profile and the private login code
+  /// Staff or admin login for the role the person chose ([role] is `staff`
+  /// or `admin`). The profile and the private login code
   /// (`users/{uid}/private/auth`, readable only by this user) are written in
   /// ONE batch; firestore.rules accept them only when `staffRoster/{code}`
-  /// exists, is active and has the same role. The role is read from the
-  /// roster by trying `staff`, then `admin`.
+  /// exists, is active and has exactly this role. A code of the other role is
+  /// refused like any wrong code, so nobody is signed in with a role they
+  /// did not choose.
   Future<void> saveStaffProfile({
     required String uid,
     required String fullName,
     required String code,
+    required String role,
     String? language,
   }) async {
-    for (final role in const ['staff', 'admin']) {
-      try {
-        final user = _db.collection('users').doc(uid);
-        final batch = _db.batch();
-        batch.set(user, {
-          'fullName': fullName.trim(),
-          'role': role,
-          if (language != null) 'language': language,
-          'createdAt': FieldValue.serverTimestamp(),
-        });
-        batch.set(user.collection('private').doc('auth'), {'code': code});
-        await batch.commit();
-        return;
-      } on FirebaseException catch (e) {
-        if (e.code != 'permission-denied') rethrow;
-      }
+    try {
+      final user = _db.collection('users').doc(uid);
+      final batch = _db.batch();
+      batch.set(user, {
+        'fullName': fullName.trim(),
+        'role': role,
+        if (language != null) 'language': language,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      batch.set(user.collection('private').doc('auth'), {'code': code});
+      await batch.commit();
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') throw InvalidStaffCodeException();
+      rethrow;
     }
-    throw InvalidStaffCodeException();
   }
 
   /// The signed-in staff member's own login code (only the owner can read

@@ -301,5 +301,11 @@
   "cannotDisableSelf": "אי אפשר להשבית את עצמכם.",
   "noStaffYet": "אין אנשי צוות עדיין.",
   "you": "אתם",
-  "reserveStudentsOnly": "ההזמנה זמינה לסטודנטים בלבד"
+  "reserveStudentsOnly": "ההזמנה זמינה לסטודנטים בלבד",
+  "iAmAdmin": "מנהל",
+  "iAmAdminHint": "ניהול צוות וקודים",
+  "adminLoginTitle": "כניסת מנהל",
+  "adminLoginHint": "הזינו שם מלא וקוד מנהל בן 6 ספרות.",
+  "adminCodeNotAdmin": "הקוד הזה אינו של מנהל.",
+  "staffCodeUseAdmin": "הקוד אינו תקף לצוות מעבדה. אם אתם מנהלים, השתמשו באפשרות מנהל."
 }

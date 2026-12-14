@@ -1129,4 +1129,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reserveStudentsOnly => 'Reserving is available to students only';
+
+  @override
+  String get iAmAdmin => 'Admin';
+
+  @override
+  String get iAmAdminHint => 'Manage staff and codes';
+
+  @override
+  String get adminLoginTitle => 'Admin sign-in';
+
+  @override
+  String get adminLoginHint =>
+      'Enter your full name and your admin 6-digit code.';
+
+  @override
+  String get adminCodeNotAdmin => 'This code is not for an admin.';
+
+  @override
+  String get staffCodeUseAdmin =>
+      'This code is not valid for lab staff. If you are an admin, use the Admin option.';
 }

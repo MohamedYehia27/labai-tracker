@@ -30,7 +30,8 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  NavTab _tab = NavTab.home;
+  /// Admins start on the Admin tab.
+  late NavTab _tab = widget.user.isAdmin ? NavTab.admin : NavTab.home;
   StreamSubscription<List<Reservation>>? _sub;
   List<Reservation> _latest = const [];
   Timer? _tick;

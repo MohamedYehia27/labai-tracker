@@ -1911,6 +1911,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserving is available to students only'**
   String get reserveStudentsOnly;
+
+  /// No description provided for @iAmAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get iAmAdmin;
+
+  /// No description provided for @iAmAdminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage staff and codes'**
+  String get iAmAdminHint;
+
+  /// No description provided for @adminLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin sign-in'**
+  String get adminLoginTitle;
+
+  /// No description provided for @adminLoginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name and your admin 6-digit code.'**
+  String get adminLoginHint;
+
+  /// No description provided for @adminCodeNotAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not for an admin.'**
+  String get adminCodeNotAdmin;
+
+  /// No description provided for @staffCodeUseAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not valid for lab staff. If you are an admin, use the Admin option.'**
+  String get staffCodeUseAdmin;
 }
 
 class _AppLocalizationsDelegate
