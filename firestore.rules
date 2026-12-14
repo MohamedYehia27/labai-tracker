@@ -2,9 +2,14 @@ rules_version = '2';
 
 // Firestore security rules for LabAI Tracker, Sprint 02.
 //
-// Roles: every user has users/{uid}.role. A new profile can only be "student";
-// a user can never change their own role. The "staff" role is set by hand in
-// the Firebase console (Firestore > users > <uid> > role = "staff").
+// Roles: every user has users/{uid}.role ("student", "staff" or "admin").
+// A student profile has no staffCode. A staff or admin profile can only be
+// created with the 6-digit code of an ACTIVE staffRoster document whose role
+// matches; the code is stored in users/{uid}.staffCode. Nobody can change
+// their role or code afterwards. Staff and admin permissions are checked on
+// every request against the roster, so a disabled roster entry loses its
+// permissions immediately. staffRoster is readable and writable by admins only.
+// The first admin is one staffRoster document added by hand in the console.
 //
 // Limits of the Spark plan (no Cloud Functions): the booking calendar lives in
 // units/{id}.bookings. A student can only add one entry together with the
@@ -22,14 +27,44 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
-    function isStaff() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'student') == 'staff';
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function rosterPath(code) {
+      return /databases/$(database)/documents/staffRoster/$(code);
     }
 
     function roleOf(data) {
       return data.get('role', 'student');
+    }
+
+    // The roster entry of a user document: active, and with the same role.
+    function rosterAllows(data) {
+      return data.get('staffCode', '') is string
+        && data.get('staffCode', '').matches('[0-9]{6}')
+        && exists(rosterPath(data.get('staffCode', '')))
+        && get(rosterPath(data.get('staffCode', ''))).data.active == true
+        && get(rosterPath(data.get('staffCode', ''))).data.role == roleOf(data);
+    }
+
+    // The caller is staff or admin AND their roster entry is still active.
+    function isStaff() {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && roleOf(get(userPath(request.auth.uid)).data) in ['staff', 'admin']
+        && rosterAllows(get(userPath(request.auth.uid)).data);
+    }
+
+    function isAdmin() {
+      return isStaff()
+        && roleOf(get(userPath(request.auth.uid)).data) == 'admin';
+    }
+
+    // A profile is a plain student, or staff/admin backed by an active roster.
+    function profileOk(data) {
+      return (roleOf(data) == 'student' && !('staffCode' in data))
+        || (roleOf(data) in ['staff', 'admin'] && rosterAllows(data));
     }
 
     function resPath(resId) {
@@ -72,11 +107,39 @@ service cloud.firestore {
     // ---- users ----
     match /users/{uid} {
       allow read: if isOwner(uid) || isStaff();
-      // A new profile is always a student.
-      allow create: if isOwner(uid) && roleOf(request.resource.data) == 'student';
-      // Nobody changes their own role from the app.
+      // A new profile is a student, or staff/admin with an active roster code.
+      allow create: if isOwner(uid) && profileOk(request.resource.data);
+      // Role and code never change. The only exception is a profile that is
+      // not finished yet (no fullName, e.g. it only stores the language).
       allow update: if isOwner(uid)
-        && roleOf(request.resource.data) == roleOf(resource.data);
+        && ((roleOf(request.resource.data) == roleOf(resource.data)
+              && request.resource.data.get('staffCode', null)
+                   == resource.data.get('staffCode', null))
+            || (!('fullName' in resource.data)
+                && profileOk(request.resource.data)));
+      allow delete: if false;
+    }
+
+    // ---- staffRoster: admins only ----
+    // The document id is the 6-digit login code. Nothing is ever deleted;
+    // staff are disabled with active = false. An admin cannot disable their
+    // own code.
+    match /staffRoster/{code} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && code.matches('[0-9]{6}')
+        && request.resource.data.keys().hasOnly(
+             ['fullName', 'role', 'active', 'createdAt', 'createdBy'])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.role in ['staff', 'admin']
+        && request.resource.data.active == true
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['active'])
+        && !(code == get(userPath(request.auth.uid)).data.staffCode
+             && request.resource.data.active == false);
       allow delete: if false;
     }
 

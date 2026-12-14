@@ -8,7 +8,7 @@ import {
   assertSucceeds,
   assertFails,
 } from '@firebase/rules-unit-testing';
-import { doc, setDoc, updateDoc, writeBatch, getDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, serverTimestamp } from 'firebase/firestore';
 
 let env;
 const entry = (id, start = '2026-12-20', end = '2026-12-26') =>
@@ -34,7 +34,14 @@ beforeEach(async () => {
     const db = ctx.firestore();
     await setDoc(doc(db, 'users/alice'), { fullName: 'Alice', role: 'student' });
     await setDoc(doc(db, 'users/bob'), { fullName: 'Bob', role: 'student' });
-    await setDoc(doc(db, 'users/staff1'), { fullName: 'Sam', role: 'staff' });
+    // Test codes only (never real login codes).
+    await setDoc(doc(db, 'staffRoster/111111'), { fullName: 'Sam', role: 'staff', active: true, createdAt: 1, createdBy: 'admin1' });
+    await setDoc(doc(db, 'staffRoster/222222'), { fullName: 'Ann', role: 'admin', active: true, createdAt: 1, createdBy: 'root' });
+    await setDoc(doc(db, 'staffRoster/333333'), { fullName: 'Dan', role: 'staff', active: false, createdAt: 1, createdBy: 'admin1' });
+    await setDoc(doc(db, 'staffRoster/444444'), { fullName: 'Tom', role: 'staff', active: true, createdAt: 1, createdBy: 'admin1' });
+    await setDoc(doc(db, 'users/staff1'), { fullName: 'Sam', role: 'staff', staffCode: '111111' });
+    await setDoc(doc(db, 'users/admin1'), { fullName: 'Ann', role: 'admin', staffCode: '222222' });
+    await setDoc(doc(db, 'users/disabled1'), { fullName: 'Dan', role: 'staff', staffCode: '333333' });
     await setDoc(doc(db, 'units/L-07'), {
       modelId: 'latitude-5440', status: 'available',
       bookings: [entry('other', '2026-12-01', '2026-12-03')],
@@ -193,4 +200,114 @@ test('a student cannot change the unit status or other fields', async () => {
 test('nobody creates or deletes units or catalog documents from the app', async () => {
   await assertFails(setDoc(doc(as('staff1'), 'units/NEW-1'), { modelId: 'x' }));
   await assertFails(setDoc(doc(as('alice'), 'models/x'), { name: 'x' }));
+});
+
+// ---------- staff and admin login (staffRoster) ----------
+test('a correct active code creates a staff profile', async () => {
+  await assertSucceeds(setDoc(doc(as('newstaff'), 'users/newstaff'),
+    { fullName: 'New Staff', role: 'staff', staffCode: '111111' }));
+});
+
+test('a correct admin code creates an admin profile', async () => {
+  await assertSucceeds(setDoc(doc(as('newadmin'), 'users/newadmin'),
+    { fullName: 'New Admin', role: 'admin', staffCode: '222222' }));
+});
+
+test('a wrong code is refused', async () => {
+  await assertFails(setDoc(doc(as('x1'), 'users/x1'),
+    { fullName: 'X', role: 'staff', staffCode: '999999' }));
+});
+
+test('a disabled code is refused', async () => {
+  await assertFails(setDoc(doc(as('x2'), 'users/x2'),
+    { fullName: 'X', role: 'staff', staffCode: '333333' }));
+});
+
+test('a staff code cannot be used to become admin', async () => {
+  await assertFails(setDoc(doc(as('x3'), 'users/x3'),
+    { fullName: 'X', role: 'admin', staffCode: '111111' }));
+});
+
+test('a student profile cannot carry a staff code', async () => {
+  await assertFails(setDoc(doc(as('x4'), 'users/x4'),
+    { fullName: 'X', role: 'student', staffCode: '111111' }));
+});
+
+test('staff login works after the language-only profile exists', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'users/lang1'), { language: 'he' });
+  });
+  await assertSucceeds(setDoc(doc(as('lang1'), 'users/lang1'),
+    { fullName: 'L', role: 'staff', staffCode: '111111', language: 'he' }));
+});
+
+test('staff cannot make themselves admin or change their code', async () => {
+  await assertFails(updateDoc(doc(as('staff1'), 'users/staff1'), { role: 'admin' }));
+  await assertFails(updateDoc(doc(as('staff1'), 'users/staff1'), { staffCode: '222222' }));
+  await assertSucceeds(updateDoc(doc(as('staff1'), 'users/staff1'), { language: 'ar' }));
+});
+
+test('a student cannot turn into staff after the profile is finished', async () => {
+  await assertFails(updateDoc(doc(as('alice'), 'users/alice'), { role: 'staff', staffCode: '111111' }));
+});
+
+test('staff and students cannot read the roster', async () => {
+  await assertFails(getDoc(doc(as('staff1'), 'staffRoster/111111')));
+  await assertFails(getDoc(doc(as('alice'), 'staffRoster/111111')));
+  await assertSucceeds(getDoc(doc(as('admin1'), 'staffRoster/111111')));
+});
+
+test('staff cannot write the roster', async () => {
+  await assertFails(setDoc(doc(as('staff1'), 'staffRoster/555555'),
+    { fullName: 'Evil', role: 'admin', active: true, createdAt: 1, createdBy: 'staff1' }));
+  await assertFails(updateDoc(doc(as('staff1'), 'staffRoster/444444'), { active: false }));
+});
+
+test('an admin adds a staff member', async () => {
+  await assertSucceeds(setDoc(doc(as('admin1'), 'staffRoster/555555'),
+    { fullName: 'Rita', role: 'staff', active: true, createdAt: serverTimestamp(), createdBy: 'admin1' }));
+});
+
+test('an admin cannot add a roster entry with a bad code or extra fields', async () => {
+  const db = as('admin1');
+  await assertFails(setDoc(doc(db, 'staffRoster/12345'),
+    { fullName: 'Rita', role: 'staff', active: true, createdAt: 1, createdBy: 'admin1' }));
+  await assertFails(setDoc(doc(db, 'staffRoster/555556'),
+    { fullName: 'Rita', role: 'staff', active: true, createdAt: 1, createdBy: 'admin1', extra: 1 }));
+});
+
+test('an admin disables and enables another member', async () => {
+  const db = as('admin1');
+  await assertSucceeds(updateDoc(doc(db, 'staffRoster/444444'), { active: false }));
+  await assertSucceeds(updateDoc(doc(db, 'staffRoster/444444'), { active: true }));
+});
+
+test('an admin cannot disable themselves, or change other roster fields', async () => {
+  const db = as('admin1');
+  await assertFails(updateDoc(doc(db, 'staffRoster/222222'), { active: false }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), { role: 'admin' }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), { fullName: 'Other' }));
+});
+
+test('nobody deletes roster entries', async () => {
+  await assertFails(deleteDoc(doc(as('admin1'), 'staffRoster/444444')));
+});
+
+test('a disabled staff member loses handover and read permissions at once', async () => {
+  // active staff can hand over
+  await assertSucceeds(updateDoc(doc(as('staff1'), 'reservations/mine'), { status: 'active' }));
+  // staff1's roster entry is disabled by the admin
+  await assertSucceeds(updateDoc(doc(as('admin1'), 'staffRoster/111111'), { active: false }));
+  await assertFails(updateDoc(doc(as('staff1'), 'reservations/mine'), { status: 'returned' }));
+  await assertFails(getDoc(doc(as('staff1'), 'reservations/mine')));
+  await assertFails(updateDoc(doc(as('staff1'), 'units/L-07'), { status: 'loaned' }));
+});
+
+test('a staff member whose roster entry was disabled cannot hand over', async () => {
+  await assertFails(updateDoc(doc(as('disabled1'), 'reservations/mine'), { status: 'active' }));
+  await assertFails(getDoc(doc(as('disabled1'), 'reservations/mine')));
+});
+
+test('an admin has the staff permissions', async () => {
+  await assertSucceeds(updateDoc(doc(as('admin1'), 'reservations/mine'), { status: 'active' }));
 });
