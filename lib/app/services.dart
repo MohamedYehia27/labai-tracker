@@ -2,6 +2,7 @@ import '../data/auth_service.dart';
 import '../data/catalog_repository.dart';
 import '../data/damage_repository.dart';
 import '../data/reservation_repository.dart';
+import '../data/staff_roster_repository.dart';
 import '../services/reminder_service.dart';
 import 'locale_controller.dart';
 
@@ -15,6 +16,7 @@ class Services {
   /// Not final so widget tests can plug in a fixed catalog.
   static CatalogSource catalog = CatalogRepository();
   static final ReservationRepository reservations = ReservationRepository();
+  static final StaffRosterRepository roster = StaffRosterRepository();
   static final ReminderService reminders = ReminderService();
   static final DamageRepository damage = DamageRepository();
 }

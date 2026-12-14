@@ -13,6 +13,7 @@ import 'home_tab.dart';
 import 'my_loans_screen.dart';
 import 'profile_screen.dart';
 import 'scan_flow.dart';
+import 'admin_screen.dart';
 import 'staff/staff_dashboard_screen.dart';
 
 /// Main shell: Home, Catalog, My loans and Profile (plus Staff for staff
@@ -74,6 +75,7 @@ class _HomeShellState extends State<HomeShell> {
       MyLoansScreen(user: widget.user),
       ProfileScreen(user: widget.user),
       if (staff) StaffDashboardScreen(user: widget.user),
+      if (widget.user.isAdmin) AdminScreen(user: widget.user),
     ];
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: (_tab == 0 || _tab == 3)
@@ -85,6 +87,7 @@ class _HomeShellState extends State<HomeShell> {
         bottomNavigationBar: BottomNavBar(
           index: _tab,
           staff: staff,
+          admin: widget.user.isAdmin,
           onSelect: (i) => setState(() => _tab = i),
           onScan: () => openScanFlow(context, widget.user),
         ),

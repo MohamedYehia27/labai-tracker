@@ -13,6 +13,7 @@ class BottomNavBar extends StatelessWidget {
     required this.onSelect,
     required this.onScan,
     this.staff = false,
+    this.admin = false,
   });
 
   final int index;
@@ -21,6 +22,9 @@ class BottomNavBar extends StatelessWidget {
 
   /// Staff get one more tab (index 4) before Profile.
   final bool staff;
+
+  /// Admins get one more tab (index 5) after Staff.
+  final bool admin;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +75,12 @@ class BottomNavBar extends StatelessWidget {
                           label: context.l10n.navStaff,
                           on: index == 4,
                           onTap: () => onSelect(4)),
+                    if (admin)
+                      _Item(
+                          icon: Icons.admin_panel_settings_outlined,
+                          label: context.l10n.navAdmin,
+                          on: index == 5,
+                          onTap: () => onSelect(5)),
                     _Item(
                         icon: Icons.person_outline,
                         label: context.l10n.navProfile,
