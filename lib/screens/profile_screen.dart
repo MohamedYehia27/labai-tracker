@@ -22,6 +22,30 @@ class ProfileScreen extends StatelessWidget {
     return letters.isEmpty ? '?' : letters;
   }
 
+  /// Signs out and returns to the language picker (a new anonymous user is
+  /// created at the next start).
+  Future<void> _logout(BuildContext context) async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.logoutTitle),
+        content: Text(l.logoutBody),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l.cancel)),
+          FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l.logoutAction)),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await Services.auth.signOut();
+    await Services.locale.clearChoice();
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -131,6 +155,29 @@ class ProfileScreen extends StatelessWidget {
                             const SizedBox(width: 4),
                             const Icon(Icons.chevron_right_rounded,
                                 color: AppColors.muted),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                      onTap: () => _logout(context),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.logout_rounded,
+                                color: AppColors.unavailable),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(context.l10n.logoutAction,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.unavailable)),
+                            ),
                           ],
                         ),
                       ),

@@ -65,6 +65,16 @@ class LocaleController extends ChangeNotifier {
     await syncRemote();
   }
 
+  /// Forgets the language choice (sign out): the app returns to the language
+  /// picker, like on the first launch.
+  Future<void> clearChoice() async {
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.remove(prefsKey);
+    _saved = null;
+    _remoteSave = null;
+    notifyListeners();
+  }
+
   /// Writes the current choice to the profile; failures are ignored because
   /// the device copy is enough to keep the app working.
   Future<void> syncRemote() async {
