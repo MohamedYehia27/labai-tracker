@@ -1,6 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:labai_tracker/app/locale_controller.dart';
+import 'package:labai_tracker/app/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:labai_tracker/app/app_info.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:labai_tracker/domain/staff_code.dart';
@@ -206,6 +209,53 @@ void main() {
       }
       expect(lookupAppLocalizations(const Locale('ar')).adminCodeNotAdmin,
           'هذا الرمز ليس لمدير.');
+    });
+  });
+
+  group('language button on the who-are-you screen', () {
+    Future<void> open(WidgetTester tester, String lang) async {
+      SharedPreferences.setMockInitialValues({});
+      await Services.locale.load();
+      await tester.pumpWidget(MaterialApp(
+        locale: Locale(lang),
+        supportedLocales: AppLanguage.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: const ProfileSetupScreen(uid: 'u'),
+      ));
+      await tester.pump();
+    }
+
+    testWidgets('sits at the right in English and at the left in Arabic/Hebrew',
+        (tester) async {
+      final width =
+          tester.view.physicalSize.width / tester.view.devicePixelRatio;
+      await open(tester, 'en');
+      expect(find.byIcon(Icons.language), findsOneWidget);
+      expect(tester.getCenter(find.byKey(const ValueKey('language-button'))).dx,
+          greaterThan(width / 2));
+      for (final lang in ['ar', 'he']) {
+        await open(tester, lang);
+        expect(
+            tester.getCenter(find.byKey(const ValueKey('language-button'))).dx,
+            lessThan(width / 2),
+            reason: lang);
+      }
+    });
+
+    testWidgets('lists the three languages and switches the app language',
+        (tester) async {
+      await open(tester, 'en');
+      await tester.tap(find.byKey(const ValueKey('language-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('العربية'), findsOneWidget);
+      expect(find.text('עברית'), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
+      await tester.tap(find.text('עברית'));
+      await tester.pumpAndSettle();
+      expect(Services.locale.code, 'he');
+      expect(Services.locale.hasChosen, isTrue);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(LocaleController.prefsKey), 'he');
     });
   });
 }

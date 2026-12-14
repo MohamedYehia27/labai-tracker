@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
 import '../widgets/primary_cta_button.dart';
+import 'language_picker_screen.dart';
 
 enum _Who { student, staff, admin }
 
@@ -213,7 +214,18 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const SizedBox(height: 60),
+            // Language button in the top corner (the end side: right in
+            // English, left in Arabic and Hebrew).
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: IconButton(
+                key: const ValueKey('language-button'),
+                tooltip: l.chooseLanguage,
+                icon: const Icon(Icons.language, size: 28),
+                onPressed: () => showLanguageSheet(context),
+              ),
+            ),
+            const SizedBox(height: 40),
             Text(l.welcomeTo(appName),
                 style:
                     const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
