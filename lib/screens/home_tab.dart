@@ -305,7 +305,9 @@ class _Shell extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               StreamBuilder<List<Reservation>>(
-                stream: loansStream ?? Services.reservations.watchMine(user.uid),
+                stream: user.isStaff
+                    ? null
+                    : loansStream ?? Services.reservations.watchMine(user.uid),
                 builder: (context, loans) {
                   final active =
                       loans.data?.where((l) => l.isActive).length ?? 0;
@@ -320,12 +322,14 @@ class _Shell extends StatelessWidget {
                           child: StatChip(
                               value: branches?.toString() ?? '–',
                               label: context.l10n.statLabBranches)),
-                      const SizedBox(width: 10),
-                      Expanded(
-                          child: StatChip(
-                              value: '$active',
-                              label: context.l10n.statYourLoans,
-                              lime: true)),
+                      if (!user.isStaff) ...[
+                        const SizedBox(width: 10),
+                        Expanded(
+                            child: StatChip(
+                                value: '$active',
+                                label: context.l10n.statYourLoans,
+                                lime: true)),
+                      ],
                     ],
                   );
                 },

@@ -13,6 +13,10 @@ abstract interface class CatalogSource {
   Object? get lastError;
   Stream<Catalog> watch();
   Future<void> retry();
+
+  /// Stops listening and forgets the catalog; [watch] starts again. Firestore
+  /// ends the listeners for good when the user signs out.
+  Future<void> reset();
 }
 
 /// Live catalog: listens to categories, models, units and branches once and
@@ -87,14 +91,20 @@ class CatalogRepository implements CatalogSource {
   /// Restarts the listeners, e.g. after a permission error was fixed.
   @override
   Future<void> retry() async {
+    await reset();
+    _start();
+  }
+
+  @override
+  Future<void> reset() async {
     for (final s in _subs) {
       await s.cancel();
     }
     _subs.clear();
     _started = false;
     _categories = _models = _units = _branches = null;
+    _latest = null;
     _lastError = null;
-    _start();
   }
 }
 

@@ -801,9 +801,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusExpired => 'Expired';
 
   @override
-  String get navStaff => 'Staff';
-
-  @override
   String refundToStudent(String amount) {
     return 'Refund to the student: $amount';
   }
@@ -1153,11 +1150,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shiftNone => 'No shift is open.';
 
   @override
-  String shiftRunning(String time) {
-    return 'Shift running: $time';
-  }
-
-  @override
   String get shiftStarted => 'Shift started.';
 
   @override
@@ -1171,11 +1163,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The end time is recorded now and cannot be changed by you.';
 
   @override
-  String get myHours => 'My hours';
-
-  @override
   String hoursThisMonth(String hours) {
-    return 'This month: $hours h';
+    return 'Hours this month: $hours';
   }
 
   @override
@@ -1280,4 +1269,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String aboutApp(String appName) {
     return '$appName · Kinneret Academic College. Borrow with a QR scan, return with a photo check.';
   }
+
+  @override
+  String get navMyShift => 'My shift';
+
+  @override
+  String get takeBreak => 'Break';
+
+  @override
+  String get resumeShift => 'Resume';
+
+  @override
+  String get statusWorking => 'Working';
+
+  @override
+  String get statusOnBreak => 'On a break';
+
+  @override
+  String get breakStarted => 'Break started.';
+
+  @override
+  String get breakEnded => 'Back to work.';
+
+  @override
+  String breakDuration(String hm) {
+    return 'Break: $hm';
+  }
+
+  @override
+  String shiftsCount(int count) {
+    return 'Shifts: $count';
+  }
+
+  @override
+  String get workTasks => 'Work tasks';
+
+  @override
+  String get myShiftsThisMonth => 'My shifts this month';
+
+  @override
+  String get pickupsAndReturns => 'Pickups and returns';
 }

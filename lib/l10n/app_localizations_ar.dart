@@ -814,9 +814,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusExpired => 'منتهي';
 
   @override
-  String get navStaff => 'الطاقم';
-
-  @override
   String refundToStudent(String amount) {
     return 'المبلغ المُسترد للطالب: $amount';
   }
@@ -1161,11 +1158,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shiftNone => 'لا توجد وردية مفتوحة.';
 
   @override
-  String shiftRunning(String time) {
-    return 'الوردية جارية: $time';
-  }
-
-  @override
   String get shiftStarted => 'بدأت الوردية.';
 
   @override
@@ -1178,11 +1170,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get endShiftBody => 'يُسجَّل وقت الانتهاء الآن ولا يمكنك تعديله.';
 
   @override
-  String get myHours => 'ساعاتي';
-
-  @override
   String hoursThisMonth(String hours) {
-    return 'هذا الشهر: $hours ساعة';
+    return 'ساعات هذا الشهر: $hours';
   }
 
   @override
@@ -1287,4 +1276,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String aboutApp(String appName) {
     return '$appName · كلية كينيرت الأكاديمية. استعر بمسح رمز QR وأعد بفحص بالصورة.';
   }
+
+  @override
+  String get navMyShift => 'ورديتي';
+
+  @override
+  String get takeBreak => 'استراحة';
+
+  @override
+  String get resumeShift => 'استئناف';
+
+  @override
+  String get statusWorking => 'في العمل';
+
+  @override
+  String get statusOnBreak => 'في استراحة';
+
+  @override
+  String get breakStarted => 'بدأت الاستراحة.';
+
+  @override
+  String get breakEnded => 'استأنفت العمل.';
+
+  @override
+  String breakDuration(String hm) {
+    return 'استراحة: $hm';
+  }
+
+  @override
+  String shiftsCount(int count) {
+    return 'عدد الورديات: $count';
+  }
+
+  @override
+  String get workTasks => 'مهام العمل';
+
+  @override
+  String get myShiftsThisMonth => 'وردياتي هذا الشهر';
+
+  @override
+  String get pickupsAndReturns => 'الاستلام والإرجاع';
 }

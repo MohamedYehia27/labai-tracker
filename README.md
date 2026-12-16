@@ -161,7 +161,7 @@ Done: **F4** date reservations, **F5** staff handover and return, **F6** auto-ca
 | Feature | What it does | Main files |
 |---|---|---|
 | F4 | Student books a model for a date range (start today..+14 days, no max length). A free unit is allocated in a Firestore transaction; overlaps are checked per unit. Max 3 open bookings. Personal QR `LABAI-R:<reservationId>` (device stickers stay `LABAI:<code>`). | `domain/reservation_rules.dart`, `data/reservation_repository.dart`, `screens/reserve_screen.dart`, `screens/reservation_confirm_screen.dart` |
-| F5 | Staff tab: pickups, active and overdue loans. Handover = payment recorded, then scan the device sticker (reserved unit, or another free unit of the same model; other models are refused). Return = component checklist, 24 h damage reports, late days, damage charge, deposit refund. | `screens/staff/*`, `screens/scan_flow.dart` |
+| F5 | My shift tab (staff) / Admin > Pickups and returns: pickups, active and overdue loans. Handover = payment recorded, then scan the device sticker (reserved unit, or another free unit of the same model; other models are refused). Return = component checklist, 24 h damage reports, late days, damage charge, deposit refund. | `screens/staff/*`, `screens/scan_flow.dart` |
 | F6 | A reserved booking not picked up by 21:00 (Asia/Jerusalem) on its first day is expired on the client (no Cloud Functions, Spark plan); expired bookings never block days. Local reminders (flutter_local_notifications): pickup morning, 09:00 the day before return, return day. Overdue loans are flagged and block new bookings. | `services/reminder_service.dart`, `screens/home_shell.dart` |
 | F7 | `dailyPrice` and `deviceValue` on models. Rent = daily price × days; deposit = 20% of device value; Cash or Visa installments (max ceil(days/30), at most 12); late days at the daily price. No payment gateway, no card data is stored. | `domain/pricing_rules.dart`, `models/payment_plan.dart` |
 
@@ -181,7 +181,7 @@ node scripts/set_prices.mjs --apply    # writes dailyPrice and deviceValue
 After choosing the language the app asks **who are you?**
 - **Student:** full name + student number (`role = "student"`).
 - **Staff:** full name + a 6-digit login code given by an admin. The code is the id of a document in the `staffRoster` collection (`fullName`, `role` = `staff` or `admin`, `active`, `createdAt`, `createdBy`). The profile is created with the role stored in the roster, and the login code is kept in `users/{uid}/private/auth`, which only its owner can read (nobody else, not even an admin or other staff, can read another person's code or profile); a wrong or disabled code shows "login code is not correct". Staff permissions are checked against the roster on every request, so disabling an entry removes the permissions at once.
-- **Admin:** everything staff can do, plus an **Admin** tab: staff list, add a staff member (random unused 6-digit code, shown once with a Copy button), disable/enable, new code (creates a new entry and disables the old one). An admin cannot disable themselves.
+- **Admin:** the staff permissions, plus an **Admin** tab (with pickups and returns, and no shifts): staff list, add a staff member (random unused 6-digit code, shown once with a Copy button), disable/enable, new code (creates a new entry and disables the old one). An admin cannot disable themselves.
 - **Sign out** (Profile tab) returns to the language screen.
 
 **Adding the first admin by hand** (once, in the Firebase console; choose your own code and do not write it in the code or this README):
@@ -194,7 +194,7 @@ Known limit: the 6-digit code space is one million values. The rules reject a wr
 
 ### Security rules
 
-`firestore.rules`: a profile can only be created as `student` and nobody can change their own role; reservations and payments are readable only by their student and staff; students create only their own `reserved` booking and can only cancel it; only active staff set `active` / `returned`, record payments and change unit status. The booking calendar (`units/{id}.bookings`) is protected without Cloud Functions using `getAfter` / `existsAfter`: a student can add exactly one entry only together with a new `reserved` reservation of theirs (same unit, start and end date, created in the same transaction), and can remove an entry only when their own reservation becomes `cancelled` or `expired` in the same transaction. Staff can change anything on a unit; any other change by a student is refused. Because students only append, expired entries stay in the array and are ignored when reading (`isBookingLive`); staff may clean them. Rules tests (Firebase Emulator, needs Java): `npm install` then `npm run test:rules` (44 tests in `test_rules/`).
+`firestore.rules`: a profile can only be created as `student` and nobody can change their own role; reservations and payments are readable only by their student and staff; students create only their own `reserved` booking and can only cancel it; only active staff set `active` / `returned`, record payments and change unit status. The booking calendar (`units/{id}.bookings`) is protected without Cloud Functions using `getAfter` / `existsAfter`: a student can add exactly one entry only together with a new `reserved` reservation of theirs (same unit, start and end date, created in the same transaction), and can remove an entry only when their own reservation becomes `cancelled` or `expired` in the same transaction. Staff can change anything on a unit; any other change by a student is refused. Because students only append, expired entries stay in the array and are ignored when reading (`isBookingLive`); staff may clean them. Rules tests (Firebase Emulator, needs Java): `npm install` then `npm run test:rules` (tests in `test_rules/`).
 
 ### Responsibility table
 
@@ -205,9 +205,9 @@ Known limit: the 6-digit code space is one million values. The rules reject a wr
 
 ## Staff hours and pay
 
-- **Shifts:** a staff member (or admin) starts and ends a shift from the Staff tab. Start and end are the **server time** (`request.time`), never the phone clock. Only one shift can be open at a time (`openShifts/{uid}` marker). "My hours" lists this month's shifts and the total, with no wage or salary.
+- **Shifts:** a staff member (not an admin) starts and ends a shift from the "My shift" tab, and can take breaks. Start and end are the **server time** (`request.time`), never the phone clock. Only one shift can be open at a time (`openShifts/{uid}` marker). Break times are server times too, and break time is not counted as working time. The same tab lists this month's shifts and the total, with no wage or salary.
 - **Wage:** the hourly wage (0-1000 ₪) is a field of the `staffRoster` document, which only admins can read, so staff never see it. The admin sets it when adding a person and can change it from the Admin tab.
 - **Payroll (admin):** Admin tab > "Hours and payroll": choose the month, see shifts, hours (h:mm), wage and salary per person and the grand total. A shift counts in the month it **started** in (Jerusalem time). Open shifts are not counted until closed. A person with a new login code keeps one row (`memberId`).
 - **Corrections:** an admin can close a forgotten shift or correct its times; every correction stores `editedBy`, `editedByName` and `editedAt` (server time) and shows "Corrected by ..." on the shift. Shifts are never deleted.
-- **Rules:** see the `shifts` and `openShifts` sections of `firestore.rules`; covered by tests in `test_rules` (66 tests in total).
+- **Rules:** see the `shifts` and `openShifts` sections of `firestore.rules`; covered by tests in `test_rules` (79 tests in total).
 

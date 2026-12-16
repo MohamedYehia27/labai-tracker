@@ -40,9 +40,9 @@ void main() {
     'student': (navTabsFor(staff: false, admin: false),
         [NavTab.home, NavTab.catalog, NavTab.myLoans, NavTab.profile]),
     'staff': (navTabsFor(staff: true, admin: false),
-        [NavTab.home, NavTab.catalog, NavTab.staff, NavTab.profile]),
+        [NavTab.home, NavTab.catalog, NavTab.shift, NavTab.profile]),
     'admin': (navTabsFor(staff: true, admin: true),
-        [NavTab.home, NavTab.catalog, NavTab.staff, NavTab.admin, NavTab.profile]),
+        [NavTab.home, NavTab.catalog, NavTab.admin, NavTab.profile]),
   };
 
   for (final e in roles.entries) {

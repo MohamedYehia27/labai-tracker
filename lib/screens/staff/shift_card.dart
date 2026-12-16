@@ -2,38 +2,49 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../app/services.dart';
-import '../../domain/jerusalem_time.dart';
 import '../../domain/shift_rules.dart';
 import '../../l10n/l10n.dart';
-import '../../models/app_user.dart';
 import '../../models/shift.dart';
 import '../../theme/app_colors.dart';
-import '../../widgets/messages.dart';
 import '../../widgets/shift_widgets.dart';
-import '../../widgets/skeleton.dart';
 
-/// Start / end shift, with the running time while a shift is open.
+/// The shift controls: status, a live counter of the working time, and the
+/// start, break / resume and end buttons.
 class ShiftCard extends StatefulWidget {
-  const ShiftCard({super.key, required this.user});
+  const ShiftCard({
+    super.key,
+    required this.open,
+    required this.busy,
+    required this.onStart,
+    required this.onBreak,
+    required this.onResume,
+    required this.onEnd,
+    this.now,
+  });
 
-  final AppUser user;
+  /// The running shift, or null.
+  final Shift? open;
+  final bool busy;
+  final VoidCallback onStart;
+  final void Function(Shift) onBreak;
+  final void Function(Shift) onResume;
+  final void Function(Shift) onEnd;
+
+  /// For tests.
+  final DateTime Function()? now;
 
   @override
   State<ShiftCard> createState() => _ShiftCardState();
 }
 
 class _ShiftCardState extends State<ShiftCard> {
-  late final Stream<List<Shift>> _stream =
-      Services.shifts.watchMine(widget.user.uid);
   Timer? _tick;
-  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    _tick = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) setState(() {});
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted && widget.open != null) setState(() {});
     });
   }
 
@@ -43,171 +54,116 @@ class _ShiftCardState extends State<ShiftCard> {
     super.dispose();
   }
 
-  Future<void> _start() async {
-    final l = context.l10n;
-    setState(() => _busy = true);
-    try {
-      final code = await Services.auth.ownStaffCode(widget.user.uid);
-      if (code == null) throw StateError('no login code');
-      await Services.shifts.start(widget.user, code);
-      if (mounted) showMessage(context, l.shiftStarted);
-    } catch (e) {
-      if (mounted) showMessage(context, friendlyError(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _end(Shift shift) async {
-    final l = context.l10n;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l.endShiftTitle),
-        content: Text(l.endShiftBody),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: Text(l.cancel)),
-          FilledButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              child: Text(l.endShift)),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
-    setState(() => _busy = true);
-    try {
-      await Services.shifts.end(shift);
-      if (mounted) showMessage(context, l.shiftEnded);
-    } catch (e) {
-      if (mounted) showMessage(context, friendlyError(context, e), error: true);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return StreamBuilder<List<Shift>>(
-      stream: _stream,
-      builder: (context, snapshot) {
-        if (snapshot.hasError) return const SizedBox.shrink();
-        if (!snapshot.hasData) {
-          return const Padding(
-            padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: SkeletonList(count: 1, itemHeight: 74),
-          );
-        }
-        final open = snapshot.data!.where((s) => s.isOpen).firstOrNull;
-        final running = open == null
-            ? null
-            : ShiftRules.formatHm(
-                ShiftRules.minutes(open.startAt, DateTime.now()));
-        return Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 8),
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Row(
+    final open = widget.open;
+    final paused = open != null && open.onBreak;
+    final color = open == null
+        ? AppColors.muted
+        : paused
+            ? AppColors.lowStock
+            : AppColors.available;
+    final now = (widget.now ?? DateTime.now)();
+    final rest = open == null
+        ? 0
+        : ShiftRules.breakTime(open, now).inMinutes;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                    paused
+                        ? Icons.pause_circle_outline_rounded
+                        : Icons.timer_outlined,
+                    color: color,
+                    size: 30),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.shiftCardTitle,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w800, fontSize: 16)),
+                      Text(
+                          open == null
+                              ? l.shiftNone
+                              : '${paused ? l.statusOnBreak : l.statusWorking}'
+                                  ' · ${shiftClock(open.startAt)}',
+                          style: TextStyle(
+                              color: color,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (open != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                ShiftRules.formatHms(ShiftRules.worked(open, now)),
+                key: const ValueKey('shift-counter'),
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: 36, fontWeight: FontWeight.w800, color: color),
+              ),
+              if (rest > 0)
+                Text(l.breakDuration(ShiftRules.formatHm(rest)),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: AppColors.muted, fontWeight: FontWeight.w600)),
+            ],
+            const SizedBox(height: 12),
+            if (open == null)
+              FilledButton.icon(
+                key: const ValueKey('shift-start'),
+                style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.available),
+                onPressed: widget.busy ? null : widget.onStart,
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text(l.startShift),
+              )
+            else
+              Row(
                 children: [
-                  Icon(Icons.timer_outlined,
-                      color:
-                          open == null ? AppColors.muted : AppColors.terracotta,
-                      size: 30),
-                  const SizedBox(width: 12),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l.shiftCardTitle,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w800, fontSize: 16)),
-                        Text(
-                            open == null
-                                ? l.shiftNone
-                                : '${l.shiftRunning(running!)}'
-                                    ' · ${shiftClock(open.startAt)}',
-                            style: const TextStyle(
-                                color: AppColors.muted,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13)),
-                      ],
+                    child: OutlinedButton.icon(
+                      key: const ValueKey('shift-break'),
+                      onPressed: widget.busy
+                          ? null
+                          : () => paused
+                              ? widget.onResume(open)
+                              : widget.onBreak(open),
+                      icon: Icon(paused
+                          ? Icons.play_arrow_rounded
+                          : Icons.pause_rounded),
+                      label: Text(paused ? l.resumeShift : l.takeBreak),
                     ),
                   ),
-                  FilledButton(
-                    key: const ValueKey('shift-button'),
-                    style: FilledButton.styleFrom(
-                        backgroundColor: open == null
-                            ? AppColors.available
-                            : AppColors.terracotta),
-                    onPressed: _busy
-                        ? null
-                        : (open == null ? _start : () => _end(open)),
-                    child: Text(open == null ? l.startShift : l.endShift),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: FilledButton.icon(
+                      key: const ValueKey('shift-end'),
+                      style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.terracotta),
+                      onPressed:
+                          widget.busy ? null : () => widget.onEnd(open),
+                      icon: const Icon(Icons.stop_rounded),
+                      label: Text(l.endShift),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// "My hours": this month's shifts and their total. No wage, no salary.
-class MyHoursTab extends StatefulWidget {
-  const MyHoursTab({super.key, required this.user});
-
-  final AppUser user;
-
-  @override
-  State<MyHoursTab> createState() => _MyHoursTabState();
-}
-
-class _MyHoursTabState extends State<MyHoursTab> {
-  late final Stream<List<Shift>> _stream =
-      Services.shifts.watchMine(widget.user.uid);
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    return StreamBuilder<List<Shift>>(
-      stream: _stream,
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return EmptyState(
-              icon: Icons.cloud_off_outlined,
-              message: friendlyError(context, snapshot.error!));
-        }
-        if (!snapshot.hasData) {
-          return const Padding(
-            padding: EdgeInsets.all(20),
-            child: SkeletonList(count: 3, itemHeight: 70),
-          );
-        }
-        final now = JerusalemTime.now();
-        final mine = snapshot.data!
-            .where((s) => ShiftRules.inMonth(s.startAt, now.year, now.month))
-            .toList();
-        if (mine.isEmpty) {
-          return EmptyState(
-              icon: Icons.timer_off_outlined, message: l.noShiftsThisMonth);
-        }
-        final total = ShiftRules.formatHm(ShiftRules.closedMinutes(mine));
-        return ListView.separated(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 20, 130),
-          itemCount: mine.length + 1,
-          separatorBuilder: (_, __) => const SizedBox(height: 8),
-          itemBuilder: (context, i) => i == 0
-              ? Text(l.hoursThisMonth(total),
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w800, fontSize: 18))
-              : ShiftTile(shift: mine[i - 1]),
-        );
-      },
+          ],
+        ),
+      ),
     );
   }
 }

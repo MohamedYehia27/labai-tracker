@@ -43,16 +43,39 @@ class ShiftRepository {
       'editedBy': null,
       'editedByName': null,
       'editedAt': null,
+      'onBreak': false,
+      'breaks': <String, dynamic>{},
     });
     batch.set(_db.collection('openShifts').doc(user.uid), {'shiftId': ref.id});
     return batch.commit();
   }
 
-  /// Ends the person's own open shift at the server time.
+  /// Starts a break in the person's own open shift, at the server time.
+  Future<void> startBreak(Shift shift) => _shifts.doc(shift.id).update({
+        'onBreak': true,
+        'breaks.${shift.breaks.length}': {
+          'start': FieldValue.serverTimestamp(),
+          'end': null,
+        },
+      });
+
+  /// Ends the running break, at the server time.
+  Future<void> endBreak(Shift shift) =>
+      _shifts.doc(shift.id).update(_closeBreak(shift));
+
+  Map<String, Object?> _closeBreak(Shift shift) => {
+        'onBreak': false,
+        'breaks.${shift.breaks.length - 1}.end': FieldValue.serverTimestamp(),
+      };
+
+  /// Ends the person's own open shift at the server time. A running break
+  /// ends at the same moment.
   Future<void> end(Shift shift) {
     final batch = _db.batch();
-    batch
-        .update(_shifts.doc(shift.id), {'endAt': FieldValue.serverTimestamp()});
+    batch.update(_shifts.doc(shift.id), {
+      'endAt': FieldValue.serverTimestamp(),
+      if (shift.onBreak) ..._closeBreak(shift),
+    });
     batch.delete(_db.collection('openShifts').doc(shift.uid));
     return batch.commit();
   }

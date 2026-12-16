@@ -31,8 +31,9 @@ class ShiftTile extends StatelessWidget {
     final range = s.isOpen
         ? '${shiftClock(s.startAt)} – …'
         : '${shiftClock(s.startAt)} – ${shiftClock(s.endAt!)}';
-    final minutes =
-        ShiftRules.minutes(s.startAt, s.endAt ?? now ?? DateTime.now());
+    final until = now ?? DateTime.now();
+    final minutes = ShiftRules.worked(s, until).inMinutes;
+    final rest = ShiftRules.breakTime(s, until).inMinutes;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -52,6 +53,12 @@ class ShiftTile extends StatelessWidget {
                             color: AppColors.muted,
                             fontWeight: FontWeight.w700)),
                   ),
+                  if (rest > 0)
+                    Text(l.breakDuration(ShiftRules.formatHm(rest)),
+                        style: const TextStyle(
+                            color: AppColors.muted,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12)),
                   if (s.wasEdited)
                     Text(
                         l.shiftCorrectedBy(

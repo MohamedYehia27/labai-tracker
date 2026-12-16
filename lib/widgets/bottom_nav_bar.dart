@@ -5,16 +5,16 @@ import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 
 /// The tabs the bar can show.
-enum NavTab { home, catalog, myLoans, staff, admin, profile }
+enum NavTab { home, catalog, myLoans, shift, admin, profile }
 
 /// Tabs for each role, in display order. The first two sit left of the scan
 /// button, the rest right of it.
 List<NavTab> navTabsFor({required bool staff, required bool admin}) {
   if (admin) {
-    return const [NavTab.home, NavTab.catalog, NavTab.staff, NavTab.admin, NavTab.profile];
+    return const [NavTab.home, NavTab.catalog, NavTab.admin, NavTab.profile];
   }
   if (staff) {
-    return const [NavTab.home, NavTab.catalog, NavTab.staff, NavTab.profile];
+    return const [NavTab.home, NavTab.catalog, NavTab.shift, NavTab.profile];
   }
   return const [NavTab.home, NavTab.catalog, NavTab.myLoans, NavTab.profile];
 }
@@ -47,8 +47,8 @@ class BottomNavBar extends StatelessWidget {
         return (Icons.grid_view_outlined, l.navCatalog);
       case NavTab.myLoans:
         return (Icons.assignment_outlined, l.navMyLoans);
-      case NavTab.staff:
-        return (Icons.badge_outlined, l.navStaff);
+      case NavTab.shift:
+        return (Icons.schedule_rounded, l.navMyShift);
       case NavTab.admin:
         return (Icons.admin_panel_settings_outlined, l.navAdmin);
       case NavTab.profile:

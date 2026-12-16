@@ -55,6 +55,33 @@ class ShiftRules {
     return '${m ~/ 60}:${(m % 60).toString().padLeft(2, '0')}';
   }
 
+  /// Time of [shift] spent on breaks, counted only inside the shift (an admin
+  /// may have moved the start or the end). A running break counts until
+  /// [until].
+  static Duration breakTime(Shift shift, DateTime until) {
+    final end = shift.endAt ?? until;
+    var total = Duration.zero;
+    for (final b in shift.breaks) {
+      final from =
+          b.start.isAfter(shift.startAt) ? b.start : shift.startAt;
+      final bEnd = b.end ?? end;
+      final to = bEnd.isBefore(end) ? bEnd : end;
+      if (to.isAfter(from)) total += to.difference(from);
+    }
+    return total;
+  }
+
+  /// Working time of [shift] up to [until] (or its end): breaks excluded.
+  static Duration worked(Shift shift, DateTime until) {
+    final d = (shift.endAt ?? until).difference(shift.startAt) -
+        breakTime(shift, until);
+    return d.isNegative ? Duration.zero : d;
+  }
+
+  /// "7:05:09", for the live counter.
+  static String formatHms(Duration d) =>
+      '${formatHm(d.inMinutes)}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+
   /// Salary in agorot (1/100 shekel): total minutes x hourly wage, rounded
   /// once. Computed in whole agorot so it never drifts.
   static int salaryAgorot(int minutes, double wage) {
@@ -93,10 +120,10 @@ class ShiftRules {
     return !s.isBefore(r.from) && s.isBefore(r.to);
   }
 
-  /// Closed minutes of a list of shifts.
+  /// Working minutes of the closed shifts of a list (breaks excluded).
   static int closedMinutes(Iterable<Shift> shifts) => shifts
       .where((s) => !s.isOpen)
-      .fold(0, (sum, s) => sum + minutes(s.startAt, s.endAt!));
+      .fold(0, (sum, s) => sum + worked(s, s.endAt!).inMinutes);
 
   /// Groups the month's shifts by person and prices them. A person who got a
   /// new login code keeps one row: roster entries share a member id.

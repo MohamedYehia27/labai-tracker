@@ -98,6 +98,50 @@ service cloud.firestore {
       return /databases/$(database)/documents/openShifts/$(uid);
     }
 
+    // ---- breaks inside a shift ----
+    // shifts/{id}.breaks is a map "0", "1", ... of {start, end}; end is null
+    // while the break runs, and onBreak says whether one runs. Every time is
+    // the server time (request.time).
+    function onBreak(data) {
+      return data.get('onBreak', false) == true;
+    }
+
+    function breaksOf(data) {
+      return data.get('breaks', {});
+    }
+
+    // Exactly one new entry is appended, started now; old ones are untouched.
+    function startsBreak() {
+      let before = breaksOf(resource.data);
+      let after = breaksOf(request.resource.data);
+      let key = string(before.size());
+      return !onBreak(resource.data)
+        && onBreak(request.resource.data)
+        && before.size() < 50
+        && after.diff(before).addedKeys().hasOnly([key])
+        && after.size() == before.size() + 1
+        && after.diff(before).changedKeys().size() == 0
+        && after.diff(before).removedKeys().size() == 0
+        && after[key].keys().hasOnly(['start', 'end'])
+        && after[key].start == request.time
+        && after[key].end == null;
+    }
+
+    // The running (last) entry gets its end, now; nothing else changes.
+    function endsBreak() {
+      let before = breaksOf(resource.data);
+      let after = breaksOf(request.resource.data);
+      let key = string(before.size() - 1);
+      return onBreak(resource.data)
+        && !onBreak(request.resource.data)
+        && after.diff(before).changedKeys().hasOnly([key])
+        && after.diff(before).addedKeys().size() == 0
+        && after.diff(before).removedKeys().size() == 0
+        && after[key].keys().hasOnly(['start', 'end'])
+        && after[key].start == before[key].start
+        && after[key].end == request.time;
+    }
+
     // The hourly wage (shekels) is optional, a number from 0 to 1000.
     function wageOk(data) {
       return !('hourlyWage' in data)
@@ -216,7 +260,9 @@ service cloud.firestore {
       allow create: if isShiftWorker()
         && request.resource.data.keys().hasOnly(
              ['uid', 'fullName', 'code', 'startAt', 'endAt',
-              'editedBy', 'editedByName', 'editedAt'])
+              'editedBy', 'editedByName', 'editedAt', 'onBreak', 'breaks'])
+        && !onBreak(request.resource.data)
+        && breaksOf(request.resource.data).size() == 0
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.fullName
              == get(userPath(request.auth.uid)).data.fullName
@@ -231,14 +277,27 @@ service cloud.firestore {
         && existsAfter(openShiftPath(request.auth.uid))
         && getAfter(openShiftPath(request.auth.uid)).data.shiftId == shiftId;
 
-      // The owner ends their own open shift, once, at the server time.
+      // The owner ends their own open shift, once, at the server time. A
+      // running break ends at the same moment.
       allow update: if isStaff()
         && resource.data.uid == request.auth.uid
         && resource.data.endAt == null
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['endAt'])
+             .hasOnly(['endAt', 'onBreak', 'breaks'])
         && request.resource.data.endAt == request.time
+        && (onBreak(resource.data)
+            ? endsBreak()
+            : !request.resource.data.diff(resource.data).affectedKeys()
+                 .hasAny(['onBreak', 'breaks']))
         && !existsAfter(openShiftPath(request.auth.uid));
+
+      // The owner takes a break, or resumes, inside their own open shift.
+      allow update: if isShiftWorker()
+        && resource.data.uid == request.auth.uid
+        && resource.data.endAt == null
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['onBreak', 'breaks'])
+        && (startsBreak() || endsBreak());
 
       // An admin closes a forgotten shift or corrects the times. The change
       // is stamped with the admin and the server time. A closed shift cannot
@@ -350,9 +409,14 @@ service cloud.firestore {
     // ---- damage reports (F3, FR-13) ----
     match /damageReports/{reportId} {
       allow read: if isOwner(resource.data.userId) || isStaff();
+      // Only for the student's own booking: a reported component is not
+      // charged at return, so nobody may report on somebody else's loan.
       allow create: if isOwner(request.resource.data.userId)
         && request.resource.data.description is string
-        && request.resource.data.description.size() >= 5;
+        && request.resource.data.description.size() >= 5
+        && request.resource.data.reservationId is string
+        && get(resPath(request.resource.data.reservationId)).data.userId
+             == request.auth.uid;
       allow update, delete: if false;
     }
 

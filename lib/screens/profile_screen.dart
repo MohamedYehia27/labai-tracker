@@ -10,7 +10,8 @@ import '../theme/app_theme.dart';
 import '../widgets/stat_chip.dart';
 import 'language_picker_screen.dart';
 
-/// Student profile: name, student number and loan totals.
+/// Profile: name, then the student number and loan totals of a student, or
+/// the role of staff and admins (they do not borrow).
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key, required this.user});
 
@@ -43,8 +44,7 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
     if (ok != true) return;
-    await Services.auth.signOut();
-    await Services.locale.clearChoice();
+    await Services.signOut();
   }
 
   @override
@@ -87,7 +87,12 @@ class ProfileScreen extends StatelessWidget {
                             fontSize: 22,
                             fontWeight: FontWeight.w800)),
                     const SizedBox(height: 2),
-                    Text(context.l10n.studentNo(user.studentNo),
+                    Text(
+                        user.isAdmin
+                            ? context.l10n.roleAdmin
+                            : user.isStaff
+                                ? context.l10n.roleStaff
+                                : context.l10n.studentNo(user.studentNo),
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.92),
                             fontWeight: FontWeight.w600)),
@@ -100,7 +105,9 @@ class ProfileScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
           child: StreamBuilder<List<Reservation>>(
-            stream: Services.reservations.watchMine(user.uid),
+            stream: user.isStaff
+                ? null
+                : Services.reservations.watchMine(user.uid),
             builder: (context, snapshot) {
               final loans = snapshot.data ?? const <Reservation>[];
               final active = loans.where((l) => l.isActive).length;
@@ -109,6 +116,7 @@ class ProfileScreen extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (!user.isStaff) ...[
                   Text(context.l10n.yourActivity,
                       style: const TextStyle(
                           fontSize: 20, fontWeight: FontWeight.w800)),
@@ -129,6 +137,7 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 24),
+                  ],
                   Card(
                     child: InkWell(
                       borderRadius: BorderRadius.circular(AppTheme.cardRadius),

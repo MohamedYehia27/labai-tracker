@@ -27,6 +27,9 @@ class _FixedCatalog implements CatalogSource {
 
   @override
   Future<void> retry() async {}
+
+  @override
+  Future<void> reset() async {}
 }
 
 LText _l(String en, String ar, String he) =>

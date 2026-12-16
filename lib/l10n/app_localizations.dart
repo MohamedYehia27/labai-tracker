@@ -1366,12 +1366,6 @@ abstract class AppLocalizations {
   /// **'Expired'**
   String get statusExpired;
 
-  /// No description provided for @navStaff.
-  ///
-  /// In en, this message translates to:
-  /// **'Staff'**
-  String get navStaff;
-
   /// No description provided for @refundToStudent.
   ///
   /// In en, this message translates to:
@@ -1954,12 +1948,6 @@ abstract class AppLocalizations {
   /// **'No shift is open.'**
   String get shiftNone;
 
-  /// No description provided for @shiftRunning.
-  ///
-  /// In en, this message translates to:
-  /// **'Shift running: {time}'**
-  String shiftRunning(String time);
-
   /// No description provided for @shiftStarted.
   ///
   /// In en, this message translates to:
@@ -1984,16 +1972,10 @@ abstract class AppLocalizations {
   /// **'The end time is recorded now and cannot be changed by you.'**
   String get endShiftBody;
 
-  /// No description provided for @myHours.
-  ///
-  /// In en, this message translates to:
-  /// **'My hours'**
-  String get myHours;
-
   /// No description provided for @hoursThisMonth.
   ///
   /// In en, this message translates to:
-  /// **'This month: {hours} h'**
+  /// **'Hours this month: {hours}'**
   String hoursThisMonth(String hours);
 
   /// No description provided for @noShiftsThisMonth.
@@ -2175,6 +2157,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{appName} · Kinneret Academic College. Borrow with a QR scan, return with a photo check.'**
   String aboutApp(String appName);
+
+  /// No description provided for @navMyShift.
+  ///
+  /// In en, this message translates to:
+  /// **'My shift'**
+  String get navMyShift;
+
+  /// No description provided for @takeBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get takeBreak;
+
+  /// No description provided for @resumeShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeShift;
+
+  /// No description provided for @statusWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get statusWorking;
+
+  /// No description provided for @statusOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get statusOnBreak;
+
+  /// No description provided for @breakStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Break started.'**
+  String get breakStarted;
+
+  /// No description provided for @breakEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to work.'**
+  String get breakEnded;
+
+  /// No description provided for @breakDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Break: {hm}'**
+  String breakDuration(String hm);
+
+  /// No description provided for @shiftsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Shifts: {count}'**
+  String shiftsCount(int count);
+
+  /// No description provided for @workTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Work tasks'**
+  String get workTasks;
+
+  /// No description provided for @myShiftsThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'My shifts this month'**
+  String get myShiftsThisMonth;
+
+  /// No description provided for @pickupsAndReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickups and returns'**
+  String get pickupsAndReturns;
 }
 
 class _AppLocalizationsDelegate

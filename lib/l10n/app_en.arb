@@ -624,7 +624,6 @@
   "depositRefunded": "Deposit refunded",
   "statusCancelled": "Cancelled",
   "statusExpired": "Expired",
-  "navStaff": "Staff",
   "refundToStudent": "Refund to the student: {amount}",
   "@refundToStudent": {
     "placeholders": {
@@ -885,20 +884,11 @@
   "startShift": "Start shift",
   "endShift": "End shift",
   "shiftNone": "No shift is open.",
-  "shiftRunning": "Shift running: {time}",
-  "@shiftRunning": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shiftStarted": "Shift started.",
   "shiftEnded": "Shift ended.",
   "endShiftTitle": "End this shift?",
   "endShiftBody": "The end time is recorded now and cannot be changed by you.",
-  "myHours": "My hours",
-  "hoursThisMonth": "This month: {hours} h",
+  "hoursThisMonth": "Hours this month: {hours}",
   "@hoursThisMonth": {
     "placeholders": {
       "hours": {
@@ -965,5 +955,19 @@
   "welcomeTo": "Welcome to {appName}",
   "@welcomeTo": {"placeholders": {"appName": {"type": "String"}}},
   "aboutApp": "{appName} · Kinneret Academic College. Borrow with a QR scan, return with a photo check.",
-  "@aboutApp": {"placeholders": {"appName": {"type": "String"}}}
+  "@aboutApp": {"placeholders": {"appName": {"type": "String"}}},
+  "navMyShift": "My shift",
+  "takeBreak": "Break",
+  "resumeShift": "Resume",
+  "statusWorking": "Working",
+  "statusOnBreak": "On a break",
+  "breakStarted": "Break started.",
+  "breakEnded": "Back to work.",
+  "breakDuration": "Break: {hm}",
+  "@breakDuration": {"placeholders": {"hm": {"type": "String"}}},
+  "shiftsCount": "Shifts: {count}",
+  "@shiftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "workTasks": "Work tasks",
+  "myShiftsThisMonth": "My shifts this month",
+  "pickupsAndReturns": "Pickups and returns"
 }

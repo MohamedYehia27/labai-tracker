@@ -11,8 +11,10 @@ import '../widgets/messages.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/status_badge.dart';
 import 'payroll_screen.dart';
+import 'staff/staff_tasks.dart';
 
-/// Admin tab: the staff list and its management. Codes are shown once, in a
+/// Admin tab: the staff list and its management, hours and payroll, and the
+/// pickups and returns. Codes are shown once, in a
 /// dialog, when they are created; they are never stored in the app.
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key, required this.user});
@@ -173,11 +175,27 @@ class _AdminScreenState extends State<AdminScreen> {
             padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 8),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: OutlinedButton.icon(
-                onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => PayrollScreen(admin: widget.user))),
-                icon: const Icon(Icons.schedule_rounded),
-                label: Text(l.hoursAndPayroll),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) =>
+                                PayrollScreen(admin: widget.user))),
+                    icon: const Icon(Icons.schedule_rounded),
+                    label: Text(l.hoursAndPayroll),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) =>
+                                StaffTasksScreen(user: widget.user))),
+                    icon: const Icon(Icons.assignment_turned_in_outlined),
+                    label: Text(l.pickupsAndReturns),
+                  ),
+                ],
               ),
             ),
           ),

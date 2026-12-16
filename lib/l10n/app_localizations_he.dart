@@ -794,9 +794,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get statusExpired => 'פגה';
 
   @override
-  String get navStaff => 'צוות';
-
-  @override
   String refundToStudent(String amount) {
     return 'החזר לסטודנט: $amount';
   }
@@ -1138,11 +1135,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get shiftNone => 'אין משמרת פתוחה.';
 
   @override
-  String shiftRunning(String time) {
-    return 'משמרת פעילה: $time';
-  }
-
-  @override
   String get shiftStarted => 'המשמרת התחילה.';
 
   @override
@@ -1155,11 +1147,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get endShiftBody => 'זמן הסיום יירשם עכשיו ולא תוכלו לשנות אותו.';
 
   @override
-  String get myHours => 'השעות שלי';
-
-  @override
   String hoursThisMonth(String hours) {
-    return 'החודש: $hours שעות';
+    return 'שעות החודש: $hours';
   }
 
   @override
@@ -1263,4 +1252,44 @@ class AppLocalizationsHe extends AppLocalizations {
   String aboutApp(String appName) {
     return '$appName · המכללה האקדמית כנרת. משאילים בסריקת QR ומחזירים עם בדיקת תמונה.';
   }
+
+  @override
+  String get navMyShift => 'המשמרת שלי';
+
+  @override
+  String get takeBreak => 'הפסקה';
+
+  @override
+  String get resumeShift => 'חזרה לעבודה';
+
+  @override
+  String get statusWorking => 'בעבודה';
+
+  @override
+  String get statusOnBreak => 'בהפסקה';
+
+  @override
+  String get breakStarted => 'ההפסקה התחילה.';
+
+  @override
+  String get breakEnded => 'חזרת לעבודה.';
+
+  @override
+  String breakDuration(String hm) {
+    return 'הפסקה: $hm';
+  }
+
+  @override
+  String shiftsCount(int count) {
+    return 'מספר משמרות: $count';
+  }
+
+  @override
+  String get workTasks => 'משימות עבודה';
+
+  @override
+  String get myShiftsThisMonth => 'המשמרות שלי החודש';
+
+  @override
+  String get pickupsAndReturns => 'איסופים והחזרות';
 }

@@ -573,3 +573,133 @@ test('nobody, not even an admin, deletes shifts', async () => {
   await seedClosedShift('staff1', 'Sam', '111111');
   await assertFails(deleteDoc(doc(as('admin1'), 'shifts/c1')));
 });
+
+// ---------- breaks inside a shift ----------
+const pause = (uid, n = 0, start = serverTimestamp(), id = 's1') =>
+  updateDoc(doc(as(uid), `shifts/${id}`), {
+    onBreak: true, [`breaks.${n}`]: { start, end: null },
+  });
+const resume = (uid, n = 0, end = serverTimestamp(), id = 's1') =>
+  updateDoc(doc(as(uid), `shifts/${id}`), { onBreak: false, [`breaks.${n}.end`]: end });
+const endOnBreak = (uid, n = 0, extra = {}) => {
+  const db = as(uid);
+  const batch = writeBatch(db);
+  batch.update(doc(db, 'shifts/s1'), {
+    endAt: serverTimestamp(), onBreak: false, [`breaks.${n}.end`]: serverTimestamp(), ...extra,
+  });
+  batch.delete(doc(db, `openShifts/${uid}`));
+  return batch.commit();
+};
+const startSam = () => openShift('staff1', 'Sam', '111111', 's1', { onBreak: false, breaks: {} });
+
+test('staff take a break and resume, several times, then end the shift', async () => {
+  await assertSucceeds(startSam());
+  await assertSucceeds(pause('staff1', 0));
+  await assertSucceeds(resume('staff1', 0));
+  await assertSucceeds(pause('staff1', 1));
+  await assertSucceeds(resume('staff1', 1));
+  await assertSucceeds(closeShift('staff1'));
+});
+
+test('a shift opened without break fields can still take a break', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertSucceeds(pause('staff1'));
+  await assertSucceeds(resume('staff1'));
+});
+
+test('a new shift cannot start with breaks already in it', async () => {
+  await assertFails(openShift('staff1', 'Sam', '111111', 's1', { onBreak: true }));
+  await assertFails(openShift('staff1', 'Sam', '111111', 's1',
+    { breaks: { 0: { start: ago(3600e3), end: ago(0) } } }));
+});
+
+test('break times from the phone clock are refused', async () => {
+  await startSam();
+  await assertFails(pause('staff1', 0, ago(3600e3)));
+  await assertSucceeds(pause('staff1'));
+  await assertFails(resume('staff1', 0, ago(1000)));
+  await assertFails(resume('staff1', 0, Timestamp.fromMillis(Date.now() + 3600e3)));
+});
+
+test('breaks must alternate and keep their order', async () => {
+  await startSam();
+  await assertFails(resume('staff1'));
+  await assertFails(pause('staff1', 3));
+  await assertSucceeds(pause('staff1'));
+  await assertFails(pause('staff1', 1));
+  await assertSucceeds(resume('staff1'));
+  await assertFails(resume('staff1'));
+  await assertFails(pause('staff1', 0));
+});
+
+test('staff cannot rewrite or remove an earlier break', async () => {
+  await startSam();
+  await pause('staff1');
+  await resume('staff1');
+  const db = as('staff1');
+  await assertFails(updateDoc(doc(db, 'shifts/s1'), { 'breaks.0.start': serverTimestamp() }));
+  await assertFails(updateDoc(doc(db, 'shifts/s1'), { 'breaks.0.end': serverTimestamp() }));
+  await assertFails(updateDoc(doc(db, 'shifts/s1'), { breaks: {} }));
+  await assertSucceeds(pause('staff1', 1));
+  // resuming must not move the start of the running break
+  await assertFails(updateDoc(doc(db, 'shifts/s1'),
+    { onBreak: false, 'breaks.1.start': ago(60e3), 'breaks.1.end': serverTimestamp() }));
+});
+
+test('only the owner takes a break, and only in an open shift', async () => {
+  await startSam();
+  await assertFails(pause('admin1'));
+  await assertFails(pause('alice'));
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'users/staff2'), { fullName: 'Tom', role: 'staff' });
+    await setDoc(doc(ctx.firestore(), 'users/staff2/private/auth'), { code: '444444' });
+  });
+  await assertFails(pause('staff2'));
+  await seedClosedShift('staff1', 'Sam', '111111');
+  await assertFails(pause('staff1', 0, serverTimestamp(), 'c1'));
+});
+
+test('ending a shift on break closes the break at the same time', async () => {
+  await startSam();
+  await pause('staff1');
+  await assertFails(closeShift('staff1'));
+  await assertSucceeds(endOnBreak('staff1'));
+  const snap = await getDoc(doc(as('staff1'), 'shifts/s1'));
+  const d = snap.data();
+  if (!d.breaks['0'].end.isEqual(d.endAt)) throw new Error('break end differs from shift end');
+});
+
+test('ending a shift cannot add a break afterwards', async () => {
+  await startSam();
+  const db = as('staff1');
+  const batch = writeBatch(db);
+  batch.update(doc(db, 'shifts/s1'), {
+    endAt: serverTimestamp(), onBreak: true, 'breaks.0': { start: serverTimestamp(), end: null },
+  });
+  batch.delete(doc(db, 'openShifts/staff1'));
+  await assertFails(batch.commit());
+});
+
+test('a disabled staff member cannot take a break', async () => {
+  await startSam();
+  await updateDoc(doc(as('admin1'), 'staffRoster/111111'), { active: false });
+  await assertFails(pause('staff1'));
+});
+
+test('an admin closes a shift that was left on a break; breaks stay', async () => {
+  await startSam();
+  await pause('staff1');
+  await assertFails(adminEdit({ breaks: {} }));
+  await assertSucceeds(adminEdit({ endAt: Timestamp.now() }, 's1', { dropMarker: 'staff1' }));
+});
+
+// ---------- damage reports ----------
+test('a damage report is only for the student\'s own booking', async () => {
+  const report = (uid, reservationId) => ({
+    userId: uid, reservationId, unitId: 'L-07', componentName: 'Charger',
+    description: 'Charger is missing', kind: 'pre_existing', reportedAt: serverTimestamp(),
+  });
+  await assertSucceeds(setDoc(doc(as('alice'), 'damageReports/r1'), report('alice', 'mine')));
+  await assertFails(setDoc(doc(as('alice'), 'damageReports/r2'), report('alice', 'other')));
+  await assertFails(setDoc(doc(as('bob'), 'damageReports/r3'), report('alice', 'mine')));
+});

@@ -19,6 +19,10 @@ class AuthGate extends StatefulWidget {
 class _AuthGateState extends State<AuthGate> {
   late Future<String> _bootstrap;
 
+  /// One profile stream per signed-in user (not a new one on every rebuild).
+  String? _profileUid;
+  Stream<AppUser?>? _profile;
+
   @override
   void initState() {
     super.initState();
@@ -51,8 +55,12 @@ class _AuthGateState extends State<AuthGate> {
           );
         }
         final uid = snapshot.data!;
+        if (_profileUid != uid) {
+          _profileUid = uid;
+          _profile = Services.auth.watchProfile(uid);
+        }
         return StreamBuilder<AppUser?>(
-          stream: Services.auth.watchProfile(uid),
+          stream: _profile,
           builder: (context, profile) {
             if (profile.connectionState == ConnectionState.waiting) {
               return const Scaffold(
@@ -68,7 +76,7 @@ class _AuthGateState extends State<AuthGate> {
               WidgetsBinding.instance.addPostFrameCallback(
                   (_) => Services.locale.syncRemote());
             }
-            return HomeShell(user: user);
+            return HomeShell.forUser(user);
           },
         );
       },

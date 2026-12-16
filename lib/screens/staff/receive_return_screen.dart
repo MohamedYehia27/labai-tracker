@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../app/services.dart';
 import '../../data/reservation_repository.dart';
@@ -19,6 +20,9 @@ import '../../widgets/skeleton.dart';
 import '../../widgets/reservation_widgets.dart';
 import '../../widgets/status_badge.dart';
 import '../../models/item_component.dart';
+
+/// Whole shekels typed by the staff, also with Arabic digits; 0 if empty.
+int parseCharge(String text) => int.tryParse(westernDigits(text.trim())) ?? 0;
 
 enum _Box { ok, check, missing }
 
@@ -51,7 +55,7 @@ class _ReceiveReturnScreenState extends State<ReceiveReturnScreen> {
     super.dispose();
   }
 
-  int get _damageCharge => int.tryParse(_damage.text.trim()) ?? 0;
+  int get _damageCharge => parseCharge(_damage.text);
 
   late final Future<_ReturnData> _data = _load();
   final Set<String> _confirmed = {};
@@ -322,6 +326,9 @@ class _ReceiveReturnScreenState extends State<ReceiveReturnScreen> {
               TextField(
                 controller: _damage,
                 keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp('[0-9٠-٩۰-۹]')),
+                ],
                 enabled: !_busy,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(

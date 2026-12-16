@@ -43,6 +43,13 @@ class ReminderService {
     _ready = true;
   }
 
+  /// Removes every scheduled reminder (sign out).
+  Future<void> cancelAll() async {
+    if (!_supported) return;
+    await init();
+    await _plugin.cancelAll();
+  }
+
   /// Notification ids of one reservation: kind 0 pickup, 1 day before, 2 on the day.
   static int notificationId(String reservationId, int kind) {
     var hash = 0x811c9dc5;

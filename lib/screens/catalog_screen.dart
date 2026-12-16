@@ -133,7 +133,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    final content = SafeArea(
       bottom: false,
       child: CatalogBuilder(
         loading: _page(
@@ -192,6 +192,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
         },
       ),
     );
+    // Pushed as its own page (from Home) it has to paint its own background.
+    if (widget.embedded) return content;
+    return Material(
+        color: Theme.of(context).scaffoldBackgroundColor, child: content);
   }
 
   Widget _page({

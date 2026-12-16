@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 import '../data/auth_service.dart';
 import '../data/catalog_repository.dart';
 import '../data/damage_repository.dart';
@@ -17,9 +19,24 @@ class Services {
 
   /// Not final so widget tests can plug in a fixed catalog.
   static CatalogSource catalog = CatalogRepository();
-  static final ReservationRepository reservations = ReservationRepository();
+  static ReservationRepository reservations = ReservationRepository();
   static final StaffRosterRepository roster = StaffRosterRepository();
   static final ShiftRepository shifts = ShiftRepository();
   static final ReminderService reminders = ReminderService();
   static final DamageRepository damage = DamageRepository();
+
+  /// Signs out and drops everything that belongs to the old account. The app
+  /// goes to the language screen first, so no screen is still listening when
+  /// the user disappears.
+  static Future<void> signOut() async {
+    await locale.clearChoice();
+    await WidgetsBinding.instance.endOfFrame;
+    try {
+      await reminders.cancelAll();
+    } catch (_) {
+      // A reminder that cannot be removed must not stop the sign out.
+    }
+    await catalog.reset();
+    await auth.signOut();
+  }
 }
