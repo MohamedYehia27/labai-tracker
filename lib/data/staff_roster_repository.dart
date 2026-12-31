@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../domain/staff_code.dart';
+import '../models/app_user.dart';
 import '../models/staff_member.dart';
 
 /// The admin's view of `staffRoster` (firestore.rules: admins only).
@@ -58,22 +59,48 @@ class StaffRosterRepository {
   }
 
   /// Removes a person: every roster entry of theirs (all their codes) is
-  /// disabled and marked removed, with who and when, in one batch. Nothing is
-  /// deleted: their shifts and wage stay for the payroll.
+  /// disabled and marked removed, with who and when. Nothing is deleted: their
+  /// shifts and wage stay for the payroll. A shift they left open is closed at
+  /// the same server time, stamped as closed by [admin] (like any correction),
+  /// and its "open" marker goes. All in one transaction.
   Future<void> remove({
     required Iterable<StaffMember> entries,
-    required String adminUid,
-  }) {
-    final batch = _db.batch();
-    for (final m in entries.where((m) => !m.removed)) {
-      batch.update(_roster.doc(m.code), {
-        'active': false,
-        'removed': true,
-        'removedAt': FieldValue.serverTimestamp(),
-        'removedBy': adminUid,
-      });
-    }
-    return batch.commit();
+    required AppUser admin,
+  }) async {
+    final todo = entries.where((m) => !m.removed).toList();
+    final codes = todo.map((m) => m.code).toSet();
+    final shifts = _db.collection('shifts');
+    final open = (await shifts.where('endAt', isNull: true).get())
+        .docs
+        .where((d) => codes.contains(d.data()['code']))
+        .map((d) => d.reference)
+        .toList();
+    await _db.runTransaction((tx) async {
+      // Read again: the person may have ended the shift meanwhile.
+      final stillOpen = <DocumentSnapshot<Map<String, dynamic>>>[];
+      for (final ref in open) {
+        final snap = await tx.get(ref);
+        if (snap.exists && snap.data()!['endAt'] == null) stillOpen.add(snap);
+      }
+      for (final m in todo) {
+        tx.update(_roster.doc(m.code), {
+          'active': false,
+          'removed': true,
+          'removedAt': FieldValue.serverTimestamp(),
+          'removedBy': admin.uid,
+        });
+      }
+      for (final snap in stillOpen) {
+        final d = snap.data()!;
+        tx.update(snap.reference, {
+          'endAt': FieldValue.serverTimestamp(),
+          'editedBy': admin.uid,
+          'editedByName': admin.fullName,
+          'editedAt': FieldValue.serverTimestamp(),
+        });
+        tx.delete(_db.collection('openShifts').doc(d['uid'] as String));
+      }
+    });
   }
 
   /// Sets the hourly wage (shekels); admins only.

@@ -134,7 +134,7 @@ class _AdminScreenState extends State<AdminScreen> {
     try {
       await Services.roster.remove(
           entries: all.where((e) => e.memberId == m.memberId),
-          adminUid: widget.user.uid);
+          admin: widget.user);
       if (mounted) showMessage(context, l.staffRemoved(m.fullName));
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(context, e), error: true);

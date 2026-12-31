@@ -870,3 +870,51 @@ test('the shifts of a removed member stay readable by the admin', async () => {
   await updateDoc(doc(as('admin1'), 'staffRoster/111111'), removal());
   await assertSucceeds(getDoc(doc(as('admin1'), 'shifts/c1')));
 });
+
+// What the app does when an admin removes a person who left a shift open:
+// the removal, the shift closed at the same server time (stamped as an
+// admin correction), and the open marker, in one transaction/batch.
+const removeWithOpenShift = (uid = 'staff1', code = '111111', shiftId = 's1') => {
+  const db = as('admin1');
+  const batch = writeBatch(db);
+  batch.update(doc(db, `staffRoster/${code}`), removal());
+  batch.update(doc(db, `shifts/${shiftId}`), {
+    endAt: serverTimestamp(), editedBy: 'admin1', editedByName: 'Ann', editedAt: serverTimestamp(),
+  });
+  batch.delete(doc(db, `openShifts/${uid}`));
+  return batch.commit();
+};
+
+test('removing a person closes their open shift at the removal time, stamped by the admin', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertSucceeds(removeWithOpenShift());
+  const s = (await getDoc(doc(as('admin1'), 'shifts/s1'))).data();
+  const r = (await getDoc(doc(as('admin1'), 'staffRoster/111111'))).data();
+  if (!s.endAt || s.editedBy !== 'admin1' || s.editedByName !== 'Ann') throw new Error('shift not closed by the admin');
+  if (!s.endAt.isEqual(r.removedAt)) throw new Error('end time differs from the removal time');
+  // the open marker is gone: nothing left open
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const m = await getDoc(doc(ctx.firestore(), 'openShifts/staff1'));
+    if (m.exists()) throw new Error('marker still there');
+  });
+});
+
+test('the closing of the shift needs the marker removed and the admin stamp', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  const db = as('admin1');
+  const noMarker = writeBatch(db);
+  noMarker.update(doc(db, 'staffRoster/111111'), removal());
+  noMarker.update(doc(db, 'shifts/s1'), { endAt: serverTimestamp(), editedBy: 'admin1', editedByName: 'Ann', editedAt: serverTimestamp() });
+  await assertFails(noMarker.commit());
+  const noStamp = writeBatch(db);
+  noStamp.update(doc(db, 'staffRoster/111111'), removal());
+  noStamp.update(doc(db, 'shifts/s1'), { endAt: serverTimestamp() });
+  noStamp.delete(doc(db, 'openShifts/staff1'));
+  await assertFails(noStamp.commit());
+});
+
+test('a shift left on a break is closed too', async () => {
+  await seedOpenShift('staff1', 'Sam', '111111');
+  await assertSucceeds(pause('staff1'));
+  await assertSucceeds(removeWithOpenShift());
+});

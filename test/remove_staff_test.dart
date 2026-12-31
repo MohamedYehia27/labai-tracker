@@ -15,16 +15,16 @@ class _Roster extends Fake implements StaffRosterRepository {
 
   final List<StaffMember> members;
   List<StaffMember>? removed;
-  String? removedBy;
+  AppUser? removedBy;
 
   @override
   Stream<List<StaffMember>> watchAll() => Stream.value(members);
 
   @override
   Future<void> remove(
-      {required Iterable<StaffMember> entries, required String adminUid}) async {
+      {required Iterable<StaffMember> entries, required AppUser admin}) async {
     removed = entries.toList();
-    removedBy = adminUid;
+    removedBy = admin;
   }
 }
 
@@ -108,7 +108,7 @@ void main() {
     await t.tap(find.widgetWithText(FilledButton, 'Remove staff'));
     await t.pumpAndSettle();
     expect(roster.removed!.map((m) => m.code).toSet(), {'111111', '555555'});
-    expect(roster.removedBy, 'admin1');
+    expect(roster.removedBy?.uid, 'admin1');
     expect(find.text('Sam was removed.'), findsOneWidget);
   });
 
