@@ -1,11 +1,10 @@
-import '../models/enums.dart';
 import '../models/item_component.dart';
 
 /// Result of checking a returned kit against its component list.
 class ReturnOutcome {
   const ReturnOutcome({required this.missing, required this.charged});
 
-  /// Components the student did not confirm at return.
+  /// Components the staff member did not confirm at return.
   final List<String> missing;
 
   /// Missing components that were not reported within 24 hours (FR-13).
@@ -14,30 +13,16 @@ class ReturnOutcome {
   bool get complete => missing.isEmpty;
 }
 
-/// Business rules for borrowing and returning. Pure Dart, no Firebase,
-/// so every rule here is covered by unit tests.
+/// Rules for the device sticker, the damage window and the return checklist
+/// (kept from F3, now used by the staff return screen). Pure Dart.
 class LoanRules {
   LoanRules._();
-
-  /// FR-6: default maximum of active loans per student.
-  static const int maxActiveLoans = 3;
 
   /// FR-13: window for reporting damage that existed at pickup.
   static const Duration damageReportWindow = Duration(hours: 24);
 
-  /// Prefix encoded in printed QR codes, e.g. "LABAI:A-03".
+  /// Prefix encoded in printed device stickers, e.g. "LABAI:A-03".
   static const String qrPrefix = 'LABAI:';
-
-  static Duration loanDuration(ItemCategory category) => switch (category) {
-        ItemCategory.kit => const Duration(hours: 48),
-        ItemCategory.laptop => const Duration(hours: 24),
-        ItemCategory.workstation => const Duration(hours: 24),
-      };
-
-  static DateTime dueDate(ItemCategory category, DateTime borrowedAt) =>
-      borrowedAt.add(loanDuration(category));
-
-  static bool isOverdue(DateTime dueAt, DateTime now) => now.isAfter(dueAt);
 
   /// Accepts "LABAI:A-03", "a-03 " or "A-03" and returns "A-03".
   static String normalizeCode(String raw) {
@@ -46,30 +31,20 @@ class LoanRules {
     return code.trim();
   }
 
-  /// FR-6: returns why a borrow is refused, or null when it is allowed.
-  static String? borrowBlockReason({
-    required ItemStatus status,
-    required bool needsApproval,
-    required int activeLoans,
-  }) {
-    if (status != ItemStatus.available) {
-      return 'הפריט אינו זמין כרגע. הסטטוס שלו: ${status.label}.';
-    }
-    if (needsApproval) {
-      return 'פריט זה דורש אישור צוות. השאלה באישור צוות תתווסף בספרינט הבא, '
-          'בינתיים פנו לאיש הצוות במעבדה.';
-    }
-    if (activeLoans >= maxActiveLoans) {
-      return 'הגעת למספר ההשאלות הפעילות המרבי, $maxActiveLoans. '
-          'יש להחזיר פריט לפני השאלה חדשה.';
+  /// The id in [ids] that [raw] stands for, spelled as stored, or null.
+  /// Case and the `LABAI:` prefix do not matter.
+  static String? matchUnitId(String raw, Iterable<String> ids) {
+    final code = normalizeCode(raw);
+    for (final id in ids) {
+      if (id.toUpperCase() == code) return id;
     }
     return null;
   }
 
   /// FR-13: a damage report is accepted only within 24 hours of pickup.
-  static bool canReportDamage(DateTime borrowedAt, DateTime now) =>
-      !now.isBefore(borrowedAt) &&
-      now.isBefore(borrowedAt.add(damageReportWindow));
+  static bool canReportDamage(DateTime handedOverAt, DateTime now) =>
+      !now.isBefore(handedOverAt) &&
+      now.isBefore(handedOverAt.add(damageReportWindow));
 
   /// Compares the confirmed components with the expected list.
   /// Components reported as pre-existing damage are not charged.

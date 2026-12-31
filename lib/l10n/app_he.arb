@@ -1,0 +1,656 @@
+{
+  "@@locale": "he",
+  "close": "סגירה",
+  "cancel": "ביטול",
+  "continueAction": "המשך",
+  "tryAgain": "נסו שוב",
+  "back": "חזרה",
+  "clearSearch": "ניקוי חיפוש",
+  "errPermission": "אין הרשאה לפעולה הזו. בדקו את כללי האבטחה של Firestore.",
+  "errNetwork": "אין חיבור לשרת. בדקו את החיבור לאינטרנט ונסו שוב.",
+  "errGeneric": "משהו השתבש. נסו שוב בעוד רגע.",
+  "errItemNotFound": "הפריט לא נמצא במערכת.",
+  "errItemOnLoan": "הפריט מושאל כרגע.",
+  "errLoanNotFound": "ההשאלה לא נמצאה.",
+  "errLoanReturned": "ההשאלה הזו כבר הוחזרה.",
+  "errReportWindowClosed": "חלון הדיווח של 24 שעות נסגר. יש לפנות לאיש הצוות במעבדה.",
+  "errAlreadyReported": "כבר נשלח דיווח על רכיב זה בהשאלה הנוכחית.",
+  "errNotAvailable": "הפריט אינו זמין כרגע. הסטטוס שלו: {status}.",
+  "errNeedsApproval": "פריט זה דורש אישור צוות. השאלה באישור צוות תתווסף בספרינט הבא, בינתיים פנו לאיש הצוות במעבדה.",
+  "errMaxLoans": "הגעת למספר ההשאלות הפעילות המרבי, {max}. יש להחזיר פריט לפני השאלה חדשה.",
+  "statusAvailable": "זמין",
+  "statusBorrowed": "מושאל",
+  "statusInReview": "בבדיקה",
+  "statusBroken": "לא תקין",
+  "loanActive": "פעילה",
+  "loanInReview": "בבדיקת צוות",
+  "loanReturned": "הוחזרה",
+  "loanReserved": "שמורה",
+  "catalogEmpty": "הקטלוג ריק. בגרסאות פיתוח הוא מתמלא בציוד לדוגמה בהרצה הראשונה.",
+  "greetingMorning": "בוקר טוב",
+  "greetingAfternoon": "צהריים טובים",
+  "greetingEvening": "ערב טוב",
+  "hiUser": "היי, {name}",
+  "searchHintLoading": "חיפוש ציוד: מחשבים, Pi, חיישנים…",
+  "searchHint": "חיפוש בין {count} פריטים: מחשבים, Pi, חיישנים…",
+  "noNotifications": "אין התראות חדשות.",
+  "notifications": "התראות",
+  "categoriesTitle": "קטגוריות",
+  "laptopsAvailable": "מחשבים ניידים זמינים",
+  "seeAll": "הצגת כל {models}",
+  "kitsBoards": "ערכות ולוחות",
+  "statAvailableNow": "זמין עכשיו",
+  "statLabBranches": "סניפי מעבדה",
+  "statYourLoans": "ההשאלות שלך",
+  "modelsCount": "{count, plural, =1{דגם אחד} =2{שני דגמים} other{{count} דגמים}}",
+  "unitsCount": "{count, plural, =1{יחידה אחת} =2{שתי יחידות} other{{count} יחידות}}",
+  "daysCount": "{count, plural, =1{יום אחד} =2{יומיים} other{{count} ימים}}",
+  "hoursCount": "{count, plural, =1{שעה אחת} =2{שעתיים} other{{count} שעות}}",
+  "minutesCount": "{count, plural, =1{דקה אחת} =2{שתי דקות} other{{count} דקות}}",
+  "freeNowCount": "{count} זמינים עכשיו",
+  "catalogTitle": "קטלוג",
+  "loadingTitle": "טוען…",
+  "searchByHint": "חיפוש לפי שם, מפרט או תגית",
+  "filterAll": "הכל",
+  "filterFreeNow": "זמין עכשיו",
+  "filterMacos": "macOS",
+  "filterWindows": "Windows",
+  "filterLinux": "Linux",
+  "noMatches": "אין דגמים התואמים לחיפוש או למסננים.",
+  "clearFilters": "ניקוי מסננים",
+  "freeOf": "{free} מתוך {total} זמינים",
+  "ofTotalFree": "מתוך {total} זמינים",
+  "chooseConfig": "בחירת תצורה",
+  "pickupTitle": "איפה לאסוף",
+  "branchFree": "{count} זמינים",
+  "noUnitsConfig": "אין עדיין יחידות מהתצורה הזו.",
+  "inTheBox": "בתוך הקופסה · נבדק על ידי AI בהחזרה",
+  "similarModels": "דגמים דומים",
+  "loanPeriod": "משך ההשאלה: {duration}",
+  "scanToBorrow": "סריקת QR להשאלה",
+  "scanQr": "סריקת קוד QR",
+  "modelNotFound": "הדגם לא נמצא.",
+  "defaultConfigName": "רגיל",
+  "navHome": "בית",
+  "navCatalog": "קטלוג",
+  "navMyLoans": "ההשאלות שלי",
+  "navProfile": "פרופיל",
+  "statActive": "פעילות",
+  "statReadyPickup": "מוכנות לאיסוף",
+  "statReturnedOnTime": "הוחזרו בזמן",
+  "activeLoansHeading": "השאלות פעילות ({count})",
+  "reservedHeading": "שמורות ({count})",
+  "historyHeading": "היסטוריה ({count})",
+  "noActiveLoans": "אין השאלות פעילות.",
+  "noLoansYet": "עדיין אין השאלות. אפשר להתחיל מהקטלוג או מסריקת קוד.",
+  "overdue": "באיחור",
+  "dueToday": "להחזרה היום",
+  "timeLeft": "נותרו {duration}",
+  "inTime": "בעוד {duration}",
+  "overdueBy": "באיחור של {duration}",
+  "returnBy": "החזרה עד {date}, {remaining}",
+  "startAiReturn": "התחלת בדיקת החזרה עם AI",
+  "returnItem": "החזרת פריט",
+  "reportDamageAction": "דיווח על נזק קיים",
+  "reportWindowClosedNote": "חלון הדיווח על נזק קיים, 24 שעות, נסגר.",
+  "pickUpAt": "איסוף ב-{branch}",
+  "heldUntil": "שמורה עד {date}",
+  "borrowedOn": "הושאל {date}",
+  "returnedOn": "הוחזר {date}",
+  "missingList": "חסר: {list}",
+  "codeLabel": "קוד {code}",
+  "studentNo": "מס׳ סטודנט {no}",
+  "yourActivity": "הפעילות שלך",
+  "returnedStat": "הוחזרו",
+  "languageRow": "שפה",
+  "chooseLanguage": "בחרו שפה",
+  "aiReturnTitle": "בדיקת החזרה עם AI",
+  "borrowedDue": "הושאל {borrowed} · להחזרה עד {due}",
+  "overdueNote": "באיחור",
+  "manualCheckBadge": "בדיקה ידנית · זיהוי מתמונה בקרוב",
+  "scoreAllSet": "הכול מוכן",
+  "scoreAlmost": "כמעט שם",
+  "scoreMissing": "חסרים פריטים",
+  "tickEach": "סמנו כל רכיב שאתם מחזירים.",
+  "allConfirmed": "כל הרכיבים אושרו.",
+  "boxOk": "תקין",
+  "boxNeedsCheck": "דורש בדיקה",
+  "boxMissing": "חסר",
+  "tapToChange": "{name}, {state}. הקישו לשינוי.",
+  "graceInfo": "כל נזק שדווח כנזק קיים בתוך חלון 24 השעות לא ייזקף לחובתך.",
+  "resetChecks": "איפוס סימונים",
+  "confirmReturn": "אישור החזרה",
+  "reportAndReturn": "דיווח והחזרה",
+  "returnComplete": "ההחזרה הושלמה",
+  "sentToReview": "ההחזרה הועברה לבדיקת צוות",
+  "returnCompleteBody": "כל הרכיבים אושרו. ההשאלה נסגרה והפריט זמין שוב.",
+  "notConfirmed": "רכיבים שלא אושרו: {list}.",
+  "allReportedNote": "כולם דווחו מראש כנזק קיים, ולא ייזקפו לחובתך.",
+  "staffWillDecide": "איש צוות יבדוק את הפריט ויחליט.",
+  "confirmLoanTitle": "אישור השאלה",
+  "returnByLabel": "מועד ההחזרה: {date}",
+  "checkIncludes": "לפני האישור, ודאו שהפריט כולל את הרכיבים:",
+  "loanRecorded": "ההשאלה נרשמה",
+  "loanRecordedBody": "{name}, קוד {code}.\nהחזרה עד {due}.\nמצאתם רכיב חסר או פגום? אפשר לדווח עליו במסך ההשאלות שלי, עד 24 שעות מעכשיו.",
+  "canReportUntil": "אפשר לדווח עד {date}.",
+  "componentLabel": "רכיב",
+  "chooseComponent": "יש לבחור רכיב",
+  "whatFound": "מה מצאתם?",
+  "whatFoundHint": "לדוגמה: חסר חיישן אחד, הכבל קרוע",
+  "describeProblem": "יש לתאר את הבעיה, לפחות 5 תווים",
+  "sendReport": "שליחת דיווח",
+  "reportSaved": "הדיווח נשמר. הרכיב לא ייזקף לחובתך בהחזרה.",
+  "itemNotFound": "הפריט לא נמצא.",
+  "scanCodeTitle": "סריקת קוד",
+  "enterCodeTitle": "הקלדת קוד פריט",
+  "itemCodeLabel": "קוד הפריט",
+  "itemCodeHint": "לדוגמה A-03",
+  "pointCamera": "כוונו את המצלמה לקוד שעל הפריט",
+  "enterManually": "הקלדת קוד ידנית",
+  "codeNotRecognised": "הקוד {code} לא מזוהה במערכת.",
+  "fillDetails": "לפני ההשאלה הראשונה, מלאו את הפרטים שלכם.",
+  "fullName": "שם מלא",
+  "enterFullName": "יש להזין שם מלא",
+  "studentNumber": "מספר סטודנט",
+  "studentNoInvalid": "מספר סטודנט הוא 6 עד 9 ספרות",
+  "saveContinue": "שמירה והמשך",
+  "moreActivity": "השאלות פעילות",
+  "pricePerDayDeposit": "{daily} ליום · פיקדון {deposit}",
+  "errNoPrice": "המחיר של המכשיר עדיין לא נקבע. פנו לצוות המעבדה.",
+  "reserveAction": "הזמנה",
+  "overdueBlocksNote": "יש לכם השאלה באיחור. החזירו אותה במשרד; לא ניתן להזמין ציוד חדש עד אז.",
+  "unitCodeLabel": "יחידה {code}",
+  "overdueDaysNote": "באיחור של {days} ימים · היה אמור לחזור ב-{date}",
+  "returnAtOfficeBy": "החזירו למשרד עד {date}",
+  "bookingRange": "{start} – {end} · {days} ימים",
+  "tapToShowQr": "הקישו להצגת קוד ה-QR",
+  "lateDaysNote": "{days} ימי איחור",
+  "depositRefundedNote": "פיקדון שהוחזר: {amount}",
+  "cancelBookingTitle": "לבטל את ההזמנה?",
+  "cancelBookingBody": "הימים יתפנו לסטודנטים אחרים.",
+  "keepBooking": "להשאיר",
+  "cancelBookingAction": "ביטול הזמנה",
+  "bookingCancelled": "ההזמנה בוטלה.",
+  "bookingConfirmedTitle": "ההזמנה אושרה",
+  "bookingTitle": "הזמנה",
+  "errReservationNotFound": "ההזמנה לא נמצאה.",
+  "showQrAtOffice": "הציגו את קוד ה-QR במשרד המעבדה לקבלת המכשיר.",
+  "bookingExpiredNote": "ההזמנה פגה: לא נאספה לפני המועד האחרון. הימים התפנו.",
+  "bookingCancelledNote": "ההזמנה בוטלה.",
+  "bookingActiveNote": "המכשיר נמסר לכם. החזירו אותו למשרד עד תאריך ההחזרה.",
+  "bookingReturnedNote": "המכשיר הוחזר. תודה!",
+  "pickupDayTitle": "יום האיסוף",
+  "returnDateLabel": "תאריך החזרה",
+  "durationTitle": "משך",
+  "pickupDeadlineNote": "יש לאסוף עד {hour}:00 באותו יום, אחרת ההזמנה פגה.",
+  "paymentTitle": "תשלום",
+  "payAtOfficeNote": "יש לשלם {amount} במשרד לפני המסירה.",
+  "reserveTitle": "הזמנת מכשיר",
+  "fewerDays": "יום פחות",
+  "moreDays": "יום נוסף",
+  "pickReturnDate": "בחירת תאריך החזרה",
+  "bookingSummaryDates": "מ-{start} עד {end}",
+  "unitsFreeOnDays": "{free} מתוך {total} יחידות פנויות בימים אלה",
+  "noUnitFreeOnDays": "אין יחידה פנויה בימים אלה",
+  "tryOtherDays": "נסו יום איסוף אחר או פחות ימים.",
+  "payCash": "מזומן",
+  "payVisa": "ויזה",
+  "installmentsLabel": "תשלומים",
+  "installmentsCount": "{n} תשלומים",
+  "installmentsRule": "עד {max} (אחד לכל 30 ימי השכרה).",
+  "priceRent": "שכירות ({daily} × {days} ימים)",
+  "priceDeposit": "פיקדון (מוחזר)",
+  "priceDueAtHandover": "לתשלום במשרד",
+  "priceLaterInstallments": "תשלומים נוספים ({count})",
+  "cashExplain": "מזומן: כל השכירות והפיקדון במשרד לפני המסירה.",
+  "visaExplain": "ויזה ב-{count} תשלומים: התשלום הראשון והפיקדון לפני המסירה; הצוות מתעד את השאר. האפליקציה אינה שומרת פרטי כרטיס.",
+  "confirmBooking": "אישור הזמנה",
+  "noCardNote": "לא מבוצע תשלום באפליקציה. משלמים במשרד המעבדה.",
+  "rentLabel": "שכירות",
+  "installmentNumber": "תשלום {number} מתוך {total}",
+  "depositRefunded": "פיקדון שהוחזר",
+  "statusCancelled": "בוטלה",
+  "statusExpired": "פגה",
+  "refundToStudent": "החזר לסטודנט: {amount}",
+  "extraOwedNote": "הפיקדון לא מכסה הכול: נותר חוב של {amount}.",
+  "returnDueSummary": "מועד ההחזרה {date}",
+  "settlementTitle": "סגירת פיקדון",
+  "damageChargeLabel": "חיוב נזק",
+  "staffNoteLabel": "הערת צוות (אופציונלי)",
+  "lateFeeLabel": "ימי איחור: {days} × {daily}",
+  "unpaidRentNote": "נותרו תשלומי שכירות שלא שולמו: {amount}. יש לגבות לפני הסגירה.",
+  "errNotReserved": "ההזמנה לא ממתינה לאיסוף (כבר טופלה).",
+  "errNotActive": "ההזמנה אינה השאלה פעילה.",
+  "errExpired": "ההזמנה פגה כי לא נאספה עד 21:00 ביום הראשון.",
+  "errNoUnitFree": "אין יחידה פנויה בימים אלה. בחרו ימים אחרים.",
+  "errMaxOpen": "יש לכם כבר {max} הזמנות או השאלות פתוחות. סיימו אחת לפני הזמנה נוספת.",
+  "errHasOverdue": "יש לכם השאלה באיחור. החזירו אותה לפני הזמנה חדשה.",
+  "errStartInPast": "יום האיסוף לא יכול להיות בעבר.",
+  "errStartTooFar": "אפשר להזמין עד {days} ימים מראש.",
+  "errNoDays": "בחרו לפחות יום אחד.",
+  "errBadInstallments": "יותר מדי תשלומים לאורך השכירות הזה.",
+  "errPaymentNotRecorded": "יש לתעד את התשלום קודם ואז למסור את המכשיר.",
+  "errWrongModel": "המכשיר מדגם אחר מזה שהוזמן. יש למסור יחידה מהדגם שהוזמן.",
+  "errUnitBusy": "היחידה הזו מוזמנת לאחר בימים אלה.",
+  "errUnitUnavailable": "היחידה מושאלת או בתחזוקה ואי אפשר למסור אותה.",
+  "errCannotCancel": "כבר אי אפשר לבטל את ההזמנה.",
+  "paymentRecorded": "התשלום תועד.",
+  "scanDeviceTitle": "סריקת המכשיר",
+  "scanDeviceHint": "סרקו את המדבקה של המכשיר שנמסר (שמור: {code}).",
+  "handoverDone": "נמסר",
+  "handoverDoneSwapped": "הסטודנט קיבל את היחידה {code} במקום השמורה. ההזמנה עודכנה.",
+  "handoverDoneBody": "היחידה {code} מושאלת כעת לסטודנט.",
+  "handoverTitle": "מסירת מכשיר",
+  "studentLabel": "סטודנט",
+  "reservedUnitLabel": "היחידה השמורה",
+  "step1Payment": "1. תשלום",
+  "step2Device": "2. מכשיר",
+  "step2Explain": "סרקו את מדבקת המכשיר. חייב להיות היחידה השמורה או יחידה פנויה מאותו דגם.",
+  "recordPaymentButton": "תיעוד קבלת תשלום ({amount})",
+  "scanDeviceButton": "סריקת המכשיר ומסירה",
+  "scanReservationQr": "סריקת QR",
+  "tabPickups": "איסופים ({count})",
+  "tabActive": "פעילות ({count})",
+  "tabOverdue": "באיחור ({count})",
+  "noPickups": "אין הזמנות הממתינות לאיסוף.",
+  "noOverdue": "אין השאלות באיחור.",
+  "pickupToday": "איסוף היום",
+  "paymentPending": "התשלום טרם תועד: {amount} לתשלום",
+  "recordInstallment": "תיעוד תשלום {number} ({amount})",
+  "notifPickupTitle": "היום אוספים את המכשיר",
+  "notifReturnTomorrowTitle": "ההחזרה מחר",
+  "notifReturnTodayTitle": "היום מחזירים את המכשיר",
+  "notifPickupBody": "{name}: יש לאסוף ממשרד המעבדה עד {hour}:00, אחרת ההזמנה פגה.",
+  "notifReturnTomorrowBody": "{name} אמור לחזור מחר.",
+  "notifReturnTodayBody": "{name} אמור לחזור היום. ימי איחור מחויבים.",
+  "notifChannelName": "תזכורות להזמנות",
+  "whoAreYou": "מי אתם?",
+  "iAmStudent": "סטודנט",
+  "iAmStudentHint": "השאלת ציוד מעבדה",
+  "iAmStaff": "עובד",
+  "iAmStaffHint": "כניסה עם קוד מהמנהל",
+  "staffLoginTitle": "כניסת צוות",
+  "staffLoginHint": "הזינו שם מלא וקוד כניסה בן 6 ספרות.",
+  "staffCodeLabel": "קוד כניסה (6 ספרות)",
+  "staffCodeWrong": "קוד הכניסה שגוי.",
+  "staffLoginAction": "כניסה",
+  "logoutAction": "התנתקות",
+  "logoutTitle": "להתנתק?",
+  "logoutBody": "תחזרו למסך בחירת השפה ותצטרכו להיכנס מחדש.",
+  "navAdmin": "ניהול",
+  "addStaffTitle": "הוספת איש צוות",
+  "addStaffAction": "הוספת איש צוות",
+  "roleStaff": "צוות",
+  "roleAdmin": "מנהל",
+  "memberActive": "פעיל",
+  "memberDisabled": "מושבת",
+  "addedOn": "נוסף {date}",
+  "newCodeAction": "קוד חדש",
+  "newCodeTitle": "ליצור קוד חדש?",
+  "newCodeBody": "הקוד הישן של {name} יפסיק לעבוד מיד ויווצר קוד חדש.",
+  "codeForTitle": "הקוד של {name}",
+  "codeShownOnce": "הקוד מוצג פעם אחת בלבד. העתיקו ומסרו אותו לאדם.",
+  "copyCode": "העתקה",
+  "codeCopied": "הקוד הועתק.",
+  "cannotDisableSelf": "אי אפשר להשבית את עצמכם.",
+  "noStaffYet": "אין אנשי צוות עדיין.",
+  "you": "אתם",
+  "reserveStudentsOnly": "ההזמנה זמינה לסטודנטים בלבד",
+  "iAmAdmin": "מנהל",
+  "iAmAdminHint": "ניהול צוות וקודים",
+  "adminLoginTitle": "כניסת מנהל",
+  "adminLoginHint": "הזינו שם מלא וקוד מנהל בן 6 ספרות.",
+  "adminCodeNotAdmin": "הקוד הזה אינו של מנהל.",
+  "staffCodeUseAdmin": "הקוד אינו תקף לעובד. אם אתם מנהלים, השתמשו באפשרות מנהל.",
+  "shiftCardTitle": "משמרת עבודה",
+  "startShift": "תחילת משמרת",
+  "endShift": "סיום משמרת",
+  "shiftNone": "אין משמרת פתוחה.",
+  "shiftStarted": "המשמרת התחילה.",
+  "shiftEnded": "המשמרת הסתיימה.",
+  "endShiftTitle": "לסיים את המשמרת?",
+  "endShiftBody": "זמן הסיום יירשם עכשיו ולא תוכלו לשנות אותו.",
+  "hoursThisMonth": "שעות החודש: {hours}",
+  "noShiftsThisMonth": "אין עדיין משמרות החודש.",
+  "shiftInProgress": "פעילה",
+  "shiftCorrectedBy": "תוקנה על ידי {name}",
+  "hourlyWageLabel": "שכר לשעה (₪)",
+  "hourlyWageInvalid": "הזינו שכר בין 0 ל-1000.",
+  "hourlyWageValue": "{amount} ₪ לשעה",
+  "hourlyWageNotSet": "שכר לשעה לא הוגדר",
+  "editWageAction": "שכר לשעה",
+  "wageSaved": "השכר נשמר.",
+  "saveAction": "שמירה",
+  "hoursAndPayroll": "שעות ושכר",
+  "previousMonth": "החודש הקודם",
+  "nextMonth": "החודש הבא",
+  "colEmployee": "עובד",
+  "colShifts": "משמרות",
+  "colHours": "שעות",
+  "colWage": "שכר לשעה",
+  "colSalary": "שכר",
+  "payrollTotal": "סך הכול",
+  "noShiftsInMonth": "אין משמרות בחודש הזה.",
+  "openShiftsNote": "{count} משמרות פתוחות לא נספרות עד שיסגרו.",
+  "closeShiftAction": "סגירת משמרת",
+  "editShiftTimes": "תיקון זמנים",
+  "shiftStartLabel": "התחלה",
+  "shiftEndLabel": "סיום",
+  "shiftEndBeforeStart": "הסיום חייב להיות אחרי ההתחלה ולא בעתיד.",
+  "shiftCorrected": "המשמרת עודכנה.",
+  "shiftHours": "{hm} ש׳",
+  "welcomeTo": "ברוכים הבאים ל-{appName}",
+  "aboutApp": "{appName} · המכללה האקדמית כנרת. משאילים בסריקת QR ומחזירים עם בדיקת תמונה.",
+  "navMyShift": "המשמרת שלי",
+  "takeBreak": "הפסקה",
+  "resumeShift": "חזרה לעבודה",
+  "statusWorking": "בעבודה",
+  "statusOnBreak": "בהפסקה",
+  "breakStarted": "ההפסקה התחילה.",
+  "breakEnded": "חזרת לעבודה.",
+  "breakDuration": "הפסקה: {hm}",
+  "shiftsCount": "מספר משמרות: {count}",
+  "workTasks": "משימות עבודה",
+  "myShiftsThisMonth": "המשמרות שלי החודש",
+  "pickupsAndReturns": "איסופים והחזרות",
+  "removeStaffAction": "הסרת עובד",
+  "removeStaffTitle": "להסיר את העובד?",
+  "removeStaffBody": "האם להסיר את {name}? לא יוכל להיכנס יותר.",
+  "staffRemoved": "{name} הוסר.",
+  "accessLostTitle": "הגישה בוטלה",
+  "accessLostBody": "הגישה שלך הוסרה או הושבתה על ידי המנהל. תתבצע יציאה מהחשבון.",
+  "cartTitle": "סל הזמנות",
+  "cartTooltip": "סל הזמנות, {count} מכשירים",
+  "@cartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAddAction": "הוסף לסל",
+  "cartAdded": "נוסף לסל",
+  "cartFullNote": "הסל מכיל עד {max} מכשירים.",
+  "@cartFullNote": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmptyTitle": "הסל שלך ריק",
+  "cartEmptyHint": "פתחו דף מכשיר ולחצו \"הוסף לסל\" כדי להזמין כמה מכשירים בבת אחת.",
+  "cartSameDatesNote": "יום איסוף אחד ומשך אחד לכל המכשירים.",
+  "cartDevicesHeading": "מכשירים ({count})",
+  "@cartDevicesHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAvailable": "זמין בתאריכים אלה",
+  "cartUnavailable": "לא זמין בתאריכים אלה",
+  "cartRemoveTooltip": "הסר מהסל",
+  "cartDeviceCost": "שכירות {rent} · פיקדון {deposit}",
+  "@cartDeviceCost": {
+    "placeholders": {
+      "rent": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "cartNoPrice": "אין עדיין מחיר למכשיר זה; הסירו אותו כדי להמשיך.",
+  "cartTotalRent": "סך השכירות",
+  "cartTotalDeposit": "סך הפיקדון (20%)",
+  "cartGrandTotal": "סך הכל",
+  "cartConfirmAction": "אישור הזמנת {count} מכשירים",
+  "@cartConfirmAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartBlockedUnavailable": "הסירו את המכשיר באדום או שנו תאריכים כדי להמשיך.",
+  "cartBlockedLimit": "יש לך {open} הזמנות פתוחות. עם {items} מכשירים בסל תעברו את המגבלה של {max}. הסירו מכשירים או סיימו הזמנה קודם.",
+  "@cartBlockedLimit": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBookingTitle": "הזמנה קבוצתית",
+  "groupBookingConfirmed": "ההזמנה אושרה",
+  "groupDevicesCount": "{count} מכשירים",
+  "@groupDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBadge": "הזמנה קבוצתית · {count} מכשירים",
+  "@groupBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupQrNote": "קוד QR אחד לכל המכשירים. הציגו אותו במשרד.",
+  "groupTotalLabel": "סך כל המכשירים",
+  "groupPaymentsHeading": "תשלום לכל המכשירים",
+  "groupHandoverTitle": "מסירה קבוצתית",
+  "groupNotFound": "לא נמצאו הזמנות לקוד הקבוצה הזה.",
+  "groupRecordPayment": "רישום תשלום לכל המכשירים ({amount})",
+  "@groupRecordPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupScanStep": "סרקו את המדבקה של כל מכשיר",
+  "groupScanStepExplain": "סרקו מכשיר אחד בכל פעם. כשכולם נסרקו, מסרו את כולם יחד.",
+  "groupScanDevice": "סרוק",
+  "groupScannedUnit": "נסרק: {unit}",
+  "@groupScannedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "groupHandOverAll": "מסירת כל {count} המכשירים",
+  "@groupHandOverAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHandoverDone": "כל המכשירים נמסרו",
+  "groupHandoverDoneBody": "{count} מכשירים נמסרו יחד.",
+  "@groupHandoverDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errTooManyInGroup": "הסל מכיל בין מכשיר אחד ל-3 מכשירים.",
+  "errDuplicateUnit": "אותו מכשיר נסרק פעמיים. סרקו כל מכשיר פעם אחת.",
+  "groupReturnTitle": "החזרה קבוצתית",
+  "groupReturnHint": "קבלו כל מכשיר בנפרד: לחצו על מכשיר.",
+  "favTooltipAdd": "הוסף למועדפים",
+  "favTooltipRemove": "הסר מהמועדפים",
+  "favoritesTitle": "מועדפים",
+  "favoritesEmpty": "אין עדיין מועדפים",
+  "favoritesEmptyHint": "לחצו על הלב במכשיר כדי לשמור אותו כאן.",
+  "favoritesCount": "{count} מתוך {max} מועדפים",
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableNow": "{free} מתוך {total} זמינים כעת",
+  "@favAvailableNow": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "favNotifySwitch": "עדכנו אותי כשיהיה זמין",
+  "favNotifyNote": "נשלח לך התראה כשיהיה זמין.",
+  "favLimitReached": "אפשר לשמור עד {max} מועדפים. הסירו אחד קודם.",
+  "@favLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableBanner": "{model} זמין כעת",
+  "@favAvailableBanner": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAvailableTitle": "זמין כעת",
+  "notifAvailableBody": "{model} זמין כעת. לחצו כדי לפתוח.",
+  "@notifAvailableBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPermTitle": "ההתראות כבויות",
+  "notifPermBody": "כדי לקבל התראה כשמכשיר מתפנה, אפשרו התראות לאפליקציה בהגדרות הטלפון. גם בלי זה יופיע סרגל במסך הבית כשתפתחו את האפליקציה.",
+  "notifOpenSettings": "פתיחת הגדרות",
+  "chatWithStaff": "צ'אט עם הצוות",
+  "chatEmpty": "אין עדיין הודעות.",
+  "chatHint": "כתבו הודעה…",
+  "chatCounter": "{count}/{max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSend": "שליחה",
+  "chatAttachBooking": "צירוף הזמנה",
+  "chatAttachedBooking": "הזמנה מצורפת",
+  "chatRemoveAttachment": "הסרת הצירוף",
+  "chatPickBooking": "בחרו הזמנה",
+  "chatNoBookings": "אין לכם הזמנות עדיין.",
+  "chatBookingChip": "הזמנה: {model} · {range}",
+  "@chatBookingChip": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBookingLoading": "הזמנה…",
+  "chatEmptyError": "כתבו הודעה קודם.",
+  "chatTooLong": "הודעה יכולה להכיל עד {max} תווים.",
+  "@chatTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTooltip": "צ'אט עם הצוות, {count} שלא נקראו",
+  "@chatTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxTitle": "תיבת הודעות",
+  "chatInboxUnread": "{count} שלא נקראו",
+  "@chatInboxUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxEmpty": "אין כאן שיחות.",
+  "chatFilterOpen": "פתוחות ({count})",
+  "@chatFilterOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFilterResolved": "טופלו ({count})",
+  "@chatFilterResolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMarkResolved": "טופל",
+  "chatReopen": "פתיחה מחדש",
+  "chatResolvedNote": "סומנה כמטופלת. הודעה חדשה מהסטודנט תפתח אותה מחדש.",
+  "chatStudentInfo": "סטודנט: {name}",
+  "@chatStudentInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBookings": "{count} הזמנות פתוחות",
+  "@chatOpenBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotifTitleStaff": "הודעה חדשה מ-{name}",
+  "@chatNotifTitleStaff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotifTitleStudent": "תגובה חדשה מהצוות"
+}

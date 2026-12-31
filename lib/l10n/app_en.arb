@@ -1,0 +1,1273 @@
+{
+  "@@locale": "en",
+  "close": "Close",
+  "cancel": "Cancel",
+  "continueAction": "Continue",
+  "tryAgain": "Try again",
+  "back": "Back",
+  "clearSearch": "Clear search",
+  "errPermission": "Permission denied. Check the Firestore security rules.",
+  "errNetwork": "No connection to the server. Check your internet and try again.",
+  "errGeneric": "Something went wrong. Please try again in a moment.",
+  "errItemNotFound": "This item was not found in the system.",
+  "errItemOnLoan": "This item is on loan right now.",
+  "errLoanNotFound": "Loan not found.",
+  "errLoanReturned": "This loan was already returned.",
+  "errReportWindowClosed": "The 24-hour reporting window has closed. Please contact the lab staff.",
+  "errAlreadyReported": "A report for this component was already sent for this loan.",
+  "errNotAvailable": "This item is not available right now. Its status: {status}.",
+  "@errNotAvailable": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "errNeedsApproval": "This item needs staff approval. Borrowing with approval arrives in the next sprint, for now please ask the lab staff.",
+  "errMaxLoans": "You reached the maximum of {max} active loans. Return an item before borrowing a new one.",
+  "@errMaxLoans": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "statusAvailable": "Available",
+  "statusBorrowed": "Borrowed",
+  "statusInReview": "In review",
+  "statusBroken": "Broken",
+  "loanActive": "Active",
+  "loanInReview": "In staff review",
+  "loanReturned": "Returned",
+  "loanReserved": "Reserved",
+  "catalogEmpty": "The catalog is empty. Debug builds fill it with sample equipment on the first run.",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "hiUser": "Hi, {name}",
+  "@hiUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHintLoading": "Search items: laptops, Pi, sensors…",
+  "searchHint": "Search {count} items: laptops, Pi, sensors…",
+  "@searchHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noNotifications": "No new notifications.",
+  "notifications": "Notifications",
+  "categoriesTitle": "Categories",
+  "laptopsAvailable": "Laptops available",
+  "seeAll": "See all {models}",
+  "@seeAll": {
+    "placeholders": {
+      "models": {
+        "type": "String"
+      }
+    }
+  },
+  "kitsBoards": "Kits & boards",
+  "statAvailableNow": "Available now",
+  "statLabBranches": "Lab branches",
+  "statYourLoans": "Your loans",
+  "modelsCount": "{count, plural, =1{1 model} other{{count} models}}",
+  "@modelsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitsCount": "{count, plural, =1{1 unit} other{{count} units}}",
+  "@unitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursCount": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@hoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesCount": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@minutesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "freeNowCount": "{count} free now",
+  "@freeNowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogTitle": "Catalog",
+  "loadingTitle": "Loading…",
+  "searchByHint": "Search by name, spec or tag",
+  "filterAll": "All",
+  "filterFreeNow": "Free now",
+  "filterMacos": "macOS",
+  "filterWindows": "Windows",
+  "filterLinux": "Linux",
+  "noMatches": "No models match your search or filters.",
+  "clearFilters": "Clear filters",
+  "freeOf": "{free} of {total} free",
+  "@freeOf": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ofTotalFree": "of {total} free",
+  "@ofTotalFree": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseConfig": "Choose configuration",
+  "pickupTitle": "Where to pick it up",
+  "branchFree": "{count} free",
+  "@branchFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noUnitsConfig": "No units of this configuration yet.",
+  "inTheBox": "In the box · checked by AI on return",
+  "similarModels": "Similar models",
+  "loanPeriod": "Loan period {duration}",
+  "@loanPeriod": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "scanToBorrow": "Scan QR to borrow",
+  "scanQr": "Scan QR code",
+  "modelNotFound": "Model not found.",
+  "defaultConfigName": "Standard",
+  "navHome": "Home",
+  "navCatalog": "Catalog",
+  "navMyLoans": "My loans",
+  "navProfile": "Profile",
+  "statActive": "Active",
+  "statReadyPickup": "Ready to pick up",
+  "statReturnedOnTime": "Returned on time",
+  "activeLoansHeading": "Active loans ({count})",
+  "@activeLoansHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reservedHeading": "Reserved ({count})",
+  "@reservedHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyHeading": "History ({count})",
+  "@historyHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noActiveLoans": "No active loans.",
+  "noLoansYet": "No loans yet. Start from the catalog or scan an item code.",
+  "overdue": "Overdue",
+  "dueToday": "Due today",
+  "timeLeft": "{duration} left",
+  "@timeLeft": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "inTime": "in {duration}",
+  "@inTime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueBy": "{duration} overdue",
+  "@overdueBy": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "returnBy": "Return by {date}, {remaining}",
+  "@returnBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "startAiReturn": "Start AI return check",
+  "returnItem": "Return item",
+  "reportDamageAction": "Report existing damage",
+  "reportWindowClosedNote": "The 24-hour window for reporting existing damage has closed.",
+  "pickUpAt": "Pick up at {branch}",
+  "@pickUpAt": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "heldUntil": "held until {date}",
+  "@heldUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "borrowedOn": "Borrowed {date}",
+  "@borrowedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "returnedOn": "Returned {date}",
+  "@returnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "missingList": "Missing: {list}",
+  "@missingList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Code {code}",
+  "@codeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "studentNo": "Student no. {no}",
+  "@studentNo": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "yourActivity": "Your activity",
+  "returnedStat": "Returned",
+  "languageRow": "Language",
+  "chooseLanguage": "Choose your language",
+  "aiReturnTitle": "AI return check",
+  "borrowedDue": "Borrowed {borrowed} · due {due}",
+  "@borrowedDue": {
+    "placeholders": {
+      "borrowed": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueNote": "overdue",
+  "manualCheckBadge": "Manual check · photo detection coming soon",
+  "scoreAllSet": "All set",
+  "scoreAlmost": "Almost there",
+  "scoreMissing": "Items missing",
+  "tickEach": "Tick each component you are returning.",
+  "allConfirmed": "Every component is confirmed.",
+  "boxOk": "OK",
+  "boxNeedsCheck": "Needs check",
+  "boxMissing": "Missing",
+  "tapToChange": "{name}, {state}. Tap to change.",
+  "@tapToChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "graceInfo": "Anything you reported as existing damage within the 24-hour window is not charged to you.",
+  "resetChecks": "Reset checks",
+  "confirmReturn": "Confirm return",
+  "reportAndReturn": "Report & return",
+  "returnComplete": "Return complete",
+  "sentToReview": "Sent to staff review",
+  "returnCompleteBody": "All components were confirmed. The loan is closed and the item is available again.",
+  "notConfirmed": "Components not confirmed: {list}.",
+  "@notConfirmed": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "allReportedNote": "All of them were reported as existing damage, so they will not be charged to you.",
+  "staffWillDecide": "A staff member will check the item and decide.",
+  "confirmLoanTitle": "Confirm loan",
+  "returnByLabel": "Return by: {date}",
+  "@returnByLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "checkIncludes": "Before you confirm, check that the item includes:",
+  "loanRecorded": "Loan recorded",
+  "loanRecordedBody": "{name}, code {code}.\nReturn by {due}.\nFound a missing or damaged component? Report it in My loans within 24 hours from now.",
+  "@loanRecordedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "canReportUntil": "You can report until {date}.",
+  "@canReportUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "componentLabel": "Component",
+  "chooseComponent": "Choose a component",
+  "whatFound": "What did you find?",
+  "whatFoundHint": "For example: one sensor is missing, the cable is torn",
+  "describeProblem": "Describe the problem, at least 5 characters",
+  "sendReport": "Send report",
+  "reportSaved": "Report saved. This component will not be charged to you on return.",
+  "itemNotFound": "Item not found.",
+  "scanCodeTitle": "Scan code",
+  "enterCodeTitle": "Enter item code",
+  "itemCodeLabel": "Item code",
+  "itemCodeHint": "For example A-03",
+  "pointCamera": "Point the camera at the code on the item",
+  "enterManually": "Enter code manually",
+  "codeNotRecognised": "The code {code} is not recognised.",
+  "@codeNotRecognised": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fillDetails": "Before your first loan, fill in your details.",
+  "fullName": "Full name",
+  "enterFullName": "Enter your full name",
+  "studentNumber": "Student number",
+  "studentNoInvalid": "A student number has 6 to 9 digits",
+  "saveContinue": "Save and continue",
+  "moreActivity": "Active loans",
+  "pricePerDayDeposit": "{daily} per day · deposit {deposit}",
+  "@pricePerDayDeposit": {
+    "placeholders": {
+      "daily": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "errNoPrice": "The price of this device is not set yet. Please ask the lab staff.",
+  "reserveAction": "Reserve",
+  "overdueBlocksNote": "You have an overdue loan. Return it at the office; you cannot book new items until then.",
+  "unitCodeLabel": "Unit {code}",
+  "@unitCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueDaysNote": "{days} days overdue · was due {date}",
+  "@overdueDaysNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "returnAtOfficeBy": "Return at the office by {date}",
+  "@returnAtOfficeBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingRange": "{start} – {end} · {days} days",
+  "@bookingRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "tapToShowQr": "Tap to show your QR",
+  "lateDaysNote": "{days} late days",
+  "@lateDaysNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "depositRefundedNote": "Deposit refunded: {amount}",
+  "@depositRefundedNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelBookingTitle": "Cancel this booking?",
+  "cancelBookingBody": "The days will be free for other students.",
+  "keepBooking": "Keep it",
+  "cancelBookingAction": "Cancel booking",
+  "bookingCancelled": "Booking cancelled.",
+  "bookingConfirmedTitle": "Booking confirmed",
+  "bookingTitle": "Booking",
+  "errReservationNotFound": "Booking not found.",
+  "showQrAtOffice": "Show this QR at the lab office to pick up the device.",
+  "bookingExpiredNote": "This booking expired: it was not picked up before the deadline. The days are free again.",
+  "bookingCancelledNote": "This booking was cancelled.",
+  "bookingActiveNote": "The device was handed over to you. Return it at the office by the return date.",
+  "bookingReturnedNote": "The device was returned. Thank you!",
+  "pickupDayTitle": "Pickup day",
+  "returnDateLabel": "Return date",
+  "durationTitle": "Duration",
+  "pickupDeadlineNote": "Pick it up by {hour}:00 on that day, or the booking expires.",
+  "@pickupDeadlineNote": {
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentTitle": "Payment",
+  "payAtOfficeNote": "Pay {amount} at the office before the handover.",
+  "@payAtOfficeNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveTitle": "Reserve a device",
+  "fewerDays": "One day less",
+  "moreDays": "One day more",
+  "pickReturnDate": "Pick return date",
+  "bookingSummaryDates": "From {start} to {end}",
+  "@bookingSummaryDates": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsFreeOnDays": "{free} of {total} units free on these days",
+  "@unitsFreeOnDays": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noUnitFreeOnDays": "No unit is free on these days",
+  "tryOtherDays": "Try another pickup day or fewer days.",
+  "payCash": "Cash",
+  "payVisa": "Visa",
+  "installmentsLabel": "Installments",
+  "installmentsCount": "{n} installments",
+  "@installmentsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "installmentsRule": "Up to {max} (one per 30 days of rental).",
+  "@installmentsRule": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "priceRent": "Rent ({daily} × {days} days)",
+  "@priceRent": {
+    "placeholders": {
+      "daily": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "priceDeposit": "Deposit (refundable)",
+  "priceDueAtHandover": "To pay at the office",
+  "priceLaterInstallments": "Later installments ({count})",
+  "@priceLaterInstallments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cashExplain": "Cash: the whole rent plus the deposit at the office before the handover.",
+  "visaExplain": "Visa in {count} installments: the first installment and the deposit before the handover; the staff records the rest. The app never stores card data.",
+  "@visaExplain": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmBooking": "Confirm booking",
+  "noCardNote": "No payment is made in the app. You pay at the lab office.",
+  "rentLabel": "Rent",
+  "installmentNumber": "Installment {number} of {total}",
+  "@installmentNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "depositRefunded": "Deposit refunded",
+  "statusCancelled": "Cancelled",
+  "statusExpired": "Expired",
+  "refundToStudent": "Refund to the student: {amount}",
+  "@refundToStudent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "extraOwedNote": "The deposit does not cover everything: {amount} still owed.",
+  "@extraOwedNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "returnDueSummary": "Due back on {date}",
+  "@returnDueSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementTitle": "Deposit settlement",
+  "damageChargeLabel": "Damage charge",
+  "staffNoteLabel": "Staff note (optional)",
+  "lateFeeLabel": "Late days: {days} × {daily}",
+  "@lateFeeLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "daily": {
+        "type": "String"
+      }
+    }
+  },
+  "unpaidRentNote": "Unpaid rent installments remain: {amount}. Collect them before closing.",
+  "@unpaidRentNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "errNotReserved": "This booking is not waiting for pickup (already handled).",
+  "errNotActive": "This booking is not an active loan.",
+  "errExpired": "This booking expired because it was not picked up before 21:00 on its first day.",
+  "errNoUnitFree": "No unit is free on these days. Choose other days.",
+  "errMaxOpen": "You already have {max} open bookings or loans. Finish one before booking another.",
+  "@errMaxOpen": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "errHasOverdue": "You have an overdue loan. Return it before booking again.",
+  "errStartInPast": "The pickup day cannot be in the past.",
+  "errStartTooFar": "You can book at most {days} days ahead.",
+  "@errStartTooFar": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errNoDays": "Choose at least one day.",
+  "errBadInstallments": "Too many installments for this rental length.",
+  "errPaymentNotRecorded": "Record the payment first, then hand over the device.",
+  "errWrongModel": "This device is a different model than the one booked. Hand over a unit of the booked model.",
+  "errUnitBusy": "This unit is booked by someone else on those days.",
+  "errUnitUnavailable": "This unit is on loan or in maintenance and cannot be handed over.",
+  "errCannotCancel": "This booking can no longer be cancelled.",
+  "paymentRecorded": "Payment recorded.",
+  "scanDeviceTitle": "Scan the device",
+  "scanDeviceHint": "Scan the sticker of the device you hand over (reserved: {code}).",
+  "@scanDeviceHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverDone": "Handed over",
+  "handoverDoneSwapped": "The student received unit {code} instead of the reserved one. The booking was updated.",
+  "@handoverDoneSwapped": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverDoneBody": "Unit {code} is now on loan to the student.",
+  "@handoverDoneBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handoverTitle": "Handover",
+  "studentLabel": "Student",
+  "reservedUnitLabel": "Reserved unit",
+  "step1Payment": "1. Payment",
+  "step2Device": "2. Device",
+  "step2Explain": "Scan the device sticker. It must be the reserved unit or a free unit of the same model.",
+  "recordPaymentButton": "Record payment received ({amount})",
+  "@recordPaymentButton": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "scanDeviceButton": "Scan device and hand over",
+  "scanReservationQr": "Scan QR",
+  "tabPickups": "Pickups ({count})",
+  "@tabPickups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabActive": "Active ({count})",
+  "@tabActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabOverdue": "Overdue ({count})",
+  "@tabOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noPickups": "No bookings waiting for pickup.",
+  "noOverdue": "No overdue loans.",
+  "pickupToday": "Pickup today",
+  "paymentPending": "Payment not recorded yet: {amount} due",
+  "@paymentPending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recordInstallment": "Record installment {number} ({amount})",
+  "@recordInstallment": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPickupTitle": "Pick up your device today",
+  "notifReturnTomorrowTitle": "Return due tomorrow",
+  "notifReturnTodayTitle": "Return your device today",
+  "notifPickupBody": "{name}: pick it up at the lab office by {hour}:00 or the booking expires.",
+  "@notifPickupBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "notifReturnTomorrowBody": "{name} is due back tomorrow.",
+  "@notifReturnTomorrowBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReturnTodayBody": "{name} is due back today. Late days are charged.",
+  "@notifReturnTodayBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChannelName": "Booking reminders",
+  "whoAreYou": "Who are you?",
+  "iAmStudent": "Student",
+  "iAmStudentHint": "Borrow lab equipment",
+  "iAmStaff": "Staff",
+  "iAmStaffHint": "Sign in with the code from the admin",
+  "staffLoginTitle": "Staff sign-in",
+  "staffLoginHint": "Enter your full name and your 6-digit code.",
+  "staffCodeLabel": "Login code (6 digits)",
+  "staffCodeWrong": "The login code is not correct.",
+  "staffLoginAction": "Sign in",
+  "logoutAction": "Sign out",
+  "logoutTitle": "Sign out?",
+  "logoutBody": "You will return to the language screen and sign in again.",
+  "navAdmin": "Admin",
+  "addStaffTitle": "Add a staff member",
+  "addStaffAction": "Add staff",
+  "roleStaff": "Staff",
+  "roleAdmin": "Admin",
+  "memberActive": "Active",
+  "memberDisabled": "Disabled",
+  "addedOn": "Added {date}",
+  "@addedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "newCodeAction": "New code",
+  "newCodeTitle": "Generate a new code?",
+  "newCodeBody": "The old code of {name} stops working at once and a new one is created.",
+  "@newCodeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codeForTitle": "Code for {name}",
+  "@codeForTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codeShownOnce": "This code is shown only once. Copy it and give it to the person.",
+  "copyCode": "Copy",
+  "codeCopied": "Code copied.",
+  "cannotDisableSelf": "You cannot disable yourself.",
+  "noStaffYet": "No staff members yet.",
+  "you": "you",
+  "reserveStudentsOnly": "Reserving is available to students only",
+  "iAmAdmin": "Admin",
+  "iAmAdminHint": "Manage staff and codes",
+  "adminLoginTitle": "Admin sign-in",
+  "adminLoginHint": "Enter your full name and your admin 6-digit code.",
+  "adminCodeNotAdmin": "This code is not for an admin.",
+  "staffCodeUseAdmin": "This code is not valid for staff. If you are an admin, use the Admin option.",
+  "shiftCardTitle": "Work shift",
+  "startShift": "Start shift",
+  "endShift": "End shift",
+  "shiftNone": "No shift is open.",
+  "shiftStarted": "Shift started.",
+  "shiftEnded": "Shift ended.",
+  "endShiftTitle": "End this shift?",
+  "endShiftBody": "The end time is recorded now and cannot be changed by you.",
+  "hoursThisMonth": "Hours this month: {hours}",
+  "@hoursThisMonth": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "noShiftsThisMonth": "No shifts this month yet.",
+  "shiftInProgress": "In progress",
+  "shiftCorrectedBy": "Corrected by {name}",
+  "@shiftCorrectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyWageLabel": "Hourly wage (₪)",
+  "hourlyWageInvalid": "Enter a wage from 0 to 1000.",
+  "hourlyWageValue": "₪ {amount} per hour",
+  "@hourlyWageValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyWageNotSet": "Hourly wage not set",
+  "editWageAction": "Hourly wage",
+  "wageSaved": "Wage saved.",
+  "saveAction": "Save",
+  "hoursAndPayroll": "Hours and payroll",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "colEmployee": "Employee",
+  "colShifts": "Shifts",
+  "colHours": "Hours",
+  "colWage": "Wage/h",
+  "colSalary": "Salary",
+  "payrollTotal": "Total",
+  "noShiftsInMonth": "No shifts in this month.",
+  "openShiftsNote": "{count} open shift(s) are not counted until they are closed.",
+  "@openShiftsNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closeShiftAction": "Close shift",
+  "editShiftTimes": "Correct times",
+  "shiftStartLabel": "Start",
+  "shiftEndLabel": "End",
+  "shiftEndBeforeStart": "The end must be after the start and not in the future.",
+  "shiftCorrected": "Shift updated.",
+  "shiftHours": "{hm} h",
+  "@shiftHours": {
+    "placeholders": {
+      "hm": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTo": "Welcome to {appName}",
+  "@welcomeTo": {"placeholders": {"appName": {"type": "String"}}},
+  "aboutApp": "{appName} · Kinneret Academic College. Borrow with a QR scan, return with a photo check.",
+  "@aboutApp": {"placeholders": {"appName": {"type": "String"}}},
+  "navMyShift": "My shift",
+  "takeBreak": "Break",
+  "resumeShift": "Resume",
+  "statusWorking": "Working",
+  "statusOnBreak": "On a break",
+  "breakStarted": "Break started.",
+  "breakEnded": "Back to work.",
+  "breakDuration": "Break: {hm}",
+  "@breakDuration": {"placeholders": {"hm": {"type": "String"}}},
+  "shiftsCount": "Shifts: {count}",
+  "@shiftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "workTasks": "Work tasks",
+  "myShiftsThisMonth": "My shifts this month",
+  "pickupsAndReturns": "Pickups and returns",
+  "removeStaffAction": "Remove staff",
+  "removeStaffTitle": "Remove this person?",
+  "removeStaffBody": "Do you want to remove {name}? They will not be able to sign in any more.",
+  "@removeStaffBody": {"placeholders": {"name": {"type": "String"}}},
+  "staffRemoved": "{name} was removed.",
+  "@staffRemoved": {"placeholders": {"name": {"type": "String"}}},
+  "accessLostTitle": "Access removed",
+  "accessLostBody": "Your access was removed or disabled by the admin. You will be signed out.",
+  "cartTitle": "Booking basket",
+  "cartTooltip": "Booking basket, {count} devices",
+  "@cartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAddAction": "Add to basket",
+  "cartAdded": "Added to the basket",
+  "cartFullNote": "The basket holds up to {max} devices.",
+  "@cartFullNote": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmptyTitle": "Your basket is empty",
+  "cartEmptyHint": "Open a device page and tap \"Add to basket\" to book several devices at once.",
+  "cartSameDatesNote": "One pickup day and one duration apply to all devices.",
+  "cartDevicesHeading": "Devices ({count})",
+  "@cartDevicesHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAvailable": "Available on these dates",
+  "cartUnavailable": "Not available on these dates",
+  "cartRemoveTooltip": "Remove from basket",
+  "cartDeviceCost": "Rent {rent} · deposit {deposit}",
+  "@cartDeviceCost": {
+    "placeholders": {
+      "rent": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "cartNoPrice": "This device has no price yet; remove it to continue.",
+  "cartTotalRent": "Total rent",
+  "cartTotalDeposit": "Total deposit (20%)",
+  "cartGrandTotal": "Grand total",
+  "cartConfirmAction": "Confirm booking of {count} devices",
+  "@cartConfirmAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartBlockedUnavailable": "Remove the red device or change the dates to continue.",
+  "cartBlockedLimit": "You have {open} open bookings. With {items} devices in the basket you would pass the limit of {max}. Remove devices or finish a booking first.",
+  "@cartBlockedLimit": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBookingTitle": "Group booking",
+  "groupBookingConfirmed": "Booking confirmed",
+  "groupDevicesCount": "{count} devices",
+  "@groupDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBadge": "Group booking · {count} devices",
+  "@groupBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupQrNote": "One QR code for all devices. Show it at the office.",
+  "groupTotalLabel": "Total of all devices",
+  "groupPaymentsHeading": "Payment for all devices",
+  "groupHandoverTitle": "Group handover",
+  "groupNotFound": "No bookings found for this group code.",
+  "groupRecordPayment": "Record payment for all devices ({amount})",
+  "@groupRecordPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupScanStep": "Scan the sticker of each device",
+  "groupScanStepExplain": "Scan one device at a time. When all are scanned, hand them over together.",
+  "groupScanDevice": "Scan",
+  "groupScannedUnit": "Scanned: {unit}",
+  "@groupScannedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "groupHandOverAll": "Hand over all {count} devices",
+  "@groupHandOverAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHandoverDone": "All devices handed over",
+  "groupHandoverDoneBody": "{count} devices were handed over together.",
+  "@groupHandoverDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errTooManyInGroup": "A basket holds between 1 and 3 devices.",
+  "errDuplicateUnit": "The same device was scanned twice. Scan each device once.",
+  "groupReturnTitle": "Group return",
+  "groupReturnHint": "Receive each device back one by one: tap a device.",
+  "favTooltipAdd": "Add to favorites",
+  "favTooltipRemove": "Remove from favorites",
+  "favoritesTitle": "Favorites",
+  "favoritesEmpty": "No favorites yet",
+  "favoritesEmptyHint": "Tap the heart on a device to keep it here.",
+  "favoritesCount": "{count} of {max} favorites",
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableNow": "{free} of {total} available now",
+  "@favAvailableNow": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "favNotifySwitch": "Notify me when available",
+  "favNotifyNote": "We'll send you a notification when it's available.",
+  "favLimitReached": "You can keep up to {max} favorites. Remove one first.",
+  "@favLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableBanner": "{model} is available now",
+  "@favAvailableBanner": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAvailableTitle": "Now available",
+  "notifAvailableBody": "{model} is available now. Tap to open it.",
+  "@notifAvailableBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPermTitle": "Notifications are off",
+  "notifPermBody": "To get a notification when a device becomes available, allow notifications for this app in the phone settings. Without it you still see a bar on the home screen when you open the app.",
+  "notifOpenSettings": "Open settings",
+  "chatWithStaff": "Chat with staff",
+  "chatEmpty": "No messages yet.",
+  "chatHint": "Write a message…",
+  "chatCounter": "{count}/{max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSend": "Send",
+  "chatAttachBooking": "Attach a booking",
+  "chatAttachedBooking": "A booking is attached",
+  "chatRemoveAttachment": "Remove the attachment",
+  "chatPickBooking": "Choose a booking",
+  "chatNoBookings": "You have no bookings yet.",
+  "chatBookingChip": "Booking: {model} · {range}",
+  "@chatBookingChip": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBookingLoading": "Booking…",
+  "chatEmptyError": "Write a message first.",
+  "chatTooLong": "A message can have up to {max} characters.",
+  "@chatTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTooltip": "Chat with staff, {count} unread",
+  "@chatTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxTitle": "Message inbox",
+  "chatInboxUnread": "{count} unread",
+  "@chatInboxUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxEmpty": "No conversations here.",
+  "chatFilterOpen": "Open ({count})",
+  "@chatFilterOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFilterResolved": "Resolved ({count})",
+  "@chatFilterResolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMarkResolved": "Mark as resolved",
+  "chatReopen": "Reopen",
+  "chatResolvedNote": "Marked as resolved. A new message from the student opens it again.",
+  "chatStudentInfo": "Student: {name}",
+  "@chatStudentInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBookings": "{count} open bookings",
+  "@chatOpenBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotifTitleStaff": "New message from {name}",
+  "@chatNotifTitleStaff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotifTitleStudent": "New reply from the staff"
+}

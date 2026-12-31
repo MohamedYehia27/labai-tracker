@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../data/catalog_repository.dart';
 import '../domain/format.dart';
 import '../domain/loan_rules.dart';
-import '../models/item.dart';
-import '../models/loan.dart';
+import '../l10n/l10n.dart';
+import '../models/item_component.dart';
+import '../models/reservation.dart';
+import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
+import '../widgets/primary_cta_button.dart';
 
 /// S-10, feature F3 (FR-13): report a component that was already missing or
 /// damaged at pickup, within 24 hours. A reported component is not charged
 /// to the student at return.
 class DamageReportScreen extends StatefulWidget {
-  const DamageReportScreen({super.key, required this.loan});
+  const DamageReportScreen({super.key, required this.reservation});
 
-  final Loan loan;
+  final Reservation reservation;
 
   @override
   State<DamageReportScreen> createState() => _DamageReportScreenState();
@@ -22,8 +26,7 @@ class DamageReportScreen extends StatefulWidget {
 class _DamageReportScreenState extends State<DamageReportScreen> {
   final _formKey = GlobalKey<FormState>();
   final _description = TextEditingController();
-  late final Future<Item?> _item =
-      Services.items.watchItem(widget.loan.itemId).first;
+  late final Future<List<ItemComponent>> _components = componentsOf(widget.reservation.modelId);
   String? _component;
   bool _busy = false;
 
@@ -38,15 +41,15 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
     setState(() => _busy = true);
     try {
       await Services.damage.report(
-        loan: widget.loan,
+        reservation: widget.reservation,
         componentName: _component!,
         description: _description.text,
       );
       if (!mounted) return;
-      showMessage(context, 'הדיווח נשמר. הרכיב לא ייזקף לחובתך בהחזרה.');
+      showMessage(context, context.l10n.reportSaved);
       Navigator.of(context).pop();
     } catch (e) {
-      if (mounted) showMessage(context, friendlyError(e), error: true);
+      if (mounted) showMessage(context, friendlyError(context, e), error: true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -54,61 +57,68 @@ class _DamageReportScreenState extends State<DamageReportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final deadline =
-        widget.loan.borrowedAt.add(LoanRules.damageReportWindow);
+    final deadline = (widget.reservation.handedOverAt ?? DateTime.now())
+        .add(LoanRules.damageReportWindow);
+    final l = context.l10n;
+    final lang = context.lang;
     return Scaffold(
-      appBar: AppBar(title: const Text('דיווח על נזק קיים')),
-      body: FutureBuilder<Item?>(
-        future: _item,
+      appBar: AppBar(title: Text(l.reportDamageAction)),
+      body: FutureBuilder<List<ItemComponent>>(
+        future: _components,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return EmptyState(
                 icon: Icons.error_outline,
-                message: friendlyError(snapshot.error!));
+                message: friendlyError(context, snapshot.error!));
           }
           if (snapshot.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
           }
-          final item = snapshot.data;
-          if (item == null) {
-            return const EmptyState(
-                icon: Icons.error_outline, message: 'הפריט לא נמצא.');
+          final components = snapshot.data ?? const <ItemComponent>[];
+          if (components.isEmpty) {
+            return EmptyState(
+                icon: Icons.error_outline, message: l.itemNotFound);
           }
           return Form(
             key: _formKey,
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                Text('${item.name} · ${item.code}',
+                Text('${widget.reservation.titleFor(lang)} · ${widget.reservation.unitCode}',
                     style: Theme.of(context).textTheme.titleMedium),
-                Text('אפשר לדווח עד ${formatDateTime(deadline)}.'),
+                Text(l.canReportUntil(formatDateTime(deadline, lang)),
+                    style: const TextStyle(
+                        color: AppColors.muted, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 20),
                 DropdownButtonFormField<String>(
                   initialValue: _component,
-                  decoration: const InputDecoration(labelText: 'רכיב'),
+                  decoration: InputDecoration(labelText: l.componentLabel),
                   items: [
-                    for (final c in item.components)
-                      DropdownMenuItem(value: c.name, child: Text(c.name)),
+                    for (final c in components)
+                      DropdownMenuItem(
+                          value: c.name, child: Text(c.labelFor(lang))),
                   ],
                   onChanged: (v) => setState(() => _component = v),
-                  validator: (v) => v == null ? 'יש לבחור רכיב' : null,
+                  validator: (v) => v == null ? l.chooseComponent : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _description,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'מה מצאתם?',
-                    hintText: 'לדוגמה: חסר חיישן אחד, הכבל קרוע',
+                  decoration: InputDecoration(
+                    labelText: l.whatFound,
+                    hintText: l.whatFoundHint,
                   ),
                   validator: (v) => (v == null || v.trim().length < 5)
-                      ? 'יש לתאר את הבעיה, לפחות 5 תווים'
+                      ? l.describeProblem
                       : null,
                 ),
                 const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: _busy ? null : _submit,
-                  child: const Text('שליחת דיווח'),
+                PrimaryCtaButton(
+                  label: l.sendReport,
+                  icon: Icons.send_rounded,
+                  busy: _busy,
+                  onPressed: _submit,
                 ),
               ],
             ),

@@ -32,3 +32,12 @@ ios/Runner/GeneratedPluginRegistrant.*
 service-account*.json
 firebase-debug.log
 .firebase/
+backup/
+*-adminsdk-*.json
+*serviceAccount*.json
+*service_account*.json
+*credentials*.json
+*-key.json
+node_modules/
+firestore-debug.log
+ui-debug.log

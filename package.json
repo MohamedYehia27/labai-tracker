@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.0"
+  },
+  "private": true,
+  "scripts": {
+    "test:rules": "firebase emulators:exec --only firestore --project labai-rules-test \"node --test test_rules/firestore.rules.test.mjs\""
+  }
+}

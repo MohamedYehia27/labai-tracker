@@ -1,8 +1,27 @@
 rules_version = '2';
 
-// Firestore security rules for LabAI Tracker, Sprint 01.
-// Every user must be signed in. A student reads and writes only their own
-// profile, loans and damage reports. Items can only change status fields.
+// Firestore security rules for LabAI Tracker, Sprint 02.
+//
+// Roles: every user has users/{uid}.role ("student", "staff" or "admin").
+// A student profile has no login code. A staff or admin profile can only be
+// created with the 6-digit code of an ACTIVE staffRoster document whose role
+// matches. The code is stored in users/{uid}/private/auth, which only its
+// owner can read (nobody else can ever read another user's code); the rules
+// read it with get(). users/{uid} itself is readable by its owner only.
+// Nobody can change their role or code afterwards. Staff and admin permissions are checked on
+// every request against the roster, so a disabled roster entry loses its
+// permissions immediately. staffRoster is readable and writable by admins only.
+// The first admin is one staffRoster document added by hand in the console.
+//
+// Shifts (staff hours): a staff member opens and closes their own shifts with
+// the SERVER time only; the hourly wage lives in staffRoster, which only
+// admins can read, so staff never see wages. See the shifts section.
+//
+// Limits of the Spark plan (no Cloud Functions): the booking calendar lives in
+// units/{id}.bookings. A student can only add one entry together with the
+// matching new reservation, or remove the entry of their own booking that is
+// cancelled or expired in the same transaction (getAfter / existsAfter).
+// Everything else on a unit is staff only. No card data is ever stored.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -14,36 +33,703 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
-    match /users/{uid} {
-      allow read, write: if isOwner(uid);
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
     }
 
-    match /items/{itemId} {
+    // The private document that holds a staff member's login code.
+    function authPath(uid) {
+      return /databases/$(database)/documents/users/$(uid)/private/auth;
+    }
+
+    function rosterPath(code) {
+      return /databases/$(database)/documents/staffRoster/$(code);
+    }
+
+    function roleOf(data) {
+      return data.get('role', 'student');
+    }
+
+    // A login code that exists on the roster, is active, and has this role.
+    function rosterAllows(code, role) {
+      return code is string
+        && code.matches('[0-9]{6}')
+        && exists(rosterPath(code))
+        && get(rosterPath(code)).data.active == true
+        && get(rosterPath(code)).data.role == role;
+    }
+
+    // The caller is staff or admin AND their roster entry is still active.
+    function isStaff() {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && roleOf(get(userPath(request.auth.uid)).data) in ['staff', 'admin']
+        && exists(authPath(request.auth.uid))
+        && rosterAllows(get(authPath(request.auth.uid)).data.code,
+                        roleOf(get(userPath(request.auth.uid)).data));
+    }
+
+    // Only a plain, active staff member (not an admin) works shifts.
+    function isShiftWorker() {
+      return isStaff()
+        && roleOf(get(userPath(request.auth.uid)).data) == 'staff';
+    }
+
+    function isAdmin() {
+      return isStaff()
+        && roleOf(get(userPath(request.auth.uid)).data) == 'admin';
+    }
+
+    // The profile that exists AFTER this request is a plain student, or
+    // staff/admin whose private/auth (written in the same batch) holds an
+    // active roster code of the same role.
+    function profileOk(uid, data) {
+      return (roleOf(data) == 'student' && !existsAfter(authPath(uid)))
+        || (roleOf(data) in ['staff', 'admin']
+            && existsAfter(authPath(uid))
+            && rosterAllows(getAfter(authPath(uid)).data.code, roleOf(data)));
+    }
+
+    function shiftPath(id) {
+      return /databases/$(database)/documents/shifts/$(id);
+    }
+
+    function openShiftPath(uid) {
+      return /databases/$(database)/documents/openShifts/$(uid);
+    }
+
+    // ---- breaks inside a shift ----
+    // shifts/{id}.breaks is a map "0", "1", ... of {start, end}; end is null
+    // while the break runs, and onBreak says whether one runs. Every time is
+    // the server time (request.time).
+    function onBreak(data) {
+      return data.get('onBreak', false) == true;
+    }
+
+    function breaksOf(data) {
+      return data.get('breaks', {});
+    }
+
+    // Exactly one new entry is appended, started now; old ones are untouched.
+    function startsBreak() {
+      let before = breaksOf(resource.data);
+      let after = breaksOf(request.resource.data);
+      let key = string(before.size());
+      return !onBreak(resource.data)
+        && onBreak(request.resource.data)
+        && before.size() < 50
+        && after.diff(before).addedKeys().hasOnly([key])
+        && after.size() == before.size() + 1
+        && after.diff(before).changedKeys().size() == 0
+        && after.diff(before).removedKeys().size() == 0
+        && after[key].keys().hasOnly(['start', 'end'])
+        && after[key].start == request.time
+        && after[key].end == null;
+    }
+
+    // The running (last) entry gets its end, now; nothing else changes.
+    function endsBreak() {
+      let before = breaksOf(resource.data);
+      let after = breaksOf(request.resource.data);
+      let key = string(before.size() - 1);
+      return onBreak(resource.data)
+        && !onBreak(request.resource.data)
+        && after.diff(before).changedKeys().hasOnly([key])
+        && after.diff(before).addedKeys().size() == 0
+        && after.diff(before).removedKeys().size() == 0
+        && after[key].keys().hasOnly(['start', 'end'])
+        && after[key].start == before[key].start
+        && after[key].end == request.time;
+    }
+
+    // The hourly wage (shekels) is optional, a number from 0 to 1000.
+    function wageOk(data) {
+      return !('hourlyWage' in data)
+        || (data.hourlyWage is number
+            && data.hourlyWage >= 0 && data.hourlyWage <= 1000);
+    }
+
+    function resPath(resId) {
+      return /databases/$(database)/documents/reservations/$(resId);
+    }
+
+    function oldBookings() {
+      return resource.data.get('bookings', []);
+    }
+
+    function newBookings() {
+      return request.resource.data.get('bookings', []);
+    }
+
+    // One entry appended, all old entries untouched, and a new reservation
+    // of this student with the same unit and dates is created alongside.
+    function addsOwnBooking(unitId) {
+      return newBookings().size() == oldBookings().size() + 1
+        && newBookings().hasAll(oldBookings())
+        && newBookings()[newBookings().size() - 1].get('pickedUp', false) == false
+        && !exists(resPath(newBookings()[newBookings().size() - 1].reservationId))
+        && existsAfter(resPath(newBookings()[newBookings().size() - 1].reservationId))
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.userId == request.auth.uid
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.status == 'reserved'
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.unitId == unitId
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.startDate == newBookings()[newBookings().size() - 1].start
+        && getAfter(resPath(newBookings()[newBookings().size() - 1].reservationId)).data.endDate == newBookings()[newBookings().size() - 1].end;
+    }
+
+    // One entry removed, all other entries untouched, and the reservation it
+    // belonged to is the student's own and becomes cancelled or expired now.
+    function removesOwnClosedBooking() {
+      return newBookings().size() == oldBookings().size() - 1
+        && oldBookings().hasAll(newBookings())
+        && oldBookings().removeAll(newBookings()).size() == 1
+        && get(resPath(oldBookings().removeAll(newBookings())[0].reservationId)).data.userId == request.auth.uid
+        && getAfter(resPath(oldBookings().removeAll(newBookings())[0].reservationId)).data.status in ['cancelled', 'expired'];
+    }
+
+    // ---- booking price (checked here, not trusted from the app) ----
+    // A new reservation must carry exactly the price the rules compute from
+    // models/{modelId}: rent = dailyPrice x days, deposit = 20% of deviceValue
+    // (half rounds up), days = the real length of startDate..endDate, and a
+    // payment schedule that splits the rent as the app does (equal installments,
+    // the remainder on the last one; Visa up to one per 30 days, at most 12;
+    // cash one). Nothing is marked paid or settled at creation.
+
+    // Julian day number of a 'yyyy-MM-dd' string, to count days between dates.
+    function dayNumber(s) {
+      let y = int(s[0:4]);
+      let m = int(s[5:7]);
+      let d = int(s[8:10]);
+      let a = math.floor((14 - m) / 12);
+      let y2 = y + 4800 - a;
+      let m2 = m + 12 * a - 3;
+      return d + math.floor((153 * m2 + 2) / 5) + 365 * y2
+        + math.floor(y2 / 4) - math.floor(y2 / 100) + math.floor(y2 / 400)
+        - 32045;
+    }
+
+    function dateKeyOk(s) {
+      return s is string && s.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+    }
+
+    // Installment i (0-based) of n: right number, unpaid, right amount.
+    function instOk(sched, i, n, total, base) {
+      return n <= i
+        || (sched[i].keys().hasOnly(['number', 'amount', 'paid', 'paidAt'])
+            && sched[i].number == i + 1
+            && sched[i].paid == false
+            && sched[i].get('paidAt', null) == null
+            && sched[i].amount == (i < n - 1 ? base : total - base * (n - 1)));
+    }
+
+    function priceOk(r) {
+      let model = get(/databases/$(database)/documents/models/$(r.modelId)).data;
+      let pay = r.payment;
+      let sched = pay.schedule;
+      let n = sched.size();
+      let total = model.dailyPrice * r.days;
+      let base = math.floor(total / n);
+      return r.days is int && r.days >= 1
+        && model.dailyPrice is int && model.dailyPrice > 0
+        && model.deviceValue is int && model.deviceValue > 0
+        && r.dailyPrice == model.dailyPrice
+        && r.deviceValue == model.deviceValue
+        && dateKeyOk(r.startDate) && dateKeyOk(r.endDate)
+        && dayNumber(r.endDate) - dayNumber(r.startDate) + 1 == r.days
+        && r.get('lateDays', 0) == 0
+        && r.get('damageCharge', 0) == 0
+        && pay.keys().hasOnly(['method', 'totalAmount', 'depositAmount',
+             'installments', 'schedule', 'depositPaid', 'depositRefund',
+             'payments'])
+        && pay.method in ['cash', 'visa']
+        && pay.totalAmount == total
+        && pay.depositAmount == math.floor((model.deviceValue * 20 + 50) / 100)
+        && pay.depositPaid == false
+        && pay.get('depositRefund', null) == null
+        && pay.get('payments', []).size() == 0
+        && pay.installments == n
+        && n >= 1
+        && (pay.method == 'cash' ? n == 1
+            : (n <= 12 && n <= math.ceil(r.days / 30.0)))
+        && instOk(sched, 0, n, total, base)
+        && instOk(sched, 1, n, total, base)
+        && instOk(sched, 2, n, total, base)
+        && instOk(sched, 3, n, total, base)
+        && instOk(sched, 4, n, total, base)
+        && instOk(sched, 5, n, total, base)
+        && instOk(sched, 6, n, total, base)
+        && instOk(sched, 7, n, total, base)
+        && instOk(sched, 8, n, total, base)
+        && instOk(sched, 9, n, total, base)
+        && instOk(sched, 10, n, total, base)
+        && instOk(sched, 11, n, total, base);
+    }
+
+    // ---- basket bookings (reservationGroups) ----
+    // A student books up to 3 devices at once. The group document and every
+    // reservation of it are created in ONE transaction (all or nothing); each
+    // reservation is priced by priceOk like a single booking. The group is
+    // the student's own, lists exactly its reservations, and they all share
+    // its dates. Nothing is ever changed or deleted afterwards.
+    function groupPath(gid) {
+      return /databases/$(database)/documents/reservationGroups/$(gid);
+    }
+
+    // Member i (0-based) of a group of n reservations, seen after the write.
+    function groupMemberOk(g, gid, i, n) {
+      return n <= i
+        || (existsAfter(resPath(g.reservationIds[i]))
+            && !exists(resPath(g.reservationIds[i]))
+            && getAfter(resPath(g.reservationIds[i])).data.userId == g.userId
+            && getAfter(resPath(g.reservationIds[i])).data.groupId == gid
+            && getAfter(resPath(g.reservationIds[i])).data.startDate == g.startDate
+            && getAfter(resPath(g.reservationIds[i])).data.endDate == g.endDate
+            && getAfter(resPath(g.reservationIds[i])).data.days == g.days);
+    }
+
+    function groupOk(g, gid) {
+      let n = g.reservationIds.size();
+      return g.keys().hasOnly(['userId', 'userName', 'startDate', 'endDate',
+                               'days', 'reservationIds', 'count', 'createdAt'])
+        && g.userId == request.auth.uid
+        && g.reservationIds is list
+        && n >= 1 && n <= 3
+        && g.count == n
+        && g.reservationIds.toSet().size() == n
+        && g.days is int && g.days >= 1
+        && dateKeyOk(g.startDate) && dateKeyOk(g.endDate)
+        && dayNumber(g.endDate) - dayNumber(g.startDate) + 1 == g.days
+        && g.createdAt == request.time
+        && groupMemberOk(g, gid, 0, n)
+        && groupMemberOk(g, gid, 1, n)
+        && groupMemberOk(g, gid, 2, n);
+    }
+
+    // A reservation that names a group must be listed by that group, which
+    // belongs to the same student and is created in the same transaction.
+    function groupLinked(resId, data) {
+      return data.groupId is string
+        && existsAfter(groupPath(data.groupId))
+        && !exists(groupPath(data.groupId))
+        && getAfter(groupPath(data.groupId)).data.userId == request.auth.uid
+        && resId in getAfter(groupPath(data.groupId)).data.reservationIds;
+    }
+
+    // ---- chat with the staff (F12) ----
+    // chats/{studentUid}: one conversation per student, with counters and a
+    // status. chats/{studentUid}/messages/{id}: the messages; they are never
+    // edited or deleted. A message and the chat summary are written in the
+    // SAME batch (getAfter), and every time is the server time.
+    function chatPath(uid) {
+      return /databases/$(database)/documents/chats/$(uid);
+    }
+
+    // The first 100 characters of a message: what the chat summary shows.
+    function chatPreview(text) {
+      return text.size() <= 100 ? text : text[0:100];
+    }
+
+    function isStudentUid(uid) {
+      return exists(userPath(uid))
+        && roleOf(get(userPath(uid)).data) == 'student';
+    }
+
+    // The student of this chat, signed in as themself.
+    function isChatStudent(uid) {
+      return isOwner(uid) && isStudentUid(uid);
+    }
+
+    function myRole() {
+      return roleOf(get(userPath(request.auth.uid)).data);
+    }
+
+    function myName() {
+      return get(userPath(request.auth.uid)).data.get('fullName', '');
+    }
+
+    function chatMessageOk(uid, d) {
+      return d.keys().hasOnly(['text', 'senderUid', 'senderName', 'senderRole',
+                               'reservationId', 'createdAt'])
+        && d.keys().hasAll(['text', 'senderUid', 'senderName', 'senderRole',
+                            'createdAt'])
+        && d.text is string && d.text.size() >= 1 && d.text.size() <= 1000
+        && d.createdAt == request.time
+        && d.senderUid == request.auth.uid
+        && d.senderName == myName()
+        && ((d.senderRole == 'student' && isChatStudent(uid))
+            || (d.senderRole in ['staff', 'admin'] && isStaff()
+                && d.senderRole == myRole()))
+        && (!('reservationId' in d)
+            || (d.reservationId is string
+                && exists(resPath(d.reservationId))
+                && get(resPath(d.reservationId)).data.userId == uid))
+        && existsAfter(chatPath(uid))
+        && getAfter(chatPath(uid)).data.lastMessageAt == request.time
+        && getAfter(chatPath(uid)).data.lastMessageText == chatPreview(d.text);
+    }
+
+    // ---- users ----
+    match /users/{uid} {
+      // Only the owner reads a profile: nobody sees another user's data.
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && profileOk(uid, request.resource.data);
+      // The role never changes. The only exception is a profile that is not
+      // finished yet (no fullName, e.g. it only stores the language).
+      allow update: if isOwner(uid)
+        && (roleOf(request.resource.data) == roleOf(resource.data)
+            || (!('fullName' in resource.data)
+                && profileOk(uid, request.resource.data)));
+      allow delete: if false;
+
+      // The login code of a staff member or admin. Owner-only, written once
+      // together with the profile, never changed or deleted.
+      match /private/auth {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['code'])
+          && existsAfter(userPath(uid))
+          && roleOf(getAfter(userPath(uid)).data) in ['staff', 'admin']
+          && rosterAllows(request.resource.data.code,
+                          roleOf(getAfter(userPath(uid)).data));
+        allow update, delete: if false;
+      }
+
+      // F11: the student's favourite models, and whether to be told when one
+      // becomes available. Only the student themself reads and writes them;
+      // staff and admins have no favourites and never touch a student's.
+      // (The limit of 20 per student is kept by the app: rules cannot count.)
+      match /favorites/{modelId} {
+        function isStudentSelf() {
+          return isOwner(uid)
+            && exists(userPath(uid))
+            && roleOf(get(userPath(uid)).data) == 'student';
+        }
+
+        allow read: if isStudentSelf();
+        allow create: if isStudentSelf()
+          && request.resource.data.keys()
+               .hasOnly(['notifyWhenAvailable', 'createdAt', 'notifiedAt'])
+          && request.resource.data.notifyWhenAvailable is bool
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.get('notifiedAt', null) == null
+          && exists(/databases/$(database)/documents/models/$(modelId));
+        allow update: if isStudentSelf()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['notifyWhenAvailable', 'notifiedAt'])
+          && request.resource.data.notifyWhenAvailable is bool
+          && (request.resource.data.get('notifiedAt', null) == null
+              || request.resource.data.notifiedAt == request.time);
+        allow delete: if isStudentSelf();
+      }
+    }
+
+    // ---- staffRoster: admins only ----
+    // The document id is the 6-digit login code. Nothing is ever deleted;
+    // staff are disabled with active = false. An admin cannot disable their
+    // own code.
+    match /staffRoster/{code} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && code.matches('[0-9]{6}')
+        && request.resource.data.keys().hasOnly(
+             ['fullName', 'role', 'active', 'createdAt', 'createdBy',
+              'hourlyWage', 'memberId'])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.role in ['staff', 'admin']
+        && request.resource.data.active == true
+        && request.resource.data.createdBy == request.auth.uid
+        && wageOk(request.resource.data)
+        && (!('memberId' in request.resource.data)
+            || (request.resource.data.memberId is string
+                && request.resource.data.memberId.matches('[0-9]{6}')));
+      // Enable / disable (never your own code, never a removed member), or
+      // change the hourly wage.
+      allow update: if isAdmin()
+        && resource.data.get('removed', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['active'])
+        && !(code == get(authPath(request.auth.uid)).data.code
+             && request.resource.data.active == false);
+      // Remove a member (admins only, never yourself, once, no way back from
+      // the app): the entry stays, disabled, with who removed it and when.
+      allow update: if isAdmin()
+        && resource.data.get('removed', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['active', 'removed', 'removedAt', 'removedBy'])
+        && request.resource.data.active == false
+        && request.resource.data.removed == true
+        && request.resource.data.removedAt == request.time
+        && request.resource.data.removedBy == request.auth.uid
+        && code != get(authPath(request.auth.uid)).data.code;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['hourlyWage'])
+        && request.resource.data.hourlyWage is number
+        && wageOk(request.resource.data);
+      allow delete: if false;
+    }
+
+    // ---- shifts: staff working hours ----
+    // A shift is opened by an active staff member (never an admin) and closed by its owner with the server time
+    // (request.time), never the phone's. openShifts/{uid} exists exactly
+    // while that person has an open shift, so a second one cannot be opened.
+    // Staff read their own shifts only; an admin reads and corrects all of
+    // them (every correction records who and when). Nothing is deleted.
+    match /shifts/{shiftId} {
+      allow read: if isAdmin()
+        || (isStaff() && resource.data.uid == request.auth.uid);
+
+      allow create: if isShiftWorker()
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'fullName', 'code', 'startAt', 'endAt',
+              'editedBy', 'editedByName', 'editedAt', 'onBreak', 'breaks'])
+        && !onBreak(request.resource.data)
+        && breaksOf(request.resource.data).size() == 0
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.fullName
+             == get(userPath(request.auth.uid)).data.fullName
+        && request.resource.data.code
+             == get(authPath(request.auth.uid)).data.code
+        && request.resource.data.startAt == request.time
+        && request.resource.data.endAt == null
+        && request.resource.data.editedBy == null
+        && request.resource.data.editedByName == null
+        && request.resource.data.editedAt == null
+        && !exists(openShiftPath(request.auth.uid))
+        && existsAfter(openShiftPath(request.auth.uid))
+        && getAfter(openShiftPath(request.auth.uid)).data.shiftId == shiftId;
+
+      // The owner ends their own open shift, once, at the server time. A
+      // running break ends at the same moment.
+      allow update: if isStaff()
+        && resource.data.uid == request.auth.uid
+        && resource.data.endAt == null
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['endAt', 'onBreak', 'breaks'])
+        && request.resource.data.endAt == request.time
+        && (onBreak(resource.data)
+            ? endsBreak()
+            : !request.resource.data.diff(resource.data).affectedKeys()
+                 .hasAny(['onBreak', 'breaks']))
+        && !existsAfter(openShiftPath(request.auth.uid));
+
+      // The owner takes a break, or resumes, inside their own open shift.
+      allow update: if isShiftWorker()
+        && resource.data.uid == request.auth.uid
+        && resource.data.endAt == null
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['onBreak', 'breaks'])
+        && (startsBreak() || endsBreak());
+
+      // An admin closes a forgotten shift or corrects the times. The change
+      // is stamped with the admin and the server time. A closed shift cannot
+      // be reopened, and closing an open one also removes its marker.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['startAt', 'endAt', 'editedBy', 'editedByName',
+                       'editedAt'])
+        && request.resource.data.editedBy == request.auth.uid
+        && request.resource.data.editedByName
+             == get(userPath(request.auth.uid)).data.fullName
+        && request.resource.data.editedAt == request.time
+        && request.resource.data.startAt is timestamp
+        && request.resource.data.startAt <= request.time
+        && (request.resource.data.endAt == null
+            || (request.resource.data.endAt is timestamp
+                && request.resource.data.endAt > request.resource.data.startAt
+                && request.resource.data.endAt <= request.time))
+        && (resource.data.endAt == null || request.resource.data.endAt != null)
+        && (request.resource.data.endAt == null
+            || resource.data.endAt != null
+            || !existsAfter(openShiftPath(resource.data.uid)));
+
+      allow delete: if false;
+    }
+
+    // Marker of an open shift, one per person.
+    match /openShifts/{uid} {
+      allow read: if isAdmin() || (isOwner(uid) && isStaff());
+      allow create: if isOwner(uid) && isShiftWorker()
+        && request.resource.data.keys().hasOnly(['shiftId'])
+        && request.resource.data.shiftId is string
+        && !exists(shiftPath(request.resource.data.shiftId))
+        && existsAfter(shiftPath(request.resource.data.shiftId))
+        && getAfter(shiftPath(request.resource.data.shiftId)).data.uid == uid;
+      // Removed only together with the closing of its shift.
+      allow delete: if (isAdmin() || (isOwner(uid) && isStaff()))
+        && get(shiftPath(resource.data.shiftId)).data.endAt == null
+        && getAfter(shiftPath(resource.data.shiftId)).data.endAt != null;
+      allow update: if false;
+    }
+
+    // ---- reservations (F4 to F7) ----
+    // Visible only to the student who booked and to staff.
+    match /reservations/{id} {
+      allow read: if isOwner(resource.data.userId) || isStaff();
+
+      // A student books for themselves: status "reserved", nothing paid,
+      // not handed over.
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.status == 'reserved'
+        && request.resource.data.payment.depositPaid == false
+        && request.resource.data.payment.schedule.size() >= 1
+        && request.resource.data.payment.schedule[0].paid == false
+        && priceOk(request.resource.data)
+        && (!('groupId' in request.resource.data)
+            || groupLinked(id, request.resource.data))
+        && get(/databases/$(database)/documents/units/$(request.resource.data.unitId)).data.modelId
+             == request.resource.data.modelId
+        && !('handedOverBy' in request.resource.data)
+        && !('returnedBy' in request.resource.data);
+
+      // The owner cancels their own reserved booking, or any client marks a
+      // reserved booking expired. Only status fields may change.
+      allow update: if (isOwner(resource.data.userId) || isStaff())
+        && resource.data.status == 'reserved'
+        && request.resource.data.status in ['cancelled', 'expired']
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'statusChangedAt']);
+
+      // Staff: payments, handover (active) and return (returned).
+      allow update: if isStaff();
+      allow delete: if false;
+    }
+
+    // ---- chats (F12): see the functions above ----
+    match /chats/{uid} {
+      allow read: if isChatStudent(uid) || isStaff();
+
+      // The student's first message creates the chat.
+      allow create: if isChatStudent(uid)
+        && request.resource.data.keys().hasOnly(['studentName', 'lastMessageAt',
+             'lastMessageText', 'unreadByStaff', 'unreadByStudent', 'status'])
+        && request.resource.data.studentName == myName()
+        && request.resource.data.lastMessageAt == request.time
+        && request.resource.data.lastMessageText is string
+        && request.resource.data.lastMessageText.size() >= 1
+        && request.resource.data.lastMessageText.size() <= 100
+        && request.resource.data.unreadByStaff == 1
+        && request.resource.data.unreadByStudent == 0
+        && request.resource.data.status == 'open';
+
+      allow update:
+        // the student reads the staff's replies
+        if (isChatStudent(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['unreadByStudent'])
+            && request.resource.data.unreadByStudent == 0)
+        // the student writes again: one more unread for the staff, and the
+        // chat is open again (F12-7)
+        || (isChatStudent(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['lastMessageAt', 'lastMessageText', 'unreadByStaff',
+                           'status'])
+            && request.resource.data.lastMessageAt == request.time
+            && request.resource.data.lastMessageText.size() >= 1
+            && request.resource.data.lastMessageText.size() <= 100
+            && request.resource.data.unreadByStaff
+                 == resource.data.unreadByStaff + 1
+            && request.resource.data.status == 'open')
+        // staff read the chat
+        || (isStaff()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['unreadByStaff'])
+            && request.resource.data.unreadByStaff == 0)
+        // staff mark it resolved, or open it again
+        || (isStaff()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status'])
+            && request.resource.data.status in ['open', 'resolved'])
+        // staff reply: one more unread for the student
+        || (isStaff()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['lastMessageAt', 'lastMessageText', 'unreadByStudent',
+                           'unreadByStaff'])
+            && request.resource.data.lastMessageAt == request.time
+            && request.resource.data.lastMessageText.size() >= 1
+            && request.resource.data.lastMessageText.size() <= 100
+            && request.resource.data.unreadByStudent
+                 == resource.data.unreadByStudent + 1
+            && request.resource.data.unreadByStaff == 0);
+
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if isChatStudent(uid) || isStaff();
+        allow create: if chatMessageOk(uid, request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+
+    // ---- reservationGroups: one basket booking (see groupOk) ----
+    match /reservationGroups/{gid} {
+      allow read: if isOwner(resource.data.userId) || isStaff();
+      allow create: if isOwner(request.resource.data.userId)
+        && groupOk(request.resource.data, gid);
+      allow update, delete: if false;
+    }
+
+    // ---- units ----
+    match /units/{id} {
       allow read: if signedIn();
-      // Demo inventory is written on the first run. Sprint 02 limits this to staff.
-      allow create: if signedIn();
-      // Borrowing and returning change only these fields.
+      allow create, delete: if false;
+
+      // A student may only change the booking calendar, in one of two ways,
+      // and only together with a matching reservation in the SAME transaction
+      // (checked with getAfter / existsAfter):
+      //  1. add exactly one entry, for a brand new reservation of theirs:
+      //     status "reserved", same unitId, startDate and endDate;
+      //  2. remove exactly one entry, whose reservation they own and which
+      //     becomes "cancelled" or "expired" in the same transaction.
+      // Any other change to bookings or to other unit fields is refused.
       allow update: if signedIn()
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['status', 'currentLoanId', 'updatedAt']);
-      allow delete: if false;
+             .hasOnly(['bookings', 'updatedAt'])
+        && (addsOwnBooking(id) || removesOwnClosedBooking());
+
+      // Staff also change the unit status on handover and return.
+      allow update: if isStaff();
+    }
+
+    // ---- catalog: read only, written by scripts/seed_catalog.mjs ----
+    match /categories/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /models/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /branches/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // ---- damage reports (F3, FR-13) ----
+    match /damageReports/{reportId} {
+      allow read: if isOwner(resource.data.userId) || isStaff();
+      // Only for the student's own booking: a reported component is not
+      // charged at return, so nobody may report on somebody else's loan.
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 5
+        && request.resource.data.reservationId is string
+        && get(resPath(request.resource.data.reservationId)).data.userId
+             == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // ---- Sprint 01 collections, kept readable for their owners only ----
+    match /items/{itemId} {
+      allow read: if signedIn();
+      allow write: if false;
     }
 
     match /loans/{loanId} {
-      allow read: if isOwner(resource.data.userId);
-      allow create: if isOwner(request.resource.data.userId)
-        && request.resource.data.status == 'active';
-      allow update: if isOwner(resource.data.userId)
-        && request.resource.data.userId == resource.data.userId;
-      allow delete: if false;
-    }
-
-    match /damageReports/{reportId} {
-      allow read: if isOwner(resource.data.userId);
-      allow create: if isOwner(request.resource.data.userId)
-        && request.resource.data.description is string
-        && request.resource.data.description.size() >= 5;
-      allow update, delete: if false;
+      allow read: if isOwner(resource.data.userId) || isStaff();
+      allow write: if false;
     }
   }
 }

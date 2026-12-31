@@ -1,0 +1,656 @@
+{
+  "@@locale": "ar",
+  "close": "إغلاق",
+  "cancel": "إلغاء",
+  "continueAction": "متابعة",
+  "tryAgain": "حاول مرة أخرى",
+  "back": "رجوع",
+  "clearSearch": "مسح البحث",
+  "errPermission": "تم رفض الإذن. تحقّق من قواعد أمان Firestore.",
+  "errNetwork": "لا يوجد اتصال بالخادم. تحقّق من الإنترنت وحاول مرة أخرى.",
+  "errGeneric": "حدث خطأ ما. حاول مرة أخرى بعد قليل.",
+  "errItemNotFound": "لم يتم العثور على هذا الصنف في النظام.",
+  "errItemOnLoan": "هذا الصنف مُعار حاليًا.",
+  "errLoanNotFound": "لم يتم العثور على الإعارة.",
+  "errLoanReturned": "تمت إعادة هذه الإعارة بالفعل.",
+  "errReportWindowClosed": "انتهت مهلة الإبلاغ البالغة 24 ساعة. يُرجى التواصل مع موظفي المختبر.",
+  "errAlreadyReported": "تم إرسال بلاغ عن هذا المكوّن لهذه الإعارة مسبقًا.",
+  "errNotAvailable": "هذا الصنف غير متاح حاليًا. حالته: {status}.",
+  "errNeedsApproval": "هذا الصنف يحتاج إلى موافقة الموظفين. الاستعارة بموافقة الموظفين ستُضاف في المرحلة القادمة، وحتى ذلك الحين يُرجى التوجّه إلى موظف المختبر.",
+  "errMaxLoans": "وصلت إلى الحد الأقصى وهو {max} إعارات نشطة. أعد صنفًا قبل استعارة صنف جديد.",
+  "statusAvailable": "متاح",
+  "statusBorrowed": "مُعار",
+  "statusInReview": "قيد المراجعة",
+  "statusBroken": "معطّل",
+  "loanActive": "نشطة",
+  "loanInReview": "قيد مراجعة الموظفين",
+  "loanReturned": "أُعيدت",
+  "loanReserved": "محجوزة",
+  "catalogEmpty": "الكتالوج فارغ. تملؤه نسخ التطوير بمعدات تجريبية عند أول تشغيل.",
+  "greetingMorning": "صباح الخير",
+  "greetingAfternoon": "مساء الخير",
+  "greetingEvening": "مساء النور",
+  "hiUser": "مرحبًا، {name}",
+  "searchHintLoading": "ابحث عن معدات: حواسيب، Pi، حساسات…",
+  "searchHint": "ابحث في {count} صنفًا: حواسيب، Pi، حساسات…",
+  "noNotifications": "لا توجد إشعارات جديدة.",
+  "notifications": "الإشعارات",
+  "categoriesTitle": "الفئات",
+  "laptopsAvailable": "حواسيب محمولة متاحة",
+  "seeAll": "عرض كل {models}",
+  "kitsBoards": "الأطقم واللوحات",
+  "statAvailableNow": "متاح الآن",
+  "statLabBranches": "فروع المختبر",
+  "statYourLoans": "إعاراتك",
+  "modelsCount": "{count, plural, zero{لا نماذج} one{نموذج واحد} two{نموذجان} few{{count} نماذج} many{{count} نموذجًا} other{{count} نموذج}}",
+  "unitsCount": "{count, plural, zero{لا وحدات} one{وحدة واحدة} two{وحدتان} few{{count} وحدات} many{{count} وحدة} other{{count} وحدة}}",
+  "daysCount": "{count, plural, zero{أقل من يوم} one{يوم واحد} two{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
+  "hoursCount": "{count, plural, zero{أقل من ساعة} one{ساعة واحدة} two{ساعتان} few{{count} ساعات} many{{count} ساعة} other{{count} ساعة}}",
+  "minutesCount": "{count, plural, zero{أقل من دقيقة} one{دقيقة واحدة} two{دقيقتان} few{{count} دقائق} many{{count} دقيقة} other{{count} دقيقة}}",
+  "freeNowCount": "{count} متاح الآن",
+  "catalogTitle": "الكتالوج",
+  "loadingTitle": "جارٍ التحميل…",
+  "searchByHint": "ابحث بالاسم أو المواصفات أو الوسم",
+  "filterAll": "الكل",
+  "filterFreeNow": "المتاح الآن",
+  "filterMacos": "macOS",
+  "filterWindows": "Windows",
+  "filterLinux": "Linux",
+  "noMatches": "لا توجد نماذج تطابق بحثك أو عوامل التصفية.",
+  "clearFilters": "مسح عوامل التصفية",
+  "freeOf": "{free} من {total} متاح",
+  "ofTotalFree": "من {total} متاح",
+  "chooseConfig": "اختر التكوين",
+  "pickupTitle": "مكان الاستلام",
+  "branchFree": "{count} متاح",
+  "noUnitsConfig": "لا توجد وحدات من هذا التكوين بعد.",
+  "inTheBox": "داخل العلبة · يفحصها الذكاء الاصطناعي عند الإرجاع",
+  "similarModels": "نماذج مشابهة",
+  "loanPeriod": "مدة الإعارة {duration}",
+  "scanToBorrow": "امسح رمز QR للاستعارة",
+  "scanQr": "مسح رمز QR",
+  "modelNotFound": "لم يتم العثور على النموذج.",
+  "defaultConfigName": "قياسي",
+  "navHome": "الرئيسية",
+  "navCatalog": "الكتالوج",
+  "navMyLoans": "إعاراتي",
+  "navProfile": "حسابي",
+  "statActive": "نشطة",
+  "statReadyPickup": "جاهزة للاستلام",
+  "statReturnedOnTime": "أُعيدت في الموعد",
+  "activeLoansHeading": "الإعارات النشطة ({count})",
+  "reservedHeading": "المحجوزة ({count})",
+  "historyHeading": "السجل ({count})",
+  "noActiveLoans": "لا توجد إعارات نشطة.",
+  "noLoansYet": "لا توجد إعارات بعد. ابدأ من الكتالوج أو امسح رمز صنف.",
+  "overdue": "متأخرة",
+  "dueToday": "تستحق اليوم",
+  "timeLeft": "متبقٍّ {duration}",
+  "inTime": "بعد {duration}",
+  "overdueBy": "متأخرة {duration}",
+  "returnBy": "الإرجاع قبل {date}، {remaining}",
+  "startAiReturn": "بدء فحص الإرجاع بالذكاء الاصطناعي",
+  "returnItem": "إرجاع الصنف",
+  "reportDamageAction": "الإبلاغ عن ضرر موجود",
+  "reportWindowClosedNote": "انتهت مهلة الـ24 ساعة للإبلاغ عن الضرر الموجود.",
+  "pickUpAt": "الاستلام من {branch}",
+  "heldUntil": "محجوزة حتى {date}",
+  "borrowedOn": "تمت الاستعارة {date}",
+  "returnedOn": "أُعيد {date}",
+  "missingList": "ناقص: {list}",
+  "codeLabel": "الرمز {code}",
+  "studentNo": "رقم الطالب {no}",
+  "yourActivity": "نشاطك",
+  "returnedStat": "أُعيدت",
+  "languageRow": "اللغة",
+  "chooseLanguage": "اختر لغتك",
+  "aiReturnTitle": "فحص الإرجاع بالذكاء الاصطناعي",
+  "borrowedDue": "تمت الاستعارة {borrowed} · الاستحقاق {due}",
+  "overdueNote": "متأخرة",
+  "manualCheckBadge": "فحص يدوي · الكشف بالصور قريبًا",
+  "scoreAllSet": "كل شيء جاهز",
+  "scoreAlmost": "أوشكت على الانتهاء",
+  "scoreMissing": "هناك أصناف ناقصة",
+  "tickEach": "ضع علامة على كل مكوّن تُعيده.",
+  "allConfirmed": "تم تأكيد كل المكوّنات.",
+  "boxOk": "سليم",
+  "boxNeedsCheck": "يحتاج فحصًا",
+  "boxMissing": "ناقص",
+  "tapToChange": "{name}، {state}. المس للتغيير.",
+  "graceInfo": "أي ضرر أبلغت عنه كضرر موجود خلال مهلة الـ24 ساعة لن يُحتسب عليك.",
+  "resetChecks": "إعادة تعيين العلامات",
+  "confirmReturn": "تأكيد الإرجاع",
+  "reportAndReturn": "أبلغ وأعد",
+  "returnComplete": "اكتمل الإرجاع",
+  "sentToReview": "أُرسل لمراجعة الموظفين",
+  "returnCompleteBody": "تم تأكيد جميع المكوّنات. أُغلقت الإعارة وأصبح الصنف متاحًا من جديد.",
+  "notConfirmed": "مكوّنات لم تُؤكَّد: {list}.",
+  "allReportedNote": "تم الإبلاغ عنها جميعًا كضرر موجود، لذلك لن تُحتسب عليك.",
+  "staffWillDecide": "سيفحص أحد الموظفين الصنف ويقرر.",
+  "confirmLoanTitle": "تأكيد الإعارة",
+  "returnByLabel": "الإرجاع قبل: {date}",
+  "checkIncludes": "قبل التأكيد، تأكد أن الصنف يتضمن:",
+  "loanRecorded": "تم تسجيل الإعارة",
+  "loanRecordedBody": "{name}، الرمز {code}.\nالإرجاع قبل {due}.\nوجدت مكوّنًا ناقصًا أو تالفًا؟ يمكنك الإبلاغ عنه في «إعاراتي» خلال 24 ساعة من الآن.",
+  "canReportUntil": "يمكنك الإبلاغ حتى {date}.",
+  "componentLabel": "المكوّن",
+  "chooseComponent": "اختر مكوّنًا",
+  "whatFound": "ماذا وجدت؟",
+  "whatFoundHint": "مثال: حساس واحد ناقص، الكابل ممزق",
+  "describeProblem": "صِف المشكلة بخمسة أحرف على الأقل",
+  "sendReport": "إرسال البلاغ",
+  "reportSaved": "تم حفظ البلاغ. لن يُحتسب هذا المكوّن عليك عند الإرجاع.",
+  "itemNotFound": "لم يتم العثور على الصنف.",
+  "scanCodeTitle": "مسح الرمز",
+  "enterCodeTitle": "إدخال رمز الصنف",
+  "itemCodeLabel": "رمز الصنف",
+  "itemCodeHint": "مثال: A-03",
+  "pointCamera": "وجّه الكاميرا نحو الرمز على الصنف",
+  "enterManually": "إدخال الرمز يدويًا",
+  "codeNotRecognised": "الرمز {code} غير معروف.",
+  "fillDetails": "قبل أول إعارة، أدخل بياناتك.",
+  "fullName": "الاسم الكامل",
+  "enterFullName": "أدخل اسمك الكامل",
+  "studentNumber": "رقم الطالب",
+  "studentNoInvalid": "رقم الطالب من 6 إلى 9 أرقام",
+  "saveContinue": "حفظ ومتابعة",
+  "moreActivity": "الإعارات النشطة",
+  "pricePerDayDeposit": "{daily} لكل يوم · تأمين {deposit}",
+  "errNoPrice": "لم يُحدَّد سعر هذا الجهاز بعد. اسأل موظف المختبر.",
+  "reserveAction": "احجز",
+  "overdueBlocksNote": "لديك استعارة متأخرة. أعدها إلى المكتب؛ لا يمكنك حجز أجهزة جديدة قبل ذلك.",
+  "unitCodeLabel": "الوحدة {code}",
+  "overdueDaysNote": "متأخر {days} يوم · موعد الإرجاع {date}",
+  "returnAtOfficeBy": "أعد الجهاز إلى المكتب حتى {date}",
+  "bookingRange": "{start} – {end} · {days} يوم",
+  "tapToShowQr": "اضغط لعرض رمز QR",
+  "lateDaysNote": "{days} أيام تأخير",
+  "depositRefundedNote": "التأمين المُسترد: {amount}",
+  "cancelBookingTitle": "إلغاء هذا الحجز؟",
+  "cancelBookingBody": "ستصبح الأيام متاحة لطلاب آخرين.",
+  "keepBooking": "الإبقاء عليه",
+  "cancelBookingAction": "إلغاء الحجز",
+  "bookingCancelled": "تم إلغاء الحجز.",
+  "bookingConfirmedTitle": "تم تأكيد الحجز",
+  "bookingTitle": "الحجز",
+  "errReservationNotFound": "لم يتم العثور على الحجز.",
+  "showQrAtOffice": "اعرض رمز QR هذا في مكتب المختبر لاستلام الجهاز.",
+  "bookingExpiredNote": "انتهى هذا الحجز لأنه لم يُستلم قبل الموعد النهائي. الأيام متاحة من جديد.",
+  "bookingCancelledNote": "تم إلغاء هذا الحجز.",
+  "bookingActiveNote": "تم تسليمك الجهاز. أعده إلى المكتب حتى تاريخ الإرجاع.",
+  "bookingReturnedNote": "تم إرجاع الجهاز. شكرًا لك!",
+  "pickupDayTitle": "يوم الاستلام",
+  "returnDateLabel": "تاريخ الإرجاع",
+  "durationTitle": "المدة",
+  "pickupDeadlineNote": "استلمه حتى الساعة {hour}:00 من ذلك اليوم وإلا ينتهي الحجز.",
+  "paymentTitle": "الدفع",
+  "payAtOfficeNote": "ادفع {amount} في المكتب قبل التسليم.",
+  "reserveTitle": "حجز جهاز",
+  "fewerDays": "يوم أقل",
+  "moreDays": "يوم أكثر",
+  "pickReturnDate": "اختر تاريخ الإرجاع",
+  "bookingSummaryDates": "من {start} إلى {end}",
+  "unitsFreeOnDays": "{free} من {total} وحدات متاحة في هذه الأيام",
+  "noUnitFreeOnDays": "لا توجد وحدة متاحة في هذه الأيام",
+  "tryOtherDays": "جرّب يوم استلام آخر أو عددًا أقل من الأيام.",
+  "payCash": "نقدًا",
+  "payVisa": "فيزا",
+  "installmentsLabel": "الدفعات",
+  "installmentsCount": "{n} دفعات",
+  "installmentsRule": "حتى {max} (دفعة لكل 30 يومًا من الإيجار).",
+  "priceRent": "الإيجار ({daily} × {days} يوم)",
+  "priceDeposit": "التأمين (قابل للاسترداد)",
+  "priceDueAtHandover": "المطلوب دفعه في المكتب",
+  "priceLaterInstallments": "الدفعات اللاحقة ({count})",
+  "cashExplain": "نقدًا: كامل الإيجار مع التأمين في المكتب قبل التسليم.",
+  "visaExplain": "فيزا على {count} دفعات: الدفعة الأولى والتأمين قبل التسليم، ويسجّل الموظف الباقي. التطبيق لا يحفظ بيانات البطاقة أبدًا.",
+  "confirmBooking": "تأكيد الحجز",
+  "noCardNote": "لا يتم أي دفع داخل التطبيق. الدفع في مكتب المختبر.",
+  "rentLabel": "الإيجار",
+  "installmentNumber": "الدفعة {number} من {total}",
+  "depositRefunded": "التأمين المُسترد",
+  "statusCancelled": "ملغى",
+  "statusExpired": "منتهي",
+  "refundToStudent": "المبلغ المُسترد للطالب: {amount}",
+  "extraOwedNote": "التأمين لا يغطي كل شيء: متبقٍ {amount}.",
+  "returnDueSummary": "موعد الإرجاع {date}",
+  "settlementTitle": "تسوية التأمين",
+  "damageChargeLabel": "رسوم الضرر",
+  "staffNoteLabel": "ملاحظة الموظف (اختياري)",
+  "lateFeeLabel": "أيام التأخير: {days} × {daily}",
+  "unpaidRentNote": "ما زالت هناك دفعات إيجار غير مسددة: {amount}. حصّلها قبل الإغلاق.",
+  "errNotReserved": "هذا الحجز ليس بانتظار الاستلام (تمت معالجته).",
+  "errNotActive": "هذا الحجز ليس استعارة نشطة.",
+  "errExpired": "انتهى هذا الحجز لأنه لم يُستلم قبل الساعة 21:00 من يومه الأول.",
+  "errNoUnitFree": "لا توجد وحدة متاحة في هذه الأيام. اختر أيامًا أخرى.",
+  "errMaxOpen": "لديك بالفعل {max} حجوزات أو استعارات مفتوحة. أنهِ واحدًا قبل حجز آخر.",
+  "errHasOverdue": "لديك استعارة متأخرة. أعدها قبل الحجز من جديد.",
+  "errStartInPast": "لا يمكن أن يكون يوم الاستلام في الماضي.",
+  "errStartTooFar": "يمكنك الحجز قبل {days} يومًا كحد أقصى.",
+  "errNoDays": "اختر يومًا واحدًا على الأقل.",
+  "errBadInstallments": "عدد الدفعات أكبر من المسموح لهذه المدة.",
+  "errPaymentNotRecorded": "سجّل الدفع أولًا ثم سلّم الجهاز.",
+  "errWrongModel": "هذا الجهاز من موديل مختلف عن المحجوز. سلّم وحدة من الموديل المحجوز.",
+  "errUnitBusy": "هذه الوحدة محجوزة لشخص آخر في تلك الأيام.",
+  "errUnitUnavailable": "هذه الوحدة مُعارة أو في الصيانة ولا يمكن تسليمها.",
+  "errCannotCancel": "لم يعد بالإمكان إلغاء هذا الحجز.",
+  "paymentRecorded": "تم تسجيل الدفع.",
+  "scanDeviceTitle": "امسح الجهاز",
+  "scanDeviceHint": "امسح ملصق الجهاز الذي تسلّمه (المحجوز: {code}).",
+  "handoverDone": "تم التسليم",
+  "handoverDoneSwapped": "استلم الطالب الوحدة {code} بدل المحجوزة. تم تحديث الحجز.",
+  "handoverDoneBody": "الوحدة {code} أصبحت معارة للطالب.",
+  "handoverTitle": "تسليم جهاز",
+  "studentLabel": "الطالب",
+  "reservedUnitLabel": "الوحدة المحجوزة",
+  "step1Payment": "١. الدفع",
+  "step2Device": "٢. الجهاز",
+  "step2Explain": "امسح ملصق الجهاز. يجب أن يكون الوحدة المحجوزة أو وحدة حرة من الموديل نفسه.",
+  "recordPaymentButton": "تسجيل استلام الدفع ({amount})",
+  "scanDeviceButton": "امسح الجهاز وسلّم",
+  "scanReservationQr": "مسح QR",
+  "tabPickups": "الاستلام ({count})",
+  "tabActive": "نشطة ({count})",
+  "tabOverdue": "متأخرة ({count})",
+  "noPickups": "لا توجد حجوزات بانتظار الاستلام.",
+  "noOverdue": "لا توجد استعارات متأخرة.",
+  "pickupToday": "استلام اليوم",
+  "paymentPending": "لم يُسجَّل الدفع بعد: المطلوب {amount}",
+  "recordInstallment": "تسجيل الدفعة {number} ({amount})",
+  "notifPickupTitle": "استلم جهازك اليوم",
+  "notifReturnTomorrowTitle": "موعد الإرجاع غدًا",
+  "notifReturnTodayTitle": "أعد جهازك اليوم",
+  "notifPickupBody": "{name}: استلمه من مكتب المختبر حتى الساعة {hour}:00 وإلا ينتهي الحجز.",
+  "notifReturnTomorrowBody": "موعد إرجاع {name} غدًا.",
+  "notifReturnTodayBody": "موعد إرجاع {name} اليوم. تُحتسب أيام التأخير.",
+  "notifChannelName": "تذكيرات الحجز",
+  "whoAreYou": "من أنت؟",
+  "iAmStudent": "طالب",
+  "iAmStudentHint": "استعارة معدات المختبر",
+  "iAmStaff": "موظف",
+  "iAmStaffHint": "الدخول برمز من المدير",
+  "staffLoginTitle": "دخول الموظفين",
+  "staffLoginHint": "أدخل اسمك الكامل ورمز الدخول المكوّن من 6 أرقام.",
+  "staffCodeLabel": "رمز الدخول (6 أرقام)",
+  "staffCodeWrong": "رمز الدخول غير صحيح.",
+  "staffLoginAction": "تسجيل الدخول",
+  "logoutAction": "تسجيل الخروج",
+  "logoutTitle": "تسجيل الخروج؟",
+  "logoutBody": "ستعود إلى شاشة اختيار اللغة وتسجّل الدخول من جديد.",
+  "navAdmin": "إدارة",
+  "addStaffTitle": "إضافة موظف",
+  "addStaffAction": "إضافة موظف",
+  "roleStaff": "موظف",
+  "roleAdmin": "مدير",
+  "memberActive": "فعّال",
+  "memberDisabled": "معطّل",
+  "addedOn": "أُضيف {date}",
+  "newCodeAction": "رمز جديد",
+  "newCodeTitle": "توليد رمز جديد؟",
+  "newCodeBody": "سيتوقف رمز {name} القديم فورًا ويُنشأ رمز جديد.",
+  "codeForTitle": "رمز {name}",
+  "codeShownOnce": "يُعرض هذا الرمز مرة واحدة فقط. انسخه وسلّمه للشخص.",
+  "copyCode": "نسخ",
+  "codeCopied": "تم نسخ الرمز.",
+  "cannotDisableSelf": "لا يمكنك تعطيل نفسك.",
+  "noStaffYet": "لا يوجد موظفون بعد.",
+  "you": "أنت",
+  "reserveStudentsOnly": "الحجز متاح للطلاب فقط",
+  "iAmAdmin": "مدير",
+  "iAmAdminHint": "إدارة الموظفين والرموز",
+  "adminLoginTitle": "دخول المدير",
+  "adminLoginHint": "أدخل اسمك الكامل ورمز دخول المدير المكوّن من 6 أرقام.",
+  "adminCodeNotAdmin": "هذا الرمز ليس لمدير.",
+  "staffCodeUseAdmin": "هذا الرمز غير صالح لموظف. إذا كنت مديرًا فاستخدم خيار المدير.",
+  "shiftCardTitle": "وردية العمل",
+  "startShift": "بدء الوردية",
+  "endShift": "إنهاء الوردية",
+  "shiftNone": "لا توجد وردية مفتوحة.",
+  "shiftStarted": "بدأت الوردية.",
+  "shiftEnded": "انتهت الوردية.",
+  "endShiftTitle": "إنهاء الوردية؟",
+  "endShiftBody": "يُسجَّل وقت الانتهاء الآن ولا يمكنك تعديله.",
+  "hoursThisMonth": "ساعات هذا الشهر: {hours}",
+  "noShiftsThisMonth": "لا توجد ورديات هذا الشهر بعد.",
+  "shiftInProgress": "جارية",
+  "shiftCorrectedBy": "صُحِّحت بواسطة {name}",
+  "hourlyWageLabel": "أجر الساعة (₪)",
+  "hourlyWageInvalid": "أدخل أجرًا بين 0 و1000.",
+  "hourlyWageValue": "{amount} ₪ للساعة",
+  "hourlyWageNotSet": "أجر الساعة غير محدد",
+  "editWageAction": "أجر الساعة",
+  "wageSaved": "تم حفظ الأجر.",
+  "saveAction": "حفظ",
+  "hoursAndPayroll": "الساعات والرواتب",
+  "previousMonth": "الشهر السابق",
+  "nextMonth": "الشهر التالي",
+  "colEmployee": "الموظف",
+  "colShifts": "الورديات",
+  "colHours": "الساعات",
+  "colWage": "أجر الساعة",
+  "colSalary": "الراتب",
+  "payrollTotal": "المجموع",
+  "noShiftsInMonth": "لا توجد ورديات في هذا الشهر.",
+  "openShiftsNote": "{count} وردية مفتوحة لا تُحسب قبل إغلاقها.",
+  "closeShiftAction": "إغلاق الوردية",
+  "editShiftTimes": "تصحيح الوقت",
+  "shiftStartLabel": "البداية",
+  "shiftEndLabel": "النهاية",
+  "shiftEndBeforeStart": "يجب أن تكون النهاية بعد البداية وليست في المستقبل.",
+  "shiftCorrected": "تم تحديث الوردية.",
+  "shiftHours": "{hm} س",
+  "welcomeTo": "مرحبًا بك في {appName}",
+  "aboutApp": "{appName} · كلية كينيرت الأكاديمية. استعر بمسح رمز QR وأعد بفحص بالصورة.",
+  "navMyShift": "ورديتي",
+  "takeBreak": "استراحة",
+  "resumeShift": "استئناف",
+  "statusWorking": "في العمل",
+  "statusOnBreak": "في استراحة",
+  "breakStarted": "بدأت الاستراحة.",
+  "breakEnded": "استأنفت العمل.",
+  "breakDuration": "استراحة: {hm}",
+  "shiftsCount": "عدد الورديات: {count}",
+  "workTasks": "مهام العمل",
+  "myShiftsThisMonth": "وردياتي هذا الشهر",
+  "pickupsAndReturns": "الاستلام والإرجاع",
+  "removeStaffAction": "إزالة الموظف",
+  "removeStaffTitle": "إزالة الموظف؟",
+  "removeStaffBody": "هل تريد إزالة {name}؟ لن يستطيع الدخول بعد الآن",
+  "staffRemoved": "تمت إزالة {name}.",
+  "accessLostTitle": "تم إلغاء الدخول",
+  "accessLostBody": "أُزيل دخولك أو عُطّل من قبل المدير. سيتم تسجيل خروجك.",
+  "cartTitle": "سلة الحجز",
+  "cartTooltip": "سلة الحجز، {count} أجهزة",
+  "@cartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAddAction": "أضف للسلة",
+  "cartAdded": "تمت الإضافة إلى السلة",
+  "cartFullNote": "تتسع السلة لـ {max} أجهزة كحد أقصى.",
+  "@cartFullNote": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmptyTitle": "سلتك فارغة",
+  "cartEmptyHint": "افتح صفحة جهاز واضغط «أضف للسلة» لتحجز عدة أجهزة دفعة واحدة.",
+  "cartSameDatesNote": "يوم استلام واحد ومدة واحدة لكل الأجهزة.",
+  "cartDevicesHeading": "الأجهزة ({count})",
+  "@cartDevicesHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAvailable": "متاح في هذه التواريخ",
+  "cartUnavailable": "غير متاح في هذه التواريخ",
+  "cartRemoveTooltip": "إزالة من السلة",
+  "cartDeviceCost": "الإيجار {rent} · التأمين {deposit}",
+  "@cartDeviceCost": {
+    "placeholders": {
+      "rent": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "cartNoPrice": "لا يوجد سعر لهذا الجهاز بعد؛ أزله للمتابعة.",
+  "cartTotalRent": "مجموع الإيجار",
+  "cartTotalDeposit": "مجموع التأمين (20%)",
+  "cartGrandTotal": "الإجمالي الكلي",
+  "cartConfirmAction": "تأكيد حجز {count} أجهزة",
+  "@cartConfirmAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartBlockedUnavailable": "أزل الجهاز المعلَّم بالأحمر أو غيّر التواريخ للمتابعة.",
+  "cartBlockedLimit": "لديك {open} حجوزات مفتوحة. مع {items} أجهزة في السلة ستتجاوز الحد الأقصى {max}. أزل أجهزة أو أنهِ حجزًا أولًا.",
+  "@cartBlockedLimit": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBookingTitle": "حجز جماعي",
+  "groupBookingConfirmed": "تم تأكيد الحجز",
+  "groupDevicesCount": "{count} أجهزة",
+  "@groupDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBadge": "حجز جماعي · {count} أجهزة",
+  "@groupBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupQrNote": "رمز QR واحد لكل الأجهزة. اعرضه في المكتب.",
+  "groupTotalLabel": "مجموع كل الأجهزة",
+  "groupPaymentsHeading": "دفع كل الأجهزة",
+  "groupHandoverTitle": "تسليم جماعي",
+  "groupNotFound": "لا توجد حجوزات لرمز المجموعة هذا.",
+  "groupRecordPayment": "تسجيل دفع كل الأجهزة ({amount})",
+  "@groupRecordPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupScanStep": "امسح ملصق كل جهاز",
+  "groupScanStepExplain": "امسح جهازًا جهازًا. عند مسح الكل سلّمها معًا.",
+  "groupScanDevice": "مسح",
+  "groupScannedUnit": "تم مسح: {unit}",
+  "@groupScannedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "groupHandOverAll": "تسليم كل الأجهزة ({count})",
+  "@groupHandOverAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHandoverDone": "تم تسليم كل الأجهزة",
+  "groupHandoverDoneBody": "تم تسليم {count} أجهزة معًا.",
+  "@groupHandoverDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errTooManyInGroup": "تحتوي السلة على جهاز واحد إلى 3 أجهزة.",
+  "errDuplicateUnit": "تم مسح الجهاز نفسه مرتين. امسح كل جهاز مرة واحدة.",
+  "groupReturnTitle": "إرجاع جماعي",
+  "groupReturnHint": "استلم كل جهاز على حدة: اضغط على الجهاز.",
+  "favTooltipAdd": "أضف إلى المفضلة",
+  "favTooltipRemove": "أزل من المفضلة",
+  "favoritesTitle": "المفضلة",
+  "favoritesEmpty": "لا توجد مفضلة بعد",
+  "favoritesEmptyHint": "اضغط على القلب في أي جهاز ليظهر هنا.",
+  "favoritesCount": "{count} من {max} مفضلة",
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableNow": "{free} من {total} متاحة الآن",
+  "@favAvailableNow": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "favNotifySwitch": "أعلمني عندما يتوفّر",
+  "favNotifyNote": "سنرسل لك إشعارًا عندما يتوفّر.",
+  "favLimitReached": "يمكنك حفظ {max} موديلًا في المفضلة كحد أقصى. أزل واحدًا أولًا.",
+  "@favLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableBanner": "{model} متاح الآن",
+  "@favAvailableBanner": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAvailableTitle": "متاح الآن",
+  "notifAvailableBody": "{model} متاح الآن. اضغط لفتحه.",
+  "@notifAvailableBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPermTitle": "الإشعارات متوقفة",
+  "notifPermBody": "لتصلك إشعارات عند توفّر جهاز، اسمح بالإشعارات لهذا التطبيق من إعدادات الهاتف. وبدونها سيظهر لك شريط في الشاشة الرئيسية عند فتح التطبيق.",
+  "notifOpenSettings": "فتح الإعدادات",
+  "chatWithStaff": "دردشة مع الطاقم",
+  "chatEmpty": "لا توجد رسائل بعد.",
+  "chatHint": "اكتب رسالة…",
+  "chatCounter": "{count}/{max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSend": "إرسال",
+  "chatAttachBooking": "إرفاق حجز",
+  "chatAttachedBooking": "تم إرفاق حجز",
+  "chatRemoveAttachment": "إزالة المرفق",
+  "chatPickBooking": "اختر حجزًا",
+  "chatNoBookings": "ليس لديك حجوزات بعد.",
+  "chatBookingChip": "حجز: {model} · {range}",
+  "@chatBookingChip": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBookingLoading": "حجز…",
+  "chatEmptyError": "اكتب رسالة أولًا.",
+  "chatTooLong": "يمكن أن تصل الرسالة إلى {max} حرف.",
+  "@chatTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTooltip": "دردشة مع الطاقم، {count} غير مقروءة",
+  "@chatTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxTitle": "صندوق الرسائل",
+  "chatInboxUnread": "{count} غير مقروءة",
+  "@chatInboxUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxEmpty": "لا توجد محادثات هنا.",
+  "chatFilterOpen": "مفتوحة ({count})",
+  "@chatFilterOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFilterResolved": "تمت معالجتها ({count})",
+  "@chatFilterResolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMarkResolved": "تمت المعالجة",
+  "chatReopen": "إعادة فتح",
+  "chatResolvedNote": "تمت معالجتها. رسالة جديدة من الطالب تعيد فتحها.",
+  "chatStudentInfo": "الطالب: {name}",
+  "@chatStudentInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBookings": "{count} حجوزات مفتوحة",
+  "@chatOpenBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotifTitleStaff": "رسالة جديدة من {name}",
+  "@chatNotifTitleStaff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotifTitleStudent": "رد جديد من الطاقم"
+}
