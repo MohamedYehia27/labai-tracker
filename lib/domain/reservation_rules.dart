@@ -18,8 +18,7 @@ DateTime parseDateKey(String key) {
 DateTime addDays(DateTime d, int n) => DateTime.utc(d.year, d.month, d.day + n);
 
 /// Whole days from [a] to [b] (b later than a gives a positive number).
-int daysBetween(DateTime a, DateTime b) =>
-    dayOf(b).difference(dayOf(a)).inDays;
+int daysBetween(DateTime a, DateTime b) => dayOf(b).difference(dayOf(a)).inDays;
 
 /// A booked period: first day and last day, both included.
 class DateRange {
@@ -74,8 +73,7 @@ class Booking {
 
   factory Booking.fromMap(Map<String, dynamic> m) => Booking(
         reservationId: m['reservationId'] as String? ?? '',
-        range: DateRange.fromKeys(
-            m['start'] as String? ?? '1970-01-01',
+        range: DateRange.fromKeys(m['start'] as String? ?? '1970-01-01',
             m['end'] as String? ?? '1970-01-01'),
         pickedUp: m['pickedUp'] as bool? ?? false,
       );
@@ -128,15 +126,30 @@ class ReservationRules {
     return id.isEmpty ? null : id;
   }
 
+  /// Prefix of the QR of a basket booking (F10): one code for all devices.
+  static const String groupQrPrefix = 'LABAI-G:';
+
+  static String groupQrFor(String groupId) => '$groupQrPrefix$groupId';
+
+  /// The group id inside a scanned code, or null for any other code.
+  static String? parseGroupQr(String raw) {
+    final text = raw.trim();
+    if (!text.toUpperCase().startsWith(groupQrPrefix)) return null;
+    final id = text.substring(groupQrPrefix.length).trim();
+    return id.isEmpty ? null : id;
+  }
+
   /// First start day allowed and last start day allowed.
   static DateTime earliestStart(DateTime now) => dayOf(now);
-  static DateTime latestStart(DateTime now) => addDays(dayOf(now), maxDaysAhead);
+  static DateTime latestStart(DateTime now) =>
+      addDays(dayOf(now), maxDaysAhead);
 
   static DateTime endDateFor(DateTime start, int days) =>
       addDays(start, days - 1);
 
   /// Days of a booking that ends on [end] and starts on [start].
-  static int daysFor(DateTime start, DateTime end) => daysBetween(start, end) + 1;
+  static int daysFor(DateTime start, DateTime end) =>
+      daysBetween(start, end) + 1;
 
   /// F4-2, F4-3: checks the dates the student chose. No maximum duration.
   static ReserveBlock? validateDates({
@@ -145,7 +158,9 @@ class ReservationRules {
     required int days,
   }) {
     if (days < 1) return ReserveBlock.noDays;
-    if (dayOf(start).isBefore(earliestStart(now))) return ReserveBlock.startInPast;
+    if (dayOf(start).isBefore(earliestStart(now))) {
+      return ReserveBlock.startInPast;
+    }
     if (dayOf(start).isAfter(latestStart(now))) return ReserveBlock.startTooFar;
     return null;
   }
@@ -235,10 +250,7 @@ class ReservationRules {
     required DateTime now,
   }) {
     for (final entry in bookingsByUnit.entries) {
-      if (isUnitFree(
-          bookings: entry.value,
-          range: range,
-          now: now)) {
+      if (isUnitFree(bookings: entry.value, range: range, now: now)) {
         return entry.key;
       }
     }

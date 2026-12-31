@@ -358,5 +358,137 @@
   "removeStaffBody": "هل تريد إزالة {name}؟ لن يستطيع الدخول بعد الآن",
   "staffRemoved": "تمت إزالة {name}.",
   "accessLostTitle": "تم إلغاء الدخول",
-  "accessLostBody": "أُزيل دخولك أو عُطّل من قبل المدير. سيتم تسجيل خروجك."
+  "accessLostBody": "أُزيل دخولك أو عُطّل من قبل المدير. سيتم تسجيل خروجك.",
+  "cartTitle": "سلة الحجز",
+  "cartTooltip": "سلة الحجز، {count} أجهزة",
+  "@cartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAddAction": "أضف للسلة",
+  "cartAdded": "تمت الإضافة إلى السلة",
+  "cartFullNote": "تتسع السلة لـ {max} أجهزة كحد أقصى.",
+  "@cartFullNote": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmptyTitle": "سلتك فارغة",
+  "cartEmptyHint": "افتح صفحة جهاز واضغط «أضف للسلة» لتحجز عدة أجهزة دفعة واحدة.",
+  "cartSameDatesNote": "يوم استلام واحد ومدة واحدة لكل الأجهزة.",
+  "cartDevicesHeading": "الأجهزة ({count})",
+  "@cartDevicesHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAvailable": "متاح في هذه التواريخ",
+  "cartUnavailable": "غير متاح في هذه التواريخ",
+  "cartRemoveTooltip": "إزالة من السلة",
+  "cartDeviceCost": "الإيجار {rent} · التأمين {deposit}",
+  "@cartDeviceCost": {
+    "placeholders": {
+      "rent": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "cartNoPrice": "لا يوجد سعر لهذا الجهاز بعد؛ أزله للمتابعة.",
+  "cartTotalRent": "مجموع الإيجار",
+  "cartTotalDeposit": "مجموع التأمين (20%)",
+  "cartGrandTotal": "الإجمالي الكلي",
+  "cartConfirmAction": "تأكيد حجز {count} أجهزة",
+  "@cartConfirmAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartBlockedUnavailable": "أزل الجهاز المعلَّم بالأحمر أو غيّر التواريخ للمتابعة.",
+  "cartBlockedLimit": "لديك {open} حجوزات مفتوحة. مع {items} أجهزة في السلة ستتجاوز الحد الأقصى {max}. أزل أجهزة أو أنهِ حجزًا أولًا.",
+  "@cartBlockedLimit": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBookingTitle": "حجز جماعي",
+  "groupBookingConfirmed": "تم تأكيد الحجز",
+  "groupDevicesCount": "{count} أجهزة",
+  "@groupDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBadge": "حجز جماعي · {count} أجهزة",
+  "@groupBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupQrNote": "رمز QR واحد لكل الأجهزة. اعرضه في المكتب.",
+  "groupTotalLabel": "مجموع كل الأجهزة",
+  "groupPaymentsHeading": "دفع كل الأجهزة",
+  "groupHandoverTitle": "تسليم جماعي",
+  "groupNotFound": "لا توجد حجوزات لرمز المجموعة هذا.",
+  "groupRecordPayment": "تسجيل دفع كل الأجهزة ({amount})",
+  "@groupRecordPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupScanStep": "امسح ملصق كل جهاز",
+  "groupScanStepExplain": "امسح جهازًا جهازًا. عند مسح الكل سلّمها معًا.",
+  "groupScanDevice": "مسح",
+  "groupScannedUnit": "تم مسح: {unit}",
+  "@groupScannedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "groupHandOverAll": "تسليم كل الأجهزة ({count})",
+  "@groupHandOverAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHandoverDone": "تم تسليم كل الأجهزة",
+  "groupHandoverDoneBody": "تم تسليم {count} أجهزة معًا.",
+  "@groupHandoverDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errTooManyInGroup": "تحتوي السلة على جهاز واحد إلى 3 أجهزة.",
+  "errDuplicateUnit": "تم مسح الجهاز نفسه مرتين. امسح كل جهاز مرة واحدة."
 }

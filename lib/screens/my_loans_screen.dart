@@ -15,6 +15,7 @@ import '../widgets/skeleton.dart';
 import '../widgets/stat_chip.dart';
 import '../widgets/status_badge.dart';
 import 'damage_report_screen.dart';
+import 'group_confirm_screen.dart';
 import 'reservation_confirm_screen.dart';
 
 /// My bookings (FR-8, F4, F6): active loans (overdue flagged), reserved
@@ -73,11 +74,14 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
     final l = context.l10n;
     final now = JerusalemTime.now();
     final active = all.where((r) => r.isActive).toList();
-    final reserved =
-        all.where((r) => effectiveStatus(r, now) == ReservationStatus.reserved).toList()
-          ..sort((a, b) => a.startDate.compareTo(b.startDate));
+    final reserved = all
+        .where((r) => effectiveStatus(r, now) == ReservationStatus.reserved)
+        .toList()
+      ..sort((a, b) => a.startDate.compareTo(b.startDate));
     final history = all
-        .where((r) => !r.isActive && effectiveStatus(r, now) != ReservationStatus.reserved)
+        .where((r) =>
+            !r.isActive &&
+            effectiveStatus(r, now) != ReservationStatus.reserved)
         .toList();
     final onTime = history
         .where((r) => r.status == ReservationStatus.returned && r.lateDays == 0)
@@ -86,8 +90,8 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
     if (all.isEmpty) {
       return Padding(
         padding: const EdgeInsetsDirectional.only(top: 60),
-        child: EmptyState(
-            icon: Icons.assignment_outlined, message: l.noLoansYet),
+        child:
+            EmptyState(icon: Icons.assignment_outlined, message: l.noLoansYet),
       );
     }
     final overdueCount = active.where((r) => r.isOverdueAt(now)).length;
@@ -130,28 +134,185 @@ class _MyLoansScreenState extends State<MyLoansScreen> {
               child: Text(l.noActiveLoans,
                   style: const TextStyle(color: AppColors.muted)),
             ),
-          for (final r in active)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: _ActiveCard(reservation: r, user: widget.user, now: now),
+          for (final c in groupedByBasket(active))
+            _clustered(
+              c,
+              (r) => _ActiveCard(reservation: r, user: widget.user, now: now),
             ),
           if (reserved.isNotEmpty) ...[
             const SizedBox(height: 24),
             _Heading(l.reservedHeading(reserved.length)),
-            for (final r in reserved)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: _ReservedCard(reservation: r, user: widget.user),
-              ),
+            for (final c in groupedByBasket(reserved))
+              if (c.length > 1)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: _ReservedGroupCard(group: c, user: widget.user),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: _ReservedCard(reservation: c.first, user: widget.user),
+                ),
           ],
           const SizedBox(height: 24),
           _Heading(l.historyHeading(history.length)),
-          for (final r in history)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: _HistoryRow(reservation: r, now: now, user: widget.user),
+          for (final c in groupedByBasket(history))
+            _clustered(
+              c,
+              (r) => _HistoryRow(reservation: r, now: now, user: widget.user),
             ),
         ],
+      ),
+    );
+  }
+
+  /// One reservation as is; the devices of one basket together in a box.
+  Widget _clustered(
+      List<Reservation> cluster, Widget Function(Reservation) card) {
+    if (cluster.length == 1) {
+      return Padding(
+          padding: const EdgeInsets.only(top: 12), child: card(cluster.first));
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: _GroupBox(
+        key: Key('group-box-${cluster.first.groupId}'),
+        user: widget.user,
+        group: cluster,
+        children: [
+          for (final r in cluster)
+            Padding(padding: const EdgeInsets.only(top: 8), child: card(r)),
+        ],
+      ),
+    );
+  }
+}
+
+/// F10: reservations that belong to one basket are shown together. The list
+/// keeps its order; a basket appears where its first member was. Bookings
+/// without a group stay alone.
+List<List<Reservation>> groupedByBasket(List<Reservation> list) {
+  final result = <List<Reservation>>[];
+  final byGroup = <String, List<Reservation>>{};
+  for (final r in list) {
+    final g = r.groupId;
+    if (g == null) {
+      result.add([r]);
+    } else if (byGroup.containsKey(g)) {
+      byGroup[g]!.add(r);
+    } else {
+      final cluster = [r];
+      byGroup[g] = cluster;
+      result.add(cluster);
+    }
+  }
+  return result;
+}
+
+void _openGroup(BuildContext context, AppUser user, String groupId) =>
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => GroupConfirmScreen(user: user, groupId: groupId),
+    ));
+
+class _GroupBox extends StatelessWidget {
+  const _GroupBox(
+      {super.key,
+      required this.user,
+      required this.group,
+      required this.children});
+
+  final AppUser user;
+  final List<Reservation> group;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.teal.withValues(alpha: 0.5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          InkWell(
+            onTap: () => _openGroup(context, user, group.first.groupId!),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(
+                children: [
+                  const Icon(Icons.shopping_basket_outlined,
+                      size: 18, color: AppColors.teal),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(l.groupBadge(group.length),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w800, fontSize: 13)),
+                  ),
+                  const Icon(Icons.chevron_right_rounded, size: 20),
+                ],
+              ),
+            ),
+          ),
+          ...children,
+        ],
+      ),
+    );
+  }
+}
+
+/// A basket still waiting for pickup: one card with the group QR.
+class _ReservedGroupCard extends StatelessWidget {
+  const _ReservedGroupCard({required this.group, required this.user});
+
+  final List<Reservation> group;
+  final AppUser user;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = context.lang;
+    final first = group.first;
+    return InkWell(
+      key: Key('group-card-${first.groupId}'),
+      borderRadius: BorderRadius.circular(20),
+      onTap: () => _openGroup(context, user, first.groupId!),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.sand,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.qr_code_2_rounded, color: AppColors.ink, size: 34),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.groupBadge(group.length),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w800, fontSize: 15)),
+                  Text(group.map((r) => r.titleFor(lang)).join(' · '),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 12)),
+                  Text(
+                      l.bookingRange(formatDay(first.startDate, lang),
+                          formatDay(first.endDate, lang), first.days),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 12)),
+                  Text(l.tapToShowQr,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w700, fontSize: 12)),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right_rounded),
+          ],
+        ),
       ),
     );
   }
@@ -169,8 +330,7 @@ class _Heading extends StatelessWidget {
 
 void _openQr(BuildContext context, AppUser user, Reservation r) =>
     Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) =>
-          ReservationConfirmScreen(user: user, reservationId: r.id),
+      builder: (_) => ReservationConfirmScreen(user: user, reservationId: r.id),
     ));
 
 class _ActiveCard extends StatelessWidget {
@@ -187,7 +347,8 @@ class _ActiveCard extends StatelessWidget {
     final l = context.l10n;
     final lang = context.lang;
     final overdue = r.isOverdueAt(now);
-    final daysLeft = r.endDate.difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+    final daysLeft =
+        r.endDate.difference(DateTime.utc(now.year, now.month, now.day)).inDays;
     final handedOver = r.handedOverAt;
     final canReport = handedOver != null &&
         LoanRules.canReportDamage(handedOver, DateTime.now());
@@ -262,7 +423,8 @@ class _ActiveCard extends StatelessWidget {
                   onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => DamageReportScreen(reservation: r),
                   )),
-                  icon: const Icon(Icons.report_gmailerrorred_outlined, size: 20),
+                  icon:
+                      const Icon(Icons.report_gmailerrorred_outlined, size: 20),
                   label: Text(l.reportDamageAction),
                 ),
               )
@@ -348,7 +510,8 @@ class _HistoryRow extends StatelessWidget {
     final status = effectiveStatus(r, now);
     final refund = r.payment.depositRefund;
     final lines = [
-      l.bookingRange(formatDay(r.startDate, lang), formatDay(r.endDate, lang), r.days),
+      l.bookingRange(
+          formatDay(r.startDate, lang), formatDay(r.endDate, lang), r.days),
       if (r.lateDays > 0) l.lateDaysNote(r.lateDays),
       if (refund != null) l.depositRefundedNote(formatMoney(refund)),
       if (r.missingComponents.isNotEmpty)

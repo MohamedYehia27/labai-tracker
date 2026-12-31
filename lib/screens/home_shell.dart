@@ -87,6 +87,7 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
+    if (!widget.user.isStaff) Services.cart.attach(widget.user.uid);
     _checkAccess();
     Services.reminders.init().catchError((_) {});
     _sub = Services.reservations.watchMine(widget.user.uid).listen((list) {

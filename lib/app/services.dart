@@ -7,6 +7,7 @@ import '../data/reservation_repository.dart';
 import '../data/shift_repository.dart';
 import '../data/staff_roster_repository.dart';
 import '../services/reminder_service.dart';
+import 'cart_controller.dart';
 import 'locale_controller.dart';
 
 /// Single place that holds the app's services.
@@ -21,6 +22,7 @@ class Services {
   static CatalogSource catalog = CatalogRepository();
   static ReservationRepository reservations = ReservationRepository();
   static StaffRosterRepository roster = StaffRosterRepository();
+  static final CartController cart = CartController();
   static final ShiftRepository shifts = ShiftRepository();
   static final ReminderService reminders = ReminderService();
   static final DamageRepository damage = DamageRepository();
@@ -36,6 +38,7 @@ class Services {
     } catch (_) {
       // A reminder that cannot be removed must not stop the sign out.
     }
+    cart.detach();
     await catalog.reset();
     await auth.signOut();
   }

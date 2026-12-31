@@ -1326,4 +1326,152 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accessLostBody =>
       'Your access was removed or disabled by the admin. You will be signed out.';
+
+  @override
+  String get cartTitle => 'Booking basket';
+
+  @override
+  String cartTooltip(int count) {
+    return 'Booking basket, $count devices';
+  }
+
+  @override
+  String get cartAddAction => 'Add to basket';
+
+  @override
+  String get cartAdded => 'Added to the basket';
+
+  @override
+  String cartFullNote(int max) {
+    return 'The basket holds up to $max devices.';
+  }
+
+  @override
+  String get cartEmptyTitle => 'Your basket is empty';
+
+  @override
+  String get cartEmptyHint =>
+      'Open a device page and tap \"Add to basket\" to book several devices at once.';
+
+  @override
+  String get cartSameDatesNote =>
+      'One pickup day and one duration apply to all devices.';
+
+  @override
+  String cartDevicesHeading(int count) {
+    return 'Devices ($count)';
+  }
+
+  @override
+  String get cartAvailable => 'Available on these dates';
+
+  @override
+  String get cartUnavailable => 'Not available on these dates';
+
+  @override
+  String get cartRemoveTooltip => 'Remove from basket';
+
+  @override
+  String cartDeviceCost(String rent, String deposit) {
+    return 'Rent $rent · deposit $deposit';
+  }
+
+  @override
+  String get cartNoPrice =>
+      'This device has no price yet; remove it to continue.';
+
+  @override
+  String get cartTotalRent => 'Total rent';
+
+  @override
+  String get cartTotalDeposit => 'Total deposit (20%)';
+
+  @override
+  String get cartGrandTotal => 'Grand total';
+
+  @override
+  String cartConfirmAction(int count) {
+    return 'Confirm booking of $count devices';
+  }
+
+  @override
+  String get cartBlockedUnavailable =>
+      'Remove the red device or change the dates to continue.';
+
+  @override
+  String cartBlockedLimit(int open, int items, int max) {
+    return 'You have $open open bookings. With $items devices in the basket you would pass the limit of $max. Remove devices or finish a booking first.';
+  }
+
+  @override
+  String get groupBookingTitle => 'Group booking';
+
+  @override
+  String get groupBookingConfirmed => 'Booking confirmed';
+
+  @override
+  String groupDevicesCount(int count) {
+    return '$count devices';
+  }
+
+  @override
+  String groupBadge(int count) {
+    return 'Group booking · $count devices';
+  }
+
+  @override
+  String get groupQrNote =>
+      'One QR code for all devices. Show it at the office.';
+
+  @override
+  String get groupTotalLabel => 'Total of all devices';
+
+  @override
+  String get groupPaymentsHeading => 'Payment for all devices';
+
+  @override
+  String get groupHandoverTitle => 'Group handover';
+
+  @override
+  String get groupNotFound => 'No bookings found for this group code.';
+
+  @override
+  String groupRecordPayment(String amount) {
+    return 'Record payment for all devices ($amount)';
+  }
+
+  @override
+  String get groupScanStep => 'Scan the sticker of each device';
+
+  @override
+  String get groupScanStepExplain =>
+      'Scan one device at a time. When all are scanned, hand them over together.';
+
+  @override
+  String get groupScanDevice => 'Scan';
+
+  @override
+  String groupScannedUnit(String unit) {
+    return 'Scanned: $unit';
+  }
+
+  @override
+  String groupHandOverAll(int count) {
+    return 'Hand over all $count devices';
+  }
+
+  @override
+  String get groupHandoverDone => 'All devices handed over';
+
+  @override
+  String groupHandoverDoneBody(int count) {
+    return '$count devices were handed over together.';
+  }
+
+  @override
+  String get errTooManyInGroup => 'A basket holds between 1 and 3 devices.';
+
+  @override
+  String get errDuplicateUnit =>
+      'The same device was scanned twice. Scan each device once.';
 }

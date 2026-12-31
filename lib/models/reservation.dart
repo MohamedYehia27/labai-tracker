@@ -34,6 +34,7 @@ class Reservation {
     this.lateDays = 0,
     this.damageCharge = 0,
     this.staffNote = '',
+    this.groupId,
   });
 
   final String id;
@@ -70,6 +71,10 @@ class Reservation {
   final int damageCharge;
   final String staffNote;
 
+  /// F10: set when the booking was made from the basket; all bookings of one
+  /// basket share it (collection `reservationGroups`).
+  final String? groupId;
+
   String get unitCode => unitId;
   String get qr => ReservationRules.qrFor(id);
   bool get isActive => status == ReservationStatus.active;
@@ -85,8 +90,8 @@ class Reservation {
       status: status, startDate: startDate, now: now);
 
   /// F6-8: an active loan past its last day.
-  bool isOverdueAt(DateTime now) => ReservationRules.isOverdue(
-      status: status, endDate: endDate, now: now);
+  bool isOverdueAt(DateTime now) =>
+      ReservationRules.isOverdue(status: status, endDate: endDate, now: now);
 
   factory Reservation.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? const <String, dynamic>{};
@@ -124,6 +129,7 @@ class Reservation {
       lateDays: (d['lateDays'] as num?)?.toInt() ?? 0,
       damageCharge: (d['damageCharge'] as num?)?.toInt() ?? 0,
       staffNote: d['staffNote'] as String? ?? '',
+      groupId: d['groupId'] as String?,
     );
   }
 }

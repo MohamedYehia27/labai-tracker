@@ -31,6 +31,8 @@ String friendlyError(BuildContext context, Object error) {
       ReservationError.cannotCancel => l.errCannotCancel,
       ReservationError.reportWindowClosed => l.errReportWindowClosed,
       ReservationError.alreadyReported => l.errAlreadyReported,
+      ReservationError.tooManyInGroup => l.errTooManyInGroup,
+      ReservationError.duplicateUnit => l.errDuplicateUnit,
     };
   }
   final text = error.toString();

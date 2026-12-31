@@ -1309,4 +1309,149 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get accessLostBody =>
       'הגישה שלך הוסרה או הושבתה על ידי המנהל. תתבצע יציאה מהחשבון.';
+
+  @override
+  String get cartTitle => 'סל הזמנות';
+
+  @override
+  String cartTooltip(int count) {
+    return 'סל הזמנות, $count מכשירים';
+  }
+
+  @override
+  String get cartAddAction => 'הוסף לסל';
+
+  @override
+  String get cartAdded => 'נוסף לסל';
+
+  @override
+  String cartFullNote(int max) {
+    return 'הסל מכיל עד $max מכשירים.';
+  }
+
+  @override
+  String get cartEmptyTitle => 'הסל שלך ריק';
+
+  @override
+  String get cartEmptyHint =>
+      'פתחו דף מכשיר ולחצו \"הוסף לסל\" כדי להזמין כמה מכשירים בבת אחת.';
+
+  @override
+  String get cartSameDatesNote => 'יום איסוף אחד ומשך אחד לכל המכשירים.';
+
+  @override
+  String cartDevicesHeading(int count) {
+    return 'מכשירים ($count)';
+  }
+
+  @override
+  String get cartAvailable => 'זמין בתאריכים אלה';
+
+  @override
+  String get cartUnavailable => 'לא זמין בתאריכים אלה';
+
+  @override
+  String get cartRemoveTooltip => 'הסר מהסל';
+
+  @override
+  String cartDeviceCost(String rent, String deposit) {
+    return 'שכירות $rent · פיקדון $deposit';
+  }
+
+  @override
+  String get cartNoPrice => 'אין עדיין מחיר למכשיר זה; הסירו אותו כדי להמשיך.';
+
+  @override
+  String get cartTotalRent => 'סך השכירות';
+
+  @override
+  String get cartTotalDeposit => 'סך הפיקדון (20%)';
+
+  @override
+  String get cartGrandTotal => 'סך הכל';
+
+  @override
+  String cartConfirmAction(int count) {
+    return 'אישור הזמנת $count מכשירים';
+  }
+
+  @override
+  String get cartBlockedUnavailable =>
+      'הסירו את המכשיר באדום או שנו תאריכים כדי להמשיך.';
+
+  @override
+  String cartBlockedLimit(int open, int items, int max) {
+    return 'יש לך $open הזמנות פתוחות. עם $items מכשירים בסל תעברו את המגבלה של $max. הסירו מכשירים או סיימו הזמנה קודם.';
+  }
+
+  @override
+  String get groupBookingTitle => 'הזמנה קבוצתית';
+
+  @override
+  String get groupBookingConfirmed => 'ההזמנה אושרה';
+
+  @override
+  String groupDevicesCount(int count) {
+    return '$count מכשירים';
+  }
+
+  @override
+  String groupBadge(int count) {
+    return 'הזמנה קבוצתית · $count מכשירים';
+  }
+
+  @override
+  String get groupQrNote => 'קוד QR אחד לכל המכשירים. הציגו אותו במשרד.';
+
+  @override
+  String get groupTotalLabel => 'סך כל המכשירים';
+
+  @override
+  String get groupPaymentsHeading => 'תשלום לכל המכשירים';
+
+  @override
+  String get groupHandoverTitle => 'מסירה קבוצתית';
+
+  @override
+  String get groupNotFound => 'לא נמצאו הזמנות לקוד הקבוצה הזה.';
+
+  @override
+  String groupRecordPayment(String amount) {
+    return 'רישום תשלום לכל המכשירים ($amount)';
+  }
+
+  @override
+  String get groupScanStep => 'סרקו את המדבקה של כל מכשיר';
+
+  @override
+  String get groupScanStepExplain =>
+      'סרקו מכשיר אחד בכל פעם. כשכולם נסרקו, מסרו את כולם יחד.';
+
+  @override
+  String get groupScanDevice => 'סרוק';
+
+  @override
+  String groupScannedUnit(String unit) {
+    return 'נסרק: $unit';
+  }
+
+  @override
+  String groupHandOverAll(int count) {
+    return 'מסירת כל $count המכשירים';
+  }
+
+  @override
+  String get groupHandoverDone => 'כל המכשירים נמסרו';
+
+  @override
+  String groupHandoverDoneBody(int count) {
+    return '$count מכשירים נמסרו יחד.';
+  }
+
+  @override
+  String get errTooManyInGroup => 'הסל מכיל בין מכשיר אחד ל-3 מכשירים.';
+
+  @override
+  String get errDuplicateUnit =>
+      'אותו מכשיר נסרק פעמיים. סרקו כל מכשיר פעם אחת.';
 }

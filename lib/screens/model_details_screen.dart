@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import '../domain/format.dart';
 import '../domain/pricing_rules.dart';
 import '../l10n/l10n.dart';
+import '../app/services.dart';
 import '../models/app_user.dart';
 import '../models/catalog.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../domain/cart_rules.dart';
+import '../widgets/cart_button.dart';
 import '../widgets/catalog_builder.dart';
 import '../widgets/category_visuals.dart';
 import '../widgets/equipment_card.dart';
@@ -19,7 +22,8 @@ import 'reserve_screen.dart';
 /// Equipment details: hero, configuration choice, pickup branches, box
 /// contents checked by the AI on return, similar models and the borrow CTA.
 class ModelDetailsScreen extends StatefulWidget {
-  const ModelDetailsScreen({super.key, required this.user, required this.modelId});
+  const ModelDetailsScreen(
+      {super.key, required this.user, required this.modelId});
 
   final AppUser user;
   final String modelId;
@@ -30,6 +34,18 @@ class ModelDetailsScreen extends StatefulWidget {
 
 class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
   int _config = 0;
+
+  Future<void> _addToCart(EquipmentModel model, String? configName) async {
+    final l = context.l10n;
+    final ok = await Services.cart
+        .add(CartItem(modelId: model.id, configName: configName));
+    if (!mounted) return;
+    if (ok) {
+      showMessage(context, l.cartAdded);
+    } else {
+      showMessage(context, l.cartFullNote(CartRules.maxItems), error: true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +77,10 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
     final category = catalog.category(model.categoryId);
     final color = category.color;
     final configs = model.configurations.isEmpty
-        ? [ModelConfiguration(name: context.l10n.defaultConfigName, specs: model.specs)]
+        ? [
+            ModelConfiguration(
+                name: context.l10n.defaultConfigName, specs: model.specs)
+          ]
         : model.configurations;
     final selected = configs[_config.clamp(0, configs.length - 1)];
     final configFilter = model.configurations.isEmpty ? null : selected.name;
@@ -72,11 +91,14 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
 
     final branchRows = [
       for (final b in catalog.branches)
-        if (catalog.total(model.id, configName: configFilter, branchId: b.id) > 0)
+        if (catalog.total(model.id, configName: configFilter, branchId: b.id) >
+            0)
           (
             branch: b,
-            free: catalog.free(model.id, configName: configFilter, branchId: b.id),
-            total: catalog.total(model.id, configName: configFilter, branchId: b.id),
+            free: catalog.free(model.id,
+                configName: configFilter, branchId: b.id),
+            total: catalog.total(model.id,
+                configName: configFilter, branchId: b.id),
           ),
     ];
     final similar = catalog
@@ -115,21 +137,27 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Material(
-                    color: AppColors.tealDark,
-                    shape: const CircleBorder(),
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () => Navigator.of(context).maybePop(),
-                      child: Tooltip(
-                        message: l.back,
-                        child: const SizedBox.square(
-                          dimension: 48,
-                          child:
-                              Icon(Icons.arrow_back_rounded, color: Colors.white),
+                  Row(
+                    children: [
+                      Material(
+                        color: AppColors.tealDark,
+                        shape: const CircleBorder(),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => Navigator.of(context).maybePop(),
+                          child: Tooltip(
+                            message: l.back,
+                            child: const SizedBox.square(
+                              dimension: 48,
+                              child: Icon(Icons.arrow_back_rounded,
+                                  color: Colors.white),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                      const Spacer(),
+                      CartButton(user: widget.user),
+                    ],
                   ),
                   const SizedBox(height: 12),
                   Center(
@@ -254,7 +282,10 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                                         style: const TextStyle(
                                             fontWeight: FontWeight.w800)),
                                     Text(
-                                        [r.branch.hours.of(lang), r.branch.location.of(lang)]
+                                        [
+                                          r.branch.hours.of(lang),
+                                          r.branch.location.of(lang)
+                                        ]
                                             .where((s) => s.isNotEmpty)
                                             .join(' · '),
                                         style: const TextStyle(
@@ -357,7 +388,8 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                           model.hasPrice
                               ? l.pricePerDayDeposit(
                                   formatMoney(model.dailyPrice!),
-                                  formatMoney(PricingRules.deposit(model.deviceValue!)))
+                                  formatMoney(
+                                      PricingRules.deposit(model.deviceValue!)))
                               : l.errNoPrice,
                           style: const TextStyle(
                               color: AppColors.muted,
@@ -379,6 +411,18 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                                 configName: configFilter),
                           )),
                 ),
+                if (!widget.user.isStaff)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: OutlinedButton.icon(
+                      key: const Key('add-to-cart'),
+                      style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48)),
+                      onPressed: () => _addToCart(model, configFilter),
+                      icon: const Icon(Icons.add_shopping_cart_rounded),
+                      label: Text(l.cartAddAction),
+                    ),
+                  ),
                 if (widget.user.isStaff)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),

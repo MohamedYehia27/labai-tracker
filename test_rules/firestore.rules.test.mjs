@@ -52,6 +52,9 @@ beforeEach(async () => {
     await setDoc(doc(db, 'users/disabled1'), { fullName: 'Dan', role: 'staff' });
     await setDoc(doc(db, 'users/disabled1/private/auth'), { code: '333333' });
     await setDoc(doc(db, 'models/latitude-5440'), { name: 'Latitude', dailyPrice: 15, deviceValue: 5000 });
+    await setDoc(doc(db, 'units/L-08'), { modelId: 'latitude-5440', status: 'available', bookings: [] });
+    await setDoc(doc(db, 'units/L-09'), { modelId: 'latitude-5440', status: 'available', bookings: [] });
+    await setDoc(doc(db, 'units/L-10'), { modelId: 'latitude-5440', status: 'available', bookings: [] });
     await setDoc(doc(db, 'models/cheap'), { name: 'Cheap', dailyPrice: 1, deviceValue: 100 });
     await setDoc(doc(db, 'units/L-07'), {
       modelId: 'latitude-5440', status: 'available',
@@ -956,4 +959,136 @@ test('an account without its private login code is refused (very old accounts)',
   });
   await assertFails(getDocs(query(collection(as('nocode'), 'shifts'), where('uid', '==', 'nocode'))));
   await assertFails(getDoc(doc(as('nocode'), 'openShifts/nocode')));
+});
+
+// ---------- basket bookings (reservationGroups) ----------
+// What the app does to confirm a basket: the group, every reservation and
+// every unit entry, in one batch (a transaction in the app).
+const UNITS = ['L-07', 'L-08', 'L-09', 'L-10'];
+const groupDoc = (ids, over = {}) => ({
+  userId: 'alice', userName: 'Alice', startDate: '2026-12-20', endDate: '2026-12-26',
+  days: 7, reservationIds: ids, count: ids.length, createdAt: serverTimestamp(), ...over,
+});
+const bookGroup = (gid, ids, { uid = 'alice', group = {}, res = {}, perRes = {} } = {}) => {
+  const db = as(uid);
+  const batch = writeBatch(db);
+  batch.set(doc(db, `reservationGroups/${gid}`), groupDoc(ids, group));
+  ids.forEach((id, i) => {
+    batch.set(doc(db, `reservations/${id}`),
+      resDoc({ unitId: UNITS[i], groupId: gid, userId: uid, ...res, ...(perRes[id] ?? {}) }));
+    const base = UNITS[i] === 'L-07' ? [entry('other', '2026-12-01', '2026-12-03')] : [];
+    batch.update(doc(db, `units/${UNITS[i]}`), { bookings: [...base, entry(id)], updatedAt: serverTimestamp() });
+  });
+  return batch.commit();
+};
+
+test('a basket of 1, 2 or 3 devices is created in one transaction', async () => {
+  await assertSucceeds(bookGroup('g1', ['a1', 'a2', 'a3']));
+  const g = (await getDoc(doc(as('alice'), 'reservationGroups/g1'))).data();
+  if (g.count !== 3 || g.reservationIds.length !== 3) throw new Error('group not stored');
+});
+
+test('a basket of one and of two devices', async () => {
+  await assertSucceeds(bookGroup('g2', ['b1']));
+});
+
+test('a basket of two devices', async () => {
+  await assertSucceeds(bookGroup('g3', ['c1', 'c2']));
+});
+
+test('four devices are refused', async () => {
+  await assertFails(bookGroup('g4', ['d1', 'd2', 'd3', 'd4']));
+});
+
+test('an empty group is refused', async () => {
+  const db = as('alice');
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'reservationGroups/g5'), groupDoc([]));
+  await assertFails(batch.commit());
+});
+
+test('one wrongly priced device fails the whole basket (all or nothing)', async () => {
+  await assertFails(bookGroup('g6', ['e1', 'e2'], { perRes: { e2: { dailyPrice: 1, payment: payOf({ totalAmount: 7, schedule: [{ number: 1, amount: 7, paid: false, paidAt: null }] }) } } }));
+  await assertFails(bookGroup('g7', ['f1', 'f2'], { perRes: { f2: { payment: payOf({ depositAmount: 0 }) } } }));
+  await assertFails(bookGroup('g8', ['h1', 'h2'], { perRes: { h1: { days: 3 } } }));
+});
+
+test('the group belongs to the student who books it', async () => {
+  // bob creates a group in alice's name
+  const db = as('bob');
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'reservationGroups/g9'), groupDoc(['i1']));
+  batch.set(doc(db, 'reservations/i1'), resDoc({ groupId: 'g9', userId: 'alice' }));
+  await assertFails(batch.commit());
+  // alice puts bob's reservation into her group
+  await assertFails(bookGroup('g10', ['j1', 'j2'], { perRes: { j2: { userId: 'bob' } } }));
+});
+
+test('the group and its reservations must share the dates and days', async () => {
+  await assertFails(bookGroup('g11', ['k1'], { group: { endDate: '2026-12-27', days: 8 } }));
+  await assertFails(bookGroup('g12', ['l1'], { group: { days: 6 } }));
+  await assertFails(bookGroup('g13', ['m1'], { group: { startDate: '2026-12-21', endDate: '2026-12-27' } }));
+});
+
+test('the group lists exactly its reservations', async () => {
+  // lists a reservation that does not exist
+  const db = as('alice');
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'reservationGroups/g14'), groupDoc(['n1', 'ghost']));
+  batch.set(doc(db, 'reservations/n1'), resDoc({ groupId: 'g14' }));
+  batch.update(doc(db, 'units/L-07'), { bookings: [entry('other', '2026-12-01', '2026-12-03'), entry('n1')] });
+  await assertFails(batch.commit());
+  // a repeated id
+  await assertFails(bookGroup('g15', ['o1', 'o1']));
+  // count that does not match
+  await assertFails(bookGroup('g16', ['p1', 'p2'], { group: { count: 1 } }));
+});
+
+test('a reservation cannot name a group that does not list it', async () => {
+  // a reservation tagged with alice's existing group by bob
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'reservationGroups/old'), groupDoc(['x1']));
+  });
+  const db = as('bob');
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'reservations/q1'), resDoc({ userId: 'bob', groupId: 'old' }));
+  batch.update(doc(db, 'units/L-08'), { bookings: [entry('q1')] });
+  await assertFails(batch.commit());
+  // and with a group that does not exist at all
+  const b2 = writeBatch(db);
+  b2.set(doc(db, 'reservations/q2'), resDoc({ userId: 'bob', groupId: 'nope' }));
+  b2.update(doc(db, 'units/L-08'), { bookings: [entry('q2')] });
+  await assertFails(b2.commit());
+});
+
+test('a group document cannot be created on its own, with extra fields, or twice', async () => {
+  await assertFails(setDoc(doc(as('alice'), 'reservationGroups/r1'), groupDoc(['mine'])));
+  await assertFails(bookGroup('g17', ['s1'], { group: { total: 1 } }));
+  await assertSucceeds(bookGroup('g18', ['t1']));
+  await assertFails(setDoc(doc(as('alice'), 'reservationGroups/g18'), groupDoc(['t1'])));
+});
+
+test('groups are readable by their student and staff only, and never changed or deleted', async () => {
+  await assertSucceeds(bookGroup('g19', ['u1']));
+  await assertSucceeds(getDoc(doc(as('alice'), 'reservationGroups/g19')));
+  await assertSucceeds(getDoc(doc(as('staff1'), 'reservationGroups/g19')));
+  await assertSucceeds(getDoc(doc(as('admin1'), 'reservationGroups/g19')));
+  await assertFails(getDoc(doc(as('bob'), 'reservationGroups/g19')));
+  await assertFails(updateDoc(doc(as('alice'), 'reservationGroups/g19'), { count: 2 }));
+  await assertFails(updateDoc(doc(as('staff1'), 'reservationGroups/g19'), { count: 2 }));
+  await assertFails(deleteDoc(doc(as('alice'), 'reservationGroups/g19')));
+  await assertFails(deleteDoc(doc(as('admin1'), 'reservationGroups/g19')));
+});
+
+test('staff hand over every reservation of a group in one batch; a student cannot', async () => {
+  await assertSucceeds(bookGroup('g20', ['v1', 'v2']));
+  const staff = as('staff1');
+  const batch = writeBatch(staff);
+  ['v1', 'v2'].forEach((id) => batch.update(doc(staff, `reservations/${id}`), { status: 'active' }));
+  await assertSucceeds(batch.commit());
+  await assertFails(updateDoc(doc(as('alice'), 'reservations/v1'), { status: 'returned' }));
+});
+
+test('a single booking without a group still works', async () => {
+  await assertSucceeds(book('single1', {}));
 });

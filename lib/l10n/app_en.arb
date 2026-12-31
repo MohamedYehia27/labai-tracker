@@ -975,5 +975,137 @@
   "staffRemoved": "{name} was removed.",
   "@staffRemoved": {"placeholders": {"name": {"type": "String"}}},
   "accessLostTitle": "Access removed",
-  "accessLostBody": "Your access was removed or disabled by the admin. You will be signed out."
+  "accessLostBody": "Your access was removed or disabled by the admin. You will be signed out.",
+  "cartTitle": "Booking basket",
+  "cartTooltip": "Booking basket, {count} devices",
+  "@cartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAddAction": "Add to basket",
+  "cartAdded": "Added to the basket",
+  "cartFullNote": "The basket holds up to {max} devices.",
+  "@cartFullNote": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmptyTitle": "Your basket is empty",
+  "cartEmptyHint": "Open a device page and tap \"Add to basket\" to book several devices at once.",
+  "cartSameDatesNote": "One pickup day and one duration apply to all devices.",
+  "cartDevicesHeading": "Devices ({count})",
+  "@cartDevicesHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAvailable": "Available on these dates",
+  "cartUnavailable": "Not available on these dates",
+  "cartRemoveTooltip": "Remove from basket",
+  "cartDeviceCost": "Rent {rent} · deposit {deposit}",
+  "@cartDeviceCost": {
+    "placeholders": {
+      "rent": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "cartNoPrice": "This device has no price yet; remove it to continue.",
+  "cartTotalRent": "Total rent",
+  "cartTotalDeposit": "Total deposit (20%)",
+  "cartGrandTotal": "Grand total",
+  "cartConfirmAction": "Confirm booking of {count} devices",
+  "@cartConfirmAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartBlockedUnavailable": "Remove the red device or change the dates to continue.",
+  "cartBlockedLimit": "You have {open} open bookings. With {items} devices in the basket you would pass the limit of {max}. Remove devices or finish a booking first.",
+  "@cartBlockedLimit": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBookingTitle": "Group booking",
+  "groupBookingConfirmed": "Booking confirmed",
+  "groupDevicesCount": "{count} devices",
+  "@groupDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBadge": "Group booking · {count} devices",
+  "@groupBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupQrNote": "One QR code for all devices. Show it at the office.",
+  "groupTotalLabel": "Total of all devices",
+  "groupPaymentsHeading": "Payment for all devices",
+  "groupHandoverTitle": "Group handover",
+  "groupNotFound": "No bookings found for this group code.",
+  "groupRecordPayment": "Record payment for all devices ({amount})",
+  "@groupRecordPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupScanStep": "Scan the sticker of each device",
+  "groupScanStepExplain": "Scan one device at a time. When all are scanned, hand them over together.",
+  "groupScanDevice": "Scan",
+  "groupScannedUnit": "Scanned: {unit}",
+  "@groupScannedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "groupHandOverAll": "Hand over all {count} devices",
+  "@groupHandOverAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHandoverDone": "All devices handed over",
+  "groupHandoverDoneBody": "{count} devices were handed over together.",
+  "@groupHandoverDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errTooManyInGroup": "A basket holds between 1 and 3 devices.",
+  "errDuplicateUnit": "The same device was scanned twice. Scan each device once."
 }

@@ -1333,4 +1333,149 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accessLostBody =>
       'أُزيل دخولك أو عُطّل من قبل المدير. سيتم تسجيل خروجك.';
+
+  @override
+  String get cartTitle => 'سلة الحجز';
+
+  @override
+  String cartTooltip(int count) {
+    return 'سلة الحجز، $count أجهزة';
+  }
+
+  @override
+  String get cartAddAction => 'أضف للسلة';
+
+  @override
+  String get cartAdded => 'تمت الإضافة إلى السلة';
+
+  @override
+  String cartFullNote(int max) {
+    return 'تتسع السلة لـ $max أجهزة كحد أقصى.';
+  }
+
+  @override
+  String get cartEmptyTitle => 'سلتك فارغة';
+
+  @override
+  String get cartEmptyHint =>
+      'افتح صفحة جهاز واضغط «أضف للسلة» لتحجز عدة أجهزة دفعة واحدة.';
+
+  @override
+  String get cartSameDatesNote => 'يوم استلام واحد ومدة واحدة لكل الأجهزة.';
+
+  @override
+  String cartDevicesHeading(int count) {
+    return 'الأجهزة ($count)';
+  }
+
+  @override
+  String get cartAvailable => 'متاح في هذه التواريخ';
+
+  @override
+  String get cartUnavailable => 'غير متاح في هذه التواريخ';
+
+  @override
+  String get cartRemoveTooltip => 'إزالة من السلة';
+
+  @override
+  String cartDeviceCost(String rent, String deposit) {
+    return 'الإيجار $rent · التأمين $deposit';
+  }
+
+  @override
+  String get cartNoPrice => 'لا يوجد سعر لهذا الجهاز بعد؛ أزله للمتابعة.';
+
+  @override
+  String get cartTotalRent => 'مجموع الإيجار';
+
+  @override
+  String get cartTotalDeposit => 'مجموع التأمين (20%)';
+
+  @override
+  String get cartGrandTotal => 'الإجمالي الكلي';
+
+  @override
+  String cartConfirmAction(int count) {
+    return 'تأكيد حجز $count أجهزة';
+  }
+
+  @override
+  String get cartBlockedUnavailable =>
+      'أزل الجهاز المعلَّم بالأحمر أو غيّر التواريخ للمتابعة.';
+
+  @override
+  String cartBlockedLimit(int open, int items, int max) {
+    return 'لديك $open حجوزات مفتوحة. مع $items أجهزة في السلة ستتجاوز الحد الأقصى $max. أزل أجهزة أو أنهِ حجزًا أولًا.';
+  }
+
+  @override
+  String get groupBookingTitle => 'حجز جماعي';
+
+  @override
+  String get groupBookingConfirmed => 'تم تأكيد الحجز';
+
+  @override
+  String groupDevicesCount(int count) {
+    return '$count أجهزة';
+  }
+
+  @override
+  String groupBadge(int count) {
+    return 'حجز جماعي · $count أجهزة';
+  }
+
+  @override
+  String get groupQrNote => 'رمز QR واحد لكل الأجهزة. اعرضه في المكتب.';
+
+  @override
+  String get groupTotalLabel => 'مجموع كل الأجهزة';
+
+  @override
+  String get groupPaymentsHeading => 'دفع كل الأجهزة';
+
+  @override
+  String get groupHandoverTitle => 'تسليم جماعي';
+
+  @override
+  String get groupNotFound => 'لا توجد حجوزات لرمز المجموعة هذا.';
+
+  @override
+  String groupRecordPayment(String amount) {
+    return 'تسجيل دفع كل الأجهزة ($amount)';
+  }
+
+  @override
+  String get groupScanStep => 'امسح ملصق كل جهاز';
+
+  @override
+  String get groupScanStepExplain =>
+      'امسح جهازًا جهازًا. عند مسح الكل سلّمها معًا.';
+
+  @override
+  String get groupScanDevice => 'مسح';
+
+  @override
+  String groupScannedUnit(String unit) {
+    return 'تم مسح: $unit';
+  }
+
+  @override
+  String groupHandOverAll(int count) {
+    return 'تسليم كل الأجهزة ($count)';
+  }
+
+  @override
+  String get groupHandoverDone => 'تم تسليم كل الأجهزة';
+
+  @override
+  String groupHandoverDoneBody(int count) {
+    return 'تم تسليم $count أجهزة معًا.';
+  }
+
+  @override
+  String get errTooManyInGroup => 'تحتوي السلة على جهاز واحد إلى 3 أجهزة.';
+
+  @override
+  String get errDuplicateUnit =>
+      'تم مسح الجهاز نفسه مرتين. امسح كل جهاز مرة واحدة.';
 }

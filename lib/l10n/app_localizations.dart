@@ -2253,6 +2253,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your access was removed or disabled by the admin. You will be signed out.'**
   String get accessLostBody;
+
+  /// No description provided for @cartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking basket'**
+  String get cartTitle;
+
+  /// No description provided for @cartTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking basket, {count} devices'**
+  String cartTooltip(int count);
+
+  /// No description provided for @cartAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to basket'**
+  String get cartAddAction;
+
+  /// No description provided for @cartAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the basket'**
+  String get cartAdded;
+
+  /// No description provided for @cartFullNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The basket holds up to {max} devices.'**
+  String cartFullNote(int max);
+
+  /// No description provided for @cartEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your basket is empty'**
+  String get cartEmptyTitle;
+
+  /// No description provided for @cartEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a device page and tap \"Add to basket\" to book several devices at once.'**
+  String get cartEmptyHint;
+
+  /// No description provided for @cartSameDatesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One pickup day and one duration apply to all devices.'**
+  String get cartSameDatesNote;
+
+  /// No description provided for @cartDevicesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices ({count})'**
+  String cartDevicesHeading(int count);
+
+  /// No description provided for @cartAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available on these dates'**
+  String get cartAvailable;
+
+  /// No description provided for @cartUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available on these dates'**
+  String get cartUnavailable;
+
+  /// No description provided for @cartRemoveTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from basket'**
+  String get cartRemoveTooltip;
+
+  /// No description provided for @cartDeviceCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent {rent} · deposit {deposit}'**
+  String cartDeviceCost(String rent, String deposit);
+
+  /// No description provided for @cartNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no price yet; remove it to continue.'**
+  String get cartNoPrice;
+
+  /// No description provided for @cartTotalRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total rent'**
+  String get cartTotalRent;
+
+  /// No description provided for @cartTotalDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Total deposit (20%)'**
+  String get cartTotalDeposit;
+
+  /// No description provided for @cartGrandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Grand total'**
+  String get cartGrandTotal;
+
+  /// No description provided for @cartConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking of {count} devices'**
+  String cartConfirmAction(int count);
+
+  /// No description provided for @cartBlockedUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the red device or change the dates to continue.'**
+  String get cartBlockedUnavailable;
+
+  /// No description provided for @cartBlockedLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {open} open bookings. With {items} devices in the basket you would pass the limit of {max}. Remove devices or finish a booking first.'**
+  String cartBlockedLimit(int open, int items, int max);
+
+  /// No description provided for @groupBookingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group booking'**
+  String get groupBookingTitle;
+
+  /// No description provided for @groupBookingConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking confirmed'**
+  String get groupBookingConfirmed;
+
+  /// No description provided for @groupDevicesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} devices'**
+  String groupDevicesCount(int count);
+
+  /// No description provided for @groupBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Group booking · {count} devices'**
+  String groupBadge(int count);
+
+  /// No description provided for @groupQrNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One QR code for all devices. Show it at the office.'**
+  String get groupQrNote;
+
+  /// No description provided for @groupTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total of all devices'**
+  String get groupTotalLabel;
+
+  /// No description provided for @groupPaymentsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment for all devices'**
+  String get groupPaymentsHeading;
+
+  /// No description provided for @groupHandoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group handover'**
+  String get groupHandoverTitle;
+
+  /// No description provided for @groupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings found for this group code.'**
+  String get groupNotFound;
+
+  /// No description provided for @groupRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment for all devices ({amount})'**
+  String groupRecordPayment(String amount);
+
+  /// No description provided for @groupScanStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the sticker of each device'**
+  String get groupScanStep;
+
+  /// No description provided for @groupScanStepExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan one device at a time. When all are scanned, hand them over together.'**
+  String get groupScanStepExplain;
+
+  /// No description provided for @groupScanDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get groupScanDevice;
+
+  /// No description provided for @groupScannedUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned: {unit}'**
+  String groupScannedUnit(String unit);
+
+  /// No description provided for @groupHandOverAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over all {count} devices'**
+  String groupHandOverAll(int count);
+
+  /// No description provided for @groupHandoverDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All devices handed over'**
+  String get groupHandoverDone;
+
+  /// No description provided for @groupHandoverDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} devices were handed over together.'**
+  String groupHandoverDoneBody(int count);
+
+  /// No description provided for @errTooManyInGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'A basket holds between 1 and 3 devices.'**
+  String get errTooManyInGroup;
+
+  /// No description provided for @errDuplicateUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'The same device was scanned twice. Scan each device once.'**
+  String get errDuplicateUnit;
 }
 
 class _AppLocalizationsDelegate

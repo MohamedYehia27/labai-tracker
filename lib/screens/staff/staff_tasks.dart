@@ -12,6 +12,7 @@ import '../../widgets/messages.dart';
 import '../../widgets/skeleton.dart';
 import '../../widgets/status_badge.dart';
 import '../scan_flow.dart';
+import 'group_handover_screen.dart';
 import 'handover_screen.dart';
 import 'receive_return_screen.dart';
 
@@ -150,9 +151,11 @@ class _Card extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
         onTap: () => Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => r.isReserved
-              ? HandoverScreen(user: user, reservationId: r.id)
-              : ReceiveReturnScreen(user: user, reservationId: r.id),
+          builder: (_) => r.isReserved && r.groupId != null
+              ? GroupHandoverScreen(user: user, groupId: r.groupId!)
+              : r.isReserved
+                  ? HandoverScreen(user: user, reservationId: r.id)
+                  : ReceiveReturnScreen(user: user, reservationId: r.id),
         )),
         child: Padding(
           padding: const EdgeInsets.all(14),

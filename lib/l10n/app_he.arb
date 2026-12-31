@@ -358,5 +358,137 @@
   "removeStaffBody": "האם להסיר את {name}? לא יוכל להיכנס יותר.",
   "staffRemoved": "{name} הוסר.",
   "accessLostTitle": "הגישה בוטלה",
-  "accessLostBody": "הגישה שלך הוסרה או הושבתה על ידי המנהל. תתבצע יציאה מהחשבון."
+  "accessLostBody": "הגישה שלך הוסרה או הושבתה על ידי המנהל. תתבצע יציאה מהחשבון.",
+  "cartTitle": "סל הזמנות",
+  "cartTooltip": "סל הזמנות, {count} מכשירים",
+  "@cartTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAddAction": "הוסף לסל",
+  "cartAdded": "נוסף לסל",
+  "cartFullNote": "הסל מכיל עד {max} מכשירים.",
+  "@cartFullNote": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmptyTitle": "הסל שלך ריק",
+  "cartEmptyHint": "פתחו דף מכשיר ולחצו \"הוסף לסל\" כדי להזמין כמה מכשירים בבת אחת.",
+  "cartSameDatesNote": "יום איסוף אחד ומשך אחד לכל המכשירים.",
+  "cartDevicesHeading": "מכשירים ({count})",
+  "@cartDevicesHeading": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartAvailable": "זמין בתאריכים אלה",
+  "cartUnavailable": "לא זמין בתאריכים אלה",
+  "cartRemoveTooltip": "הסר מהסל",
+  "cartDeviceCost": "שכירות {rent} · פיקדון {deposit}",
+  "@cartDeviceCost": {
+    "placeholders": {
+      "rent": {
+        "type": "String"
+      },
+      "deposit": {
+        "type": "String"
+      }
+    }
+  },
+  "cartNoPrice": "אין עדיין מחיר למכשיר זה; הסירו אותו כדי להמשיך.",
+  "cartTotalRent": "סך השכירות",
+  "cartTotalDeposit": "סך הפיקדון (20%)",
+  "cartGrandTotal": "סך הכל",
+  "cartConfirmAction": "אישור הזמנת {count} מכשירים",
+  "@cartConfirmAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cartBlockedUnavailable": "הסירו את המכשיר באדום או שנו תאריכים כדי להמשיך.",
+  "cartBlockedLimit": "יש לך {open} הזמנות פתוחות. עם {items} מכשירים בסל תעברו את המגבלה של {max}. הסירו מכשירים או סיימו הזמנה קודם.",
+  "@cartBlockedLimit": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBookingTitle": "הזמנה קבוצתית",
+  "groupBookingConfirmed": "ההזמנה אושרה",
+  "groupDevicesCount": "{count} מכשירים",
+  "@groupDevicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupBadge": "הזמנה קבוצתית · {count} מכשירים",
+  "@groupBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupQrNote": "קוד QR אחד לכל המכשירים. הציגו אותו במשרד.",
+  "groupTotalLabel": "סך כל המכשירים",
+  "groupPaymentsHeading": "תשלום לכל המכשירים",
+  "groupHandoverTitle": "מסירה קבוצתית",
+  "groupNotFound": "לא נמצאו הזמנות לקוד הקבוצה הזה.",
+  "groupRecordPayment": "רישום תשלום לכל המכשירים ({amount})",
+  "@groupRecordPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "groupScanStep": "סרקו את המדבקה של כל מכשיר",
+  "groupScanStepExplain": "סרקו מכשיר אחד בכל פעם. כשכולם נסרקו, מסרו את כולם יחד.",
+  "groupScanDevice": "סרוק",
+  "groupScannedUnit": "נסרק: {unit}",
+  "@groupScannedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "groupHandOverAll": "מסירת כל {count} המכשירים",
+  "@groupHandOverAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupHandoverDone": "כל המכשירים נמסרו",
+  "groupHandoverDoneBody": "{count} מכשירים נמסרו יחד.",
+  "@groupHandoverDoneBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errTooManyInGroup": "הסל מכיל בין מכשיר אחד ל-3 מכשירים.",
+  "errDuplicateUnit": "אותו מכשיר נסרק פעמיים. סרקו כל מכשיר פעם אחת."
 }

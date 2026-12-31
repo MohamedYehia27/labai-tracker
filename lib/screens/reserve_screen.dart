@@ -67,7 +67,8 @@ class _ReserveScreenState extends State<ReserveScreen> {
     if (_installments > max) _installments = max;
   }
 
-  Future<void> _book(EquipmentModel model, List<EquipmentUnit> candidates) async {
+  Future<void> _book(
+      EquipmentModel model, List<EquipmentUnit> candidates) async {
     setState(() => _busy = true);
     try {
       final reservation = await Services.reservations.reserve(
@@ -162,8 +163,7 @@ class _ReserveScreenState extends State<ReserveScreen> {
             style: const TextStyle(
                 color: AppColors.muted, fontWeight: FontWeight.w600)),
         const SizedBox(height: 22),
-
-        _Section(l.pickupDayTitle),
+        ReserveSection(l.pickupDayTitle),
         SizedBox(
           height: 78,
           child: ListView.separated(
@@ -175,7 +175,7 @@ class _ReserveScreenState extends State<ReserveScreen> {
               final selected = day == _start;
               final freeThatDay =
                   _freeUnits(units, DateRange.ofDays(day, 1), now) > 0;
-              return _DayChip(
+              return DayChip(
                 weekday: formatWeekday(day, lang),
                 number: '${day.day}',
                 selected: selected,
@@ -188,10 +188,11 @@ class _ReserveScreenState extends State<ReserveScreen> {
         const SizedBox(height: 6),
         Text(l.pickupDeadlineNote(ReservationRules.pickupDeadlineHour),
             style: const TextStyle(
-                color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600)),
+                color: AppColors.muted,
+                fontSize: 12,
+                fontWeight: FontWeight.w600)),
         const SizedBox(height: 22),
-
-        _Section(l.durationTitle),
+        ReserveSection(l.durationTitle),
         Row(
           children: [
             IconButton.filledTonal(
@@ -239,7 +240,7 @@ class _ReserveScreenState extends State<ReserveScreen> {
           ],
         ),
         const SizedBox(height: 10),
-        _InfoRow(
+        ReserveInfoRow(
           icon: Icons.event_available_rounded,
           text: l.bookingSummaryDates(
               formatDayYear(_start, lang), formatDayYear(lastDay, lang)),
@@ -265,10 +266,9 @@ class _ReserveScreenState extends State<ReserveScreen> {
                     color: AppColors.muted, fontWeight: FontWeight.w600)),
           ),
         const SizedBox(height: 22),
-
-        _Section(l.paymentTitle),
+        ReserveSection(l.paymentTitle),
         if (!hasPrice)
-          _InfoRow(icon: Icons.info_outline_rounded, text: l.errNoPrice)
+          ReserveInfoRow(icon: Icons.info_outline_rounded, text: l.errNoPrice)
         else ...[
           SegmentedButton<PaymentMethod>(
             segments: [
@@ -292,7 +292,8 @@ class _ReserveScreenState extends State<ReserveScreen> {
               decoration: InputDecoration(labelText: l.installmentsLabel),
               items: [
                 for (var n = 1; n <= maxInstallments; n++)
-                  DropdownMenuItem(value: n, child: Text(l.installmentsCount(n))),
+                  DropdownMenuItem(
+                      value: n, child: Text(l.installmentsCount(n))),
               ],
               onChanged: (v) => setState(() => _installments = v ?? 1),
             ),
@@ -317,14 +318,16 @@ class _ReserveScreenState extends State<ReserveScreen> {
         Text(l.noCardNote,
             textAlign: TextAlign.center,
             style: const TextStyle(
-                color: AppColors.muted, fontSize: 12, fontWeight: FontWeight.w600)),
+                color: AppColors.muted,
+                fontSize: 12,
+                fontWeight: FontWeight.w600)),
       ],
     );
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section(this.text);
+class ReserveSection extends StatelessWidget {
+  const ReserveSection(this.text, {super.key});
 
   final String text;
 
@@ -336,8 +339,8 @@ class _Section extends StatelessWidget {
       );
 }
 
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.icon, required this.text});
+class ReserveInfoRow extends StatelessWidget {
+  const ReserveInfoRow({super.key, required this.icon, required this.text});
 
   final IconData icon;
   final String text;
@@ -350,15 +353,16 @@ class _InfoRow extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(text,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700, height: 1.3)),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, height: 1.3)),
           ),
         ],
       );
 }
 
-class _DayChip extends StatelessWidget {
-  const _DayChip({
+class DayChip extends StatelessWidget {
+  const DayChip({
+    super.key,
     required this.weekday,
     required this.number,
     required this.selected,
@@ -461,10 +465,10 @@ class _PriceCard extends StatelessWidget {
               formatMoney(quote.total)),
           row(l.priceDeposit, formatMoney(quote.deposit)),
           const Divider(height: 18),
-          row(l.priceDueAtHandover, formatMoney(quote.dueAtHandover), bold: true),
+          row(l.priceDueAtHandover, formatMoney(quote.dueAtHandover),
+              bold: true),
           if (quote.installments > 1)
-            row(
-                l.priceLaterInstallments(quote.installments - 1),
+            row(l.priceLaterInstallments(quote.installments - 1),
                 formatMoney(quote.dueLater)),
           const SizedBox(height: 4),
           Text(

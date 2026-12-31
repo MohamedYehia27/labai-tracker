@@ -264,6 +264,56 @@ service cloud.firestore {
         && instOk(sched, 11, n, total, base);
     }
 
+    // ---- basket bookings (reservationGroups) ----
+    // A student books up to 3 devices at once. The group document and every
+    // reservation of it are created in ONE transaction (all or nothing); each
+    // reservation is priced by priceOk like a single booking. The group is
+    // the student's own, lists exactly its reservations, and they all share
+    // its dates. Nothing is ever changed or deleted afterwards.
+    function groupPath(gid) {
+      return /databases/$(database)/documents/reservationGroups/$(gid);
+    }
+
+    // Member i (0-based) of a group of n reservations, seen after the write.
+    function groupMemberOk(g, gid, i, n) {
+      return n <= i
+        || (existsAfter(resPath(g.reservationIds[i]))
+            && !exists(resPath(g.reservationIds[i]))
+            && getAfter(resPath(g.reservationIds[i])).data.userId == g.userId
+            && getAfter(resPath(g.reservationIds[i])).data.groupId == gid
+            && getAfter(resPath(g.reservationIds[i])).data.startDate == g.startDate
+            && getAfter(resPath(g.reservationIds[i])).data.endDate == g.endDate
+            && getAfter(resPath(g.reservationIds[i])).data.days == g.days);
+    }
+
+    function groupOk(g, gid) {
+      let n = g.reservationIds.size();
+      return g.keys().hasOnly(['userId', 'userName', 'startDate', 'endDate',
+                               'days', 'reservationIds', 'count', 'createdAt'])
+        && g.userId == request.auth.uid
+        && g.reservationIds is list
+        && n >= 1 && n <= 3
+        && g.count == n
+        && g.reservationIds.toSet().size() == n
+        && g.days is int && g.days >= 1
+        && dateKeyOk(g.startDate) && dateKeyOk(g.endDate)
+        && dayNumber(g.endDate) - dayNumber(g.startDate) + 1 == g.days
+        && g.createdAt == request.time
+        && groupMemberOk(g, gid, 0, n)
+        && groupMemberOk(g, gid, 1, n)
+        && groupMemberOk(g, gid, 2, n);
+    }
+
+    // A reservation that names a group must be listed by that group, which
+    // belongs to the same student and is created in the same transaction.
+    function groupLinked(resId, data) {
+      return data.groupId is string
+        && existsAfter(groupPath(data.groupId))
+        && !exists(groupPath(data.groupId))
+        && getAfter(groupPath(data.groupId)).data.userId == request.auth.uid
+        && resId in getAfter(groupPath(data.groupId)).data.reservationIds;
+    }
+
     // ---- users ----
     match /users/{uid} {
       // Only the owner reads a profile: nobody sees another user's data.
@@ -444,6 +494,8 @@ service cloud.firestore {
         && request.resource.data.payment.schedule.size() >= 1
         && request.resource.data.payment.schedule[0].paid == false
         && priceOk(request.resource.data)
+        && (!('groupId' in request.resource.data)
+            || groupLinked(id, request.resource.data))
         && get(/databases/$(database)/documents/units/$(request.resource.data.unitId)).data.modelId
              == request.resource.data.modelId
         && !('handedOverBy' in request.resource.data)
@@ -460,6 +512,14 @@ service cloud.firestore {
       // Staff: payments, handover (active) and return (returned).
       allow update: if isStaff();
       allow delete: if false;
+    }
+
+    // ---- reservationGroups: one basket booking (see groupOk) ----
+    match /reservationGroups/{gid} {
+      allow read: if isOwner(resource.data.userId) || isStaff();
+      allow create: if isOwner(request.resource.data.userId)
+        && groupOk(request.resource.data, gid);
+      allow update, delete: if false;
     }
 
     // ---- units ----

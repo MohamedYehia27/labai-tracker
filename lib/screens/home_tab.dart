@@ -7,6 +7,7 @@ import '../models/catalog.dart';
 import '../models/reservation.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cart_button.dart';
 import '../widgets/catalog_builder.dart';
 import '../widgets/category_tile.dart';
 import '../widgets/equipment_card.dart';
@@ -38,7 +39,8 @@ class HomeTab extends StatelessWidget {
         builder: (_) => ModelDetailsScreen(user: user, modelId: m.id),
       ));
 
-  void _openCatalog(BuildContext context, {String? categoryId, bool search = false}) =>
+  void _openCatalog(BuildContext context,
+          {String? categoryId, bool search = false}) =>
       Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => CatalogScreen(
           user: user,
@@ -89,7 +91,8 @@ class HomeTab extends StatelessWidget {
           free: catalog.freeNow,
           branches: catalog.branches.length,
           onSearch: () => _openCatalog(context, search: true),
-          onNotifications: () => showMessage(context, context.l10n.noNotifications),
+          onNotifications: () =>
+              showMessage(context, context.l10n.noNotifications),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
             child: Column(
@@ -118,11 +121,13 @@ class HomeTab extends StatelessWidget {
                   const SizedBox(height: 28),
                   Row(
                     children: [
-                      Expanded(child: _SectionTitle(context.l10n.laptopsAvailable)),
+                      Expanded(
+                          child: _SectionTitle(context.l10n.laptopsAvailable)),
                       TextButton(
                         onPressed: () =>
                             _openCatalog(context, categoryId: 'laptops'),
-                        child: Text(context.l10n.seeAll(context.l10n.modelsCount(laptops.length))),
+                        child: Text(context.l10n
+                            .seeAll(context.l10n.modelsCount(laptops.length))),
                       ),
                     ],
                   ),
@@ -155,7 +160,8 @@ class HomeTab extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: kits.length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       mainAxisSpacing: 10,
                       crossAxisSpacing: 10,
@@ -252,6 +258,10 @@ class _Shell extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (!user.isStaff) ...[
+                    CartButton(user: user),
+                    const SizedBox(width: 8),
+                  ],
                   Semantics(
                     button: true,
                     label: context.l10n.notifications,
