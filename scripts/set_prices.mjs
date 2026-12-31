@@ -32,7 +32,7 @@ const todo = [];
 snaps.forEach((snap, i) => {
   if (!snap.exists) return;
   const cur = snap.data();
-  if (cur.dailyPrice != null && cur.deviceValue != null) return;
+  if (cur.dailyPrice > 0 && cur.deviceValue > 0) return; // 0 counts as missing
   todo.push({ ref: snap.ref, id: models[i].id,
     dailyPrice: models[i].data.dailyPrice, deviceValue: models[i].data.deviceValue });
 });

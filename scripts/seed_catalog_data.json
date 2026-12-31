@@ -201,8 +201,8 @@
       ],
       "imageUrl": null,
       "order": 0,
-      "dailyPrice": 22,
-      "deviceValue": 7000
+      "dailyPrice": 25,
+      "deviceValue": 8000
     }
   },
   {
@@ -320,8 +320,8 @@
       ],
       "imageUrl": null,
       "order": 1,
-      "dailyPrice": 18,
-      "deviceValue": 5000
+      "dailyPrice": 22,
+      "deviceValue": 6000
     }
   },
   {
@@ -419,8 +419,8 @@
       ],
       "imageUrl": null,
       "order": 2,
-      "dailyPrice": 28,
-      "deviceValue": 9500
+      "dailyPrice": 35,
+      "deviceValue": 10000
     }
   },
   {
@@ -507,8 +507,8 @@
       ],
       "imageUrl": null,
       "order": 3,
-      "dailyPrice": 18,
-      "deviceValue": 5000
+      "dailyPrice": 25,
+      "deviceValue": 7500
     }
   },
   {
@@ -606,8 +606,8 @@
       ],
       "imageUrl": null,
       "order": 4,
-      "dailyPrice": 18,
-      "deviceValue": 5000
+      "dailyPrice": 25,
+      "deviceValue": 6500
     }
   },
   {
@@ -694,8 +694,8 @@
       ],
       "imageUrl": null,
       "order": 5,
-      "dailyPrice": 24,
-      "deviceValue": 8000
+      "dailyPrice": 30,
+      "deviceValue": 7500
     }
   },
   {
@@ -882,7 +882,7 @@
       "imageUrl": null,
       "order": 7,
       "dailyPrice": 15,
-      "deviceValue": 4000
+      "deviceValue": 4500
     }
   },
   {
@@ -980,8 +980,8 @@
       ],
       "imageUrl": null,
       "order": 8,
-      "dailyPrice": 18,
-      "deviceValue": 5000
+      "dailyPrice": 20,
+      "deviceValue": 5500
     }
   },
   {
@@ -1068,8 +1068,8 @@
       ],
       "imageUrl": null,
       "order": 9,
-      "dailyPrice": 45,
-      "deviceValue": 16000
+      "dailyPrice": 80,
+      "deviceValue": 20000
     }
   },
   {
@@ -1145,8 +1145,8 @@
       ],
       "imageUrl": null,
       "order": 10,
-      "dailyPrice": 30,
-      "deviceValue": 9000
+      "dailyPrice": 28,
+      "deviceValue": 7000
     }
   },
   {
@@ -1299,8 +1299,8 @@
       ],
       "imageUrl": null,
       "order": 12,
-      "dailyPrice": 30,
-      "deviceValue": 9000
+      "dailyPrice": 35,
+      "deviceValue": 10000
     }
   },
   {
@@ -1417,7 +1417,7 @@
       "imageUrl": null,
       "order": 13,
       "dailyPrice": 5,
-      "deviceValue": 600
+      "deviceValue": 250
     }
   },
   {
@@ -1531,8 +1531,8 @@
       ],
       "imageUrl": null,
       "order": 14,
-      "dailyPrice": 5,
-      "deviceValue": 600
+      "dailyPrice": 8,
+      "deviceValue": 500
     }
   },
   {
@@ -1637,7 +1637,7 @@
       "imageUrl": null,
       "order": 15,
       "dailyPrice": 5,
-      "deviceValue": 600
+      "deviceValue": 250
     }
   },
   {
@@ -1730,8 +1730,8 @@
       ],
       "imageUrl": null,
       "order": 16,
-      "dailyPrice": 5,
-      "deviceValue": 600
+      "dailyPrice": 4,
+      "deviceValue": 150
     }
   },
   {
@@ -1813,7 +1813,7 @@
       ],
       "imageUrl": null,
       "order": 17,
-      "dailyPrice": 8,
+      "dailyPrice": 12,
       "deviceValue": 900
     }
   },
@@ -1885,8 +1885,8 @@
       ],
       "imageUrl": null,
       "order": 18,
-      "dailyPrice": 5,
-      "deviceValue": 600
+      "dailyPrice": 4,
+      "deviceValue": 150
     }
   },
   {
@@ -1968,8 +1968,8 @@
       ],
       "imageUrl": null,
       "order": 19,
-      "dailyPrice": 5,
-      "deviceValue": 600
+      "dailyPrice": 3,
+      "deviceValue": 120
     }
   },
   {
@@ -2078,8 +2078,8 @@
       ],
       "imageUrl": null,
       "order": 20,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 5,
+      "deviceValue": 200
     }
   },
   {
@@ -2155,8 +2155,8 @@
       ],
       "imageUrl": null,
       "order": 21,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2276,8 +2276,8 @@
       ],
       "imageUrl": null,
       "order": 22,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2397,8 +2397,8 @@
       ],
       "imageUrl": null,
       "order": 23,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2496,8 +2496,8 @@
       ],
       "imageUrl": null,
       "order": 24,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2595,8 +2595,8 @@
       ],
       "imageUrl": null,
       "order": 25,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2683,8 +2683,8 @@
       ],
       "imageUrl": null,
       "order": 26,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2760,8 +2760,8 @@
       ],
       "imageUrl": null,
       "order": 27,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2859,8 +2859,8 @@
       ],
       "imageUrl": null,
       "order": 28,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -2947,8 +2947,8 @@
       ],
       "imageUrl": null,
       "order": 29,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -3046,8 +3046,8 @@
       ],
       "imageUrl": null,
       "order": 30,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -3134,8 +3134,8 @@
       ],
       "imageUrl": null,
       "order": 31,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -3211,8 +3211,8 @@
       ],
       "imageUrl": null,
       "order": 32,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -3288,8 +3288,8 @@
       ],
       "imageUrl": null,
       "order": 33,
-      "dailyPrice": 2,
-      "deviceValue": 100
+      "dailyPrice": 1,
+      "deviceValue": 30
     }
   },
   {
@@ -3381,8 +3381,8 @@
       ],
       "imageUrl": null,
       "order": 34,
-      "dailyPrice": 20,
-      "deviceValue": 4500
+      "dailyPrice": 25,
+      "deviceValue": 3000
     }
   },
   {
@@ -3458,8 +3458,8 @@
       ],
       "imageUrl": null,
       "order": 35,
-      "dailyPrice": 12,
-      "deviceValue": 2500
+      "dailyPrice": 4,
+      "deviceValue": 250
     }
   },
   {
@@ -3601,8 +3601,8 @@
       ],
       "imageUrl": null,
       "order": 36,
-      "dailyPrice": 12,
-      "deviceValue": 2500
+      "dailyPrice": 8,
+      "deviceValue": 600
     }
   },
   {
@@ -3678,8 +3678,8 @@
       ],
       "imageUrl": null,
       "order": 37,
-      "dailyPrice": 12,
-      "deviceValue": 2500
+      "dailyPrice": 10,
+      "deviceValue": 800
     }
   },
   {
@@ -3777,8 +3777,8 @@
       ],
       "imageUrl": null,
       "order": 38,
-      "dailyPrice": 12,
-      "deviceValue": 2500
+      "dailyPrice": 15,
+      "deviceValue": 1500
     }
   },
   {
@@ -3834,7 +3834,7 @@
       "imageUrl": null,
       "order": 39,
       "dailyPrice": 1,
-      "deviceValue": 40
+      "deviceValue": 15
     }
   },
   {
@@ -3945,7 +3945,7 @@
       "imageUrl": null,
       "order": 40,
       "dailyPrice": 1,
-      "deviceValue": 40
+      "deviceValue": 25
     }
   },
   {
@@ -4056,7 +4056,7 @@
       "imageUrl": null,
       "order": 41,
       "dailyPrice": 1,
-      "deviceValue": 40
+      "deviceValue": 15
     }
   },
   {
@@ -4167,7 +4167,7 @@
       "imageUrl": null,
       "order": 42,
       "dailyPrice": 1,
-      "deviceValue": 40
+      "deviceValue": 15
     }
   },
   {
@@ -4278,7 +4278,7 @@
       "imageUrl": null,
       "order": 43,
       "dailyPrice": 1,
-      "deviceValue": 40
+      "deviceValue": 25
     }
   },
   {
@@ -4500,7 +4500,7 @@
       "imageUrl": null,
       "order": 45,
       "dailyPrice": 1,
-      "deviceValue": 40
+      "deviceValue": 20
     }
   },
   {
@@ -4611,7 +4611,7 @@
       "imageUrl": null,
       "order": 46,
       "dailyPrice": 1,
-      "deviceValue": 40
+      "deviceValue": 30
     }
   },
   {

@@ -79,27 +79,69 @@ List<SeedDoc> buildCatalogSeed() {
   return docs;
 }
 
-/// Demo prices (F7): (daily price ₪, device value ₪). Category defaults with a
-/// few overrides; the Dell Latitude matches the PRD example (15 ₪, 4,000 ₪).
+/// Prices (F7): (daily price ₪, device value ₪). Every model has one. These
+/// are the values in the real Firestore (checked on 2026-12-31); a model
+/// that is not listed gets its category default, so a new model is never
+/// without a price (test/catalog_prices_test.dart fails otherwise).
 (int, int) _price(_Spec s) {
-  const overrides = <String, (int, int)>{
-    'latitude-5440': (15, 4000),
-    'macbook-pro-14': (28, 9500),
-    'rog-g14': (24, 8000),
-    'dell-xps-15': (22, 7000),
-    'rtx-4090-workstation': (45, 16000),
-    'jetson-nano': (8, 900),
-    'oscilloscope': (20, 4500),
+  const prices = <String, (int, int)>{
+    'adapter-12v': (1, 40),
+    'arduino-mega': (4, 150),
+    'arduino-uno-kit': (5, 250),
+    'bench-supply': (10, 800),
+    'bmp280': (1, 30),
+    'breadboard': (1, 25),
+    'dell-precision': (30, 9000),
+    'dell-xps-15': (25, 8000),
+    'dht22': (1, 30),
+    'ds18b20': (1, 30),
+    'elitebook-840': (18, 5000),
+    'esp32-iot-kit': (5, 250),
+    'ethernet': (1, 20),
+    'function-generator': (15, 1500),
+    'hall-effect': (1, 30),
+    'hc-sr04': (1, 30),
+    'hdmi': (1, 30),
+    'hp-z2': (35, 10000),
+    'imac-24': (28, 7000),
+    'ir-obstacle': (1, 30),
+    'jetson-nano': (12, 900),
+    'jumper-fm': (1, 15),
+    'jumper-mm': (1, 15),
+    'latitude-5440': (15, 4500),
+    'ldr': (1, 30),
+    'legion-5': (25, 6500),
+    'logic-analyzer': (8, 600),
+    'macbook-air-m3': (22, 6000),
+    'macbook-pro-14': (35, 10000),
+    'microbit': (3, 120),
+    'mpu6050': (1, 30),
+    'mq2': (1, 30),
+    'multimeter': (4, 250),
+    'oscilloscope': (25, 3000),
+    'pir': (1, 30),
+    'raspberry-pi-5': (8, 500),
+    'rog-g14': (30, 7500),
+    'rtx-4090-workstation': (80, 20000),
+    'sensor-pack-37': (5, 200),
+    'soil-moisture': (1, 30),
+    'sound-sensor': (1, 30),
+    'stm32-nucleo': (4, 150),
+    'surface-laptop-5': (20, 5500),
+    'thinkpad-x1': (25, 7500),
+    'ttp223': (1, 30),
+    'usb-a-b': (1, 15),
+    'usb-c': (1, 25),
   };
-  final o = overrides[s.id];
+  final o = prices[s.id];
   if (o != null) return o;
   return switch (s.category) {
-    'laptops' => (18, 5000),
+    'laptops' => (22, 6500),
     'workstations' => (30, 9000),
-    'boards' => (5, 600),
-    'sensors' => (2, 100),
-    'measurement' => (12, 2500),
-    _ => (1, 40),
+    'boards' => (5, 250),
+    'sensors' => (1, 30),
+    'measurement' => (10, 800),
+    _ => (1, 30),
   };
 }
 
