@@ -24,7 +24,9 @@ class _Auth extends Fake implements AuthService {
   final probed = <String>[];
 
   @override
-  Future<bool> hasStaffAccess(String uid) async {
+  Future<bool> hasStaffAccess(String uid,
+      {int attempts = 3,
+      Duration retryDelay = const Duration(seconds: 2)}) async {
     probed.add(uid);
     return access;
   }

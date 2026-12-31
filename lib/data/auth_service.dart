@@ -29,10 +29,21 @@ class AuthService {
     return credential.user!.uid;
   }
 
+  /// A staff or admin profile that only exists as a local, not yet confirmed
+  /// write. The login batch (profile + private code) is checked by the rules
+  /// on the server; until it is confirmed, every staff-only read is refused,
+  /// so the staff screens must not open yet.
+  static bool isUnconfirmedStaffProfile(
+          {required String? role, required bool hasPendingWrites}) =>
+      hasPendingWrites && (role == 'staff' || role == 'admin');
+
   Stream<AppUser?> watchProfile(String uid) => _db
       .collection('users')
       .doc(uid)
-      .snapshots()
+      .snapshots(includeMetadataChanges: true)
+      .where((doc) => !isUnconfirmedStaffProfile(
+          role: doc.data()?['role'] as String?,
+          hasPendingWrites: doc.metadata.hasPendingWrites))
       .map((doc) {
         // A doc that only holds `language` is not a finished profile.
         final named = (doc.data()?['fullName'] as String? ?? '').isNotEmpty;
@@ -107,15 +118,25 @@ class AuthService {
   /// a read of the person's own `openShifts` marker, which the rules allow only
   /// to active staff and admins. Offline or any other error counts as "yes",
   /// so a bad connection never signs anybody out.
-  Future<bool> hasStaffAccess(String uid) async {
-    try {
-      await _db.collection('openShifts').doc(uid).get();
-      return true;
-    } on FirebaseException catch (e) {
-      return e.code != 'permission-denied';
-    } catch (_) {
-      return true;
+  ///
+  /// A refusal is tried again a few times ([attempts], [retryDelay] apart)
+  /// before it counts: a profile written a moment ago may not be on the
+  /// server yet.
+  Future<bool> hasStaffAccess(String uid,
+      {int attempts = 3,
+      Duration retryDelay = const Duration(seconds: 2)}) async {
+    for (var i = 0; i < attempts; i++) {
+      try {
+        await _db.collection('openShifts').doc(uid).get();
+        return true;
+      } on FirebaseException catch (e) {
+        if (e.code != 'permission-denied') return true;
+      } catch (_) {
+        return true;
+      }
+      if (i < attempts - 1) await Future<void>.delayed(retryDelay);
     }
+    return false;
   }
 
   /// Signs out. The next start signs in as a new anonymous user.
