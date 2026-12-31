@@ -9,6 +9,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/availability_banners.dart';
 import '../widgets/cart_button.dart';
+import '../widgets/chat_button.dart';
 import '../widgets/catalog_builder.dart';
 import '../widgets/category_tile.dart';
 import '../widgets/equipment_card.dart';
@@ -261,6 +262,8 @@ class _Shell extends StatelessWidget {
                     ),
                   ),
                   if (!user.isStaff) ...[
+                    ChatButton(user: user),
+                    const SizedBox(width: 8),
                     CartButton(user: user),
                     const SizedBox(width: 8),
                   ],

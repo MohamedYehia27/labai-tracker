@@ -51,6 +51,9 @@ Future<_Roster> _open(WidgetTester t, List<StaffMember> members,
   final roster = _Roster(members);
   Services.roster = roster;
   Services.auth = _Auth();
+  t.view.physicalSize = const Size(900, 1400);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
   await t.pumpWidget(MaterialApp(
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,

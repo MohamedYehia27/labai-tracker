@@ -14,6 +14,7 @@ import '../widgets/messages.dart';
 import '../widgets/primary_cta_button.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/status_badge.dart';
+import 'chat_screen.dart';
 import 'reservation_confirm_screen.dart';
 
 /// F4 + F7: the student picks the pickup day, the number of days (or the
@@ -95,7 +96,19 @@ class _ReserveScreenState extends State<ReserveScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.reserveTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.reserveTitle),
+        actions: [
+          IconButton(
+            key: const Key('reserve-chat'),
+            tooltip: context.l10n.chatWithStaff,
+            icon: const Icon(Icons.chat_bubble_outline_rounded),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) =>
+                    ChatScreen(user: widget.user, studentUid: widget.user.uid))),
+          ),
+        ],
+      ),
       body: CatalogBuilder(
         loading: const Padding(
           padding: EdgeInsets.all(20),

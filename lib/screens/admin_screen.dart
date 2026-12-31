@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/staff_member.dart';
 import '../theme/app_colors.dart';
+import '../widgets/chat_button.dart';
 import '../widgets/messages.dart';
 import '../widgets/skeleton.dart';
 import '../widgets/status_badge.dart';
@@ -193,6 +194,10 @@ class _AdminScreenState extends State<AdminScreen> {
                 ),
               ],
             ),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 0),
+            child: InboxEntry(user: widget.user),
           ),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 8),

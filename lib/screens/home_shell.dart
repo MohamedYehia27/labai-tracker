@@ -9,6 +9,7 @@ import '../models/app_user.dart';
 import '../models/reservation.dart';
 import '../widgets/bottom_nav_bar.dart';
 import 'catalog_screen.dart';
+import 'chat_screen.dart';
 import 'home_tab.dart';
 import 'my_loans_screen.dart';
 import 'profile_screen.dart';
@@ -89,6 +90,7 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
+    if (widget.pageBuilder == null) _startChat();
     if (!widget.user.isStaff) {
       Services.cart.attach(widget.user.uid);
       if (widget.pageBuilder == null) _startFavorites();
@@ -122,7 +124,19 @@ class _HomeShellState extends State<HomeShell> {
         .catchError((_) {});
   }
 
+  /// F12-8: the badge and the notification of new chat messages.
+  void _startChat() {
+    Services.reminders.onPayload = _openPayload;
+    Services.chatNotifier.start(widget.user);
+  }
+
   void _openPayload(String payload) {
+    if (payload.startsWith(ReminderService.chatPayloadPrefix)) {
+      final uid = payload.substring(ReminderService.chatPayloadPrefix.length);
+      Services.navigatorKey.currentState?.push(MaterialPageRoute(
+          builder: (_) => ChatScreen(user: widget.user, studentUid: uid)));
+      return;
+    }
     if (!payload.startsWith(ReminderService.modelPayloadPrefix)) return;
     final id = payload.substring(ReminderService.modelPayloadPrefix.length);
     Services.navigatorKey.currentState?.push(MaterialPageRoute(

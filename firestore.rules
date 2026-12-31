@@ -314,6 +314,59 @@ service cloud.firestore {
         && resId in getAfter(groupPath(data.groupId)).data.reservationIds;
     }
 
+    // ---- chat with the staff (F12) ----
+    // chats/{studentUid}: one conversation per student, with counters and a
+    // status. chats/{studentUid}/messages/{id}: the messages; they are never
+    // edited or deleted. A message and the chat summary are written in the
+    // SAME batch (getAfter), and every time is the server time.
+    function chatPath(uid) {
+      return /databases/$(database)/documents/chats/$(uid);
+    }
+
+    // The first 100 characters of a message: what the chat summary shows.
+    function chatPreview(text) {
+      return text.size() <= 100 ? text : text[0:100];
+    }
+
+    function isStudentUid(uid) {
+      return exists(userPath(uid))
+        && roleOf(get(userPath(uid)).data) == 'student';
+    }
+
+    // The student of this chat, signed in as themself.
+    function isChatStudent(uid) {
+      return isOwner(uid) && isStudentUid(uid);
+    }
+
+    function myRole() {
+      return roleOf(get(userPath(request.auth.uid)).data);
+    }
+
+    function myName() {
+      return get(userPath(request.auth.uid)).data.get('fullName', '');
+    }
+
+    function chatMessageOk(uid, d) {
+      return d.keys().hasOnly(['text', 'senderUid', 'senderName', 'senderRole',
+                               'reservationId', 'createdAt'])
+        && d.keys().hasAll(['text', 'senderUid', 'senderName', 'senderRole',
+                            'createdAt'])
+        && d.text is string && d.text.size() >= 1 && d.text.size() <= 1000
+        && d.createdAt == request.time
+        && d.senderUid == request.auth.uid
+        && d.senderName == myName()
+        && ((d.senderRole == 'student' && isChatStudent(uid))
+            || (d.senderRole in ['staff', 'admin'] && isStaff()
+                && d.senderRole == myRole()))
+        && (!('reservationId' in d)
+            || (d.reservationId is string
+                && exists(resPath(d.reservationId))
+                && get(resPath(d.reservationId)).data.userId == uid))
+        && existsAfter(chatPath(uid))
+        && getAfter(chatPath(uid)).data.lastMessageAt == request.time
+        && getAfter(chatPath(uid)).data.lastMessageText == chatPreview(d.text);
+    }
+
     // ---- users ----
     match /users/{uid} {
       // Only the owner reads a profile: nobody sees another user's data.
@@ -540,6 +593,72 @@ service cloud.firestore {
       // Staff: payments, handover (active) and return (returned).
       allow update: if isStaff();
       allow delete: if false;
+    }
+
+    // ---- chats (F12): see the functions above ----
+    match /chats/{uid} {
+      allow read: if isChatStudent(uid) || isStaff();
+
+      // The student's first message creates the chat.
+      allow create: if isChatStudent(uid)
+        && request.resource.data.keys().hasOnly(['studentName', 'lastMessageAt',
+             'lastMessageText', 'unreadByStaff', 'unreadByStudent', 'status'])
+        && request.resource.data.studentName == myName()
+        && request.resource.data.lastMessageAt == request.time
+        && request.resource.data.lastMessageText is string
+        && request.resource.data.lastMessageText.size() >= 1
+        && request.resource.data.lastMessageText.size() <= 100
+        && request.resource.data.unreadByStaff == 1
+        && request.resource.data.unreadByStudent == 0
+        && request.resource.data.status == 'open';
+
+      allow update:
+        // the student reads the staff's replies
+        if (isChatStudent(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['unreadByStudent'])
+            && request.resource.data.unreadByStudent == 0)
+        // the student writes again: one more unread for the staff, and the
+        // chat is open again (F12-7)
+        || (isChatStudent(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['lastMessageAt', 'lastMessageText', 'unreadByStaff',
+                           'status'])
+            && request.resource.data.lastMessageAt == request.time
+            && request.resource.data.lastMessageText.size() >= 1
+            && request.resource.data.lastMessageText.size() <= 100
+            && request.resource.data.unreadByStaff
+                 == resource.data.unreadByStaff + 1
+            && request.resource.data.status == 'open')
+        // staff read the chat
+        || (isStaff()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['unreadByStaff'])
+            && request.resource.data.unreadByStaff == 0)
+        // staff mark it resolved, or open it again
+        || (isStaff()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status'])
+            && request.resource.data.status in ['open', 'resolved'])
+        // staff reply: one more unread for the student
+        || (isStaff()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['lastMessageAt', 'lastMessageText', 'unreadByStudent',
+                           'unreadByStaff'])
+            && request.resource.data.lastMessageAt == request.time
+            && request.resource.data.lastMessageText.size() >= 1
+            && request.resource.data.lastMessageText.size() <= 100
+            && request.resource.data.unreadByStudent
+                 == resource.data.unreadByStudent + 1
+            && request.resource.data.unreadByStaff == 0);
+
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow read: if isChatStudent(uid) || isStaff();
+        allow create: if chatMessageOk(uid, request.resource.data);
+        allow update, delete: if false;
+      }
     }
 
     // ---- reservationGroups: one basket booking (see groupOk) ----

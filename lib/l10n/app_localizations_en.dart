@@ -1541,4 +1541,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifOpenSettings => 'Open settings';
+
+  @override
+  String get chatWithStaff => 'Chat with staff';
+
+  @override
+  String get chatEmpty => 'No messages yet.';
+
+  @override
+  String get chatHint => 'Write a message…';
+
+  @override
+  String chatCounter(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatAttachBooking => 'Attach a booking';
+
+  @override
+  String get chatAttachedBooking => 'A booking is attached';
+
+  @override
+  String get chatRemoveAttachment => 'Remove the attachment';
+
+  @override
+  String get chatPickBooking => 'Choose a booking';
+
+  @override
+  String get chatNoBookings => 'You have no bookings yet.';
+
+  @override
+  String chatBookingChip(String model, String range) {
+    return 'Booking: $model · $range';
+  }
+
+  @override
+  String get chatBookingLoading => 'Booking…';
+
+  @override
+  String get chatEmptyError => 'Write a message first.';
+
+  @override
+  String chatTooLong(int max) {
+    return 'A message can have up to $max characters.';
+  }
+
+  @override
+  String chatTooltip(int count) {
+    return 'Chat with staff, $count unread';
+  }
+
+  @override
+  String get chatInboxTitle => 'Message inbox';
+
+  @override
+  String chatInboxUnread(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get chatInboxEmpty => 'No conversations here.';
+
+  @override
+  String chatFilterOpen(int count) {
+    return 'Open ($count)';
+  }
+
+  @override
+  String chatFilterResolved(int count) {
+    return 'Resolved ($count)';
+  }
+
+  @override
+  String get chatMarkResolved => 'Mark as resolved';
+
+  @override
+  String get chatReopen => 'Reopen';
+
+  @override
+  String get chatResolvedNote =>
+      'Marked as resolved. A new message from the student opens it again.';
+
+  @override
+  String chatStudentInfo(String name) {
+    return 'Student: $name';
+  }
+
+  @override
+  String chatOpenBookings(int count) {
+    return '$count open bookings';
+  }
+
+  @override
+  String chatNotifTitleStaff(String name) {
+    return 'New message from $name';
+  }
+
+  @override
+  String get chatNotifTitleStudent => 'New reply from the staff';
 }

@@ -1543,4 +1543,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get chatWithStaff => 'دردشة مع الطاقم';
+
+  @override
+  String get chatEmpty => 'لا توجد رسائل بعد.';
+
+  @override
+  String get chatHint => 'اكتب رسالة…';
+
+  @override
+  String chatCounter(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String get chatAttachBooking => 'إرفاق حجز';
+
+  @override
+  String get chatAttachedBooking => 'تم إرفاق حجز';
+
+  @override
+  String get chatRemoveAttachment => 'إزالة المرفق';
+
+  @override
+  String get chatPickBooking => 'اختر حجزًا';
+
+  @override
+  String get chatNoBookings => 'ليس لديك حجوزات بعد.';
+
+  @override
+  String chatBookingChip(String model, String range) {
+    return 'حجز: $model · $range';
+  }
+
+  @override
+  String get chatBookingLoading => 'حجز…';
+
+  @override
+  String get chatEmptyError => 'اكتب رسالة أولًا.';
+
+  @override
+  String chatTooLong(int max) {
+    return 'يمكن أن تصل الرسالة إلى $max حرف.';
+  }
+
+  @override
+  String chatTooltip(int count) {
+    return 'دردشة مع الطاقم، $count غير مقروءة';
+  }
+
+  @override
+  String get chatInboxTitle => 'صندوق الرسائل';
+
+  @override
+  String chatInboxUnread(int count) {
+    return '$count غير مقروءة';
+  }
+
+  @override
+  String get chatInboxEmpty => 'لا توجد محادثات هنا.';
+
+  @override
+  String chatFilterOpen(int count) {
+    return 'مفتوحة ($count)';
+  }
+
+  @override
+  String chatFilterResolved(int count) {
+    return 'تمت معالجتها ($count)';
+  }
+
+  @override
+  String get chatMarkResolved => 'تمت المعالجة';
+
+  @override
+  String get chatReopen => 'إعادة فتح';
+
+  @override
+  String get chatResolvedNote =>
+      'تمت معالجتها. رسالة جديدة من الطالب تعيد فتحها.';
+
+  @override
+  String chatStudentInfo(String name) {
+    return 'الطالب: $name';
+  }
+
+  @override
+  String chatOpenBookings(int count) {
+    return '$count حجوزات مفتوحة';
+  }
+
+  @override
+  String chatNotifTitleStaff(String name) {
+    return 'رسالة جديدة من $name';
+  }
+
+  @override
+  String get chatNotifTitleStudent => 'رد جديد من الطاقم';
 }

@@ -1519,4 +1519,106 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get notifOpenSettings => 'פתיחת הגדרות';
+
+  @override
+  String get chatWithStaff => 'צ\'אט עם הצוות';
+
+  @override
+  String get chatEmpty => 'אין עדיין הודעות.';
+
+  @override
+  String get chatHint => 'כתבו הודעה…';
+
+  @override
+  String chatCounter(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get chatSend => 'שליחה';
+
+  @override
+  String get chatAttachBooking => 'צירוף הזמנה';
+
+  @override
+  String get chatAttachedBooking => 'הזמנה מצורפת';
+
+  @override
+  String get chatRemoveAttachment => 'הסרת הצירוף';
+
+  @override
+  String get chatPickBooking => 'בחרו הזמנה';
+
+  @override
+  String get chatNoBookings => 'אין לכם הזמנות עדיין.';
+
+  @override
+  String chatBookingChip(String model, String range) {
+    return 'הזמנה: $model · $range';
+  }
+
+  @override
+  String get chatBookingLoading => 'הזמנה…';
+
+  @override
+  String get chatEmptyError => 'כתבו הודעה קודם.';
+
+  @override
+  String chatTooLong(int max) {
+    return 'הודעה יכולה להכיל עד $max תווים.';
+  }
+
+  @override
+  String chatTooltip(int count) {
+    return 'צ\'אט עם הצוות, $count שלא נקראו';
+  }
+
+  @override
+  String get chatInboxTitle => 'תיבת הודעות';
+
+  @override
+  String chatInboxUnread(int count) {
+    return '$count שלא נקראו';
+  }
+
+  @override
+  String get chatInboxEmpty => 'אין כאן שיחות.';
+
+  @override
+  String chatFilterOpen(int count) {
+    return 'פתוחות ($count)';
+  }
+
+  @override
+  String chatFilterResolved(int count) {
+    return 'טופלו ($count)';
+  }
+
+  @override
+  String get chatMarkResolved => 'טופל';
+
+  @override
+  String get chatReopen => 'פתיחה מחדש';
+
+  @override
+  String get chatResolvedNote =>
+      'סומנה כמטופלת. הודעה חדשה מהסטודנט תפתח אותה מחדש.';
+
+  @override
+  String chatStudentInfo(String name) {
+    return 'סטודנט: $name';
+  }
+
+  @override
+  String chatOpenBookings(int count) {
+    return '$count הזמנות פתוחות';
+  }
+
+  @override
+  String chatNotifTitleStaff(String name) {
+    return 'הודעה חדשה מ-$name';
+  }
+
+  @override
+  String get chatNotifTitleStudent => 'תגובה חדשה מהצוות';
 }

@@ -2595,6 +2595,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get notifOpenSettings;
+
+  /// No description provided for @chatWithStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with staff'**
+  String get chatWithStaff;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get chatEmpty;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get chatHint;
+
+  /// No description provided for @chatCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/{max}'**
+  String chatCounter(int count, int max);
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatAttachBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a booking'**
+  String get chatAttachBooking;
+
+  /// No description provided for @chatAttachedBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'A booking is attached'**
+  String get chatAttachedBooking;
+
+  /// No description provided for @chatRemoveAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the attachment'**
+  String get chatRemoveAttachment;
+
+  /// No description provided for @chatPickBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a booking'**
+  String get chatPickBooking;
+
+  /// No description provided for @chatNoBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no bookings yet.'**
+  String get chatNoBookings;
+
+  /// No description provided for @chatBookingChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking: {model} · {range}'**
+  String chatBookingChip(String model, String range);
+
+  /// No description provided for @chatBookingLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking…'**
+  String get chatBookingLoading;
+
+  /// No description provided for @chatEmptyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message first.'**
+  String get chatEmptyError;
+
+  /// No description provided for @chatTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A message can have up to {max} characters.'**
+  String chatTooLong(int max);
+
+  /// No description provided for @chatTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with staff, {count} unread'**
+  String chatTooltip(int count);
+
+  /// No description provided for @chatInboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Message inbox'**
+  String get chatInboxTitle;
+
+  /// No description provided for @chatInboxUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String chatInboxUnread(int count);
+
+  /// No description provided for @chatInboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations here.'**
+  String get chatInboxEmpty;
+
+  /// No description provided for @chatFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ({count})'**
+  String chatFilterOpen(int count);
+
+  /// No description provided for @chatFilterResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved ({count})'**
+  String chatFilterResolved(int count);
+
+  /// No description provided for @chatMarkResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as resolved'**
+  String get chatMarkResolved;
+
+  /// No description provided for @chatReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get chatReopen;
+
+  /// No description provided for @chatResolvedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as resolved. A new message from the student opens it again.'**
+  String get chatResolvedNote;
+
+  /// No description provided for @chatStudentInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Student: {name}'**
+  String chatStudentInfo(String name);
+
+  /// No description provided for @chatOpenBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open bookings'**
+  String chatOpenBookings(int count);
+
+  /// No description provided for @chatNotifTitleStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'New message from {name}'**
+  String chatNotifTitleStaff(String name);
+
+  /// No description provided for @chatNotifTitleStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'New reply from the staff'**
+  String get chatNotifTitleStudent;
 }
 
 class _AppLocalizationsDelegate

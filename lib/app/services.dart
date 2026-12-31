@@ -8,7 +8,10 @@ import '../data/reservation_repository.dart';
 import '../data/shift_repository.dart';
 import '../data/staff_roster_repository.dart';
 import '../services/reminder_service.dart';
+import '../data/chat_repository.dart';
+import '../models/chat.dart';
 import 'availability_watcher.dart';
+import 'chat_notifier.dart';
 import 'cart_controller.dart';
 import 'favorites_controller.dart';
 import 'locale_controller.dart';
@@ -26,6 +29,26 @@ class Services {
   static ReservationRepository reservations = ReservationRepository();
   static StaffRosterRepository roster = StaffRosterRepository();
   static final CartController cart = CartController();
+
+  /// F12: chat with the staff, and the badge / notification for it.
+  static ChatRepository chats = ChatRepository();
+  static ChatNotifier chatNotifier = ChatNotifier(
+    source: (user) => user.isStaff
+        ? chats.watchInbox()
+        : chats
+            .watchChat(user.uid)
+            .map((c) => c == null ? const <Chat>[] : [c]),
+    show: (chat, {required forStaff}) {
+      final l = lookupAppLocalizations(Locale(locale.code));
+      return reminders.showChat(
+          studentUid: chat.studentUid,
+          title: forStaff
+              ? l.chatNotifTitleStaff(chat.studentName)
+              : l.chatNotifTitleStudent,
+          body: chat.lastMessageText,
+          channelName: l.notifChannelName);
+    },
+  );
 
   /// F11: favourites of the signed-in student, and the watcher that tells
   /// when a favourite becomes available. Not final so tests can replace them.
@@ -61,6 +84,7 @@ class Services {
     }
     cart.detach();
     availability.stop();
+    chatNotifier.stop();
     favorites.detach();
     await catalog.reset();
     await auth.signOut();

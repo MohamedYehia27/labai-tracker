@@ -549,5 +549,108 @@
   },
   "notifPermTitle": "ההתראות כבויות",
   "notifPermBody": "כדי לקבל התראה כשמכשיר מתפנה, אפשרו התראות לאפליקציה בהגדרות הטלפון. גם בלי זה יופיע סרגל במסך הבית כשתפתחו את האפליקציה.",
-  "notifOpenSettings": "פתיחת הגדרות"
+  "notifOpenSettings": "פתיחת הגדרות",
+  "chatWithStaff": "צ'אט עם הצוות",
+  "chatEmpty": "אין עדיין הודעות.",
+  "chatHint": "כתבו הודעה…",
+  "chatCounter": "{count}/{max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSend": "שליחה",
+  "chatAttachBooking": "צירוף הזמנה",
+  "chatAttachedBooking": "הזמנה מצורפת",
+  "chatRemoveAttachment": "הסרת הצירוף",
+  "chatPickBooking": "בחרו הזמנה",
+  "chatNoBookings": "אין לכם הזמנות עדיין.",
+  "chatBookingChip": "הזמנה: {model} · {range}",
+  "@chatBookingChip": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBookingLoading": "הזמנה…",
+  "chatEmptyError": "כתבו הודעה קודם.",
+  "chatTooLong": "הודעה יכולה להכיל עד {max} תווים.",
+  "@chatTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTooltip": "צ'אט עם הצוות, {count} שלא נקראו",
+  "@chatTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxTitle": "תיבת הודעות",
+  "chatInboxUnread": "{count} שלא נקראו",
+  "@chatInboxUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxEmpty": "אין כאן שיחות.",
+  "chatFilterOpen": "פתוחות ({count})",
+  "@chatFilterOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFilterResolved": "טופלו ({count})",
+  "@chatFilterResolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMarkResolved": "טופל",
+  "chatReopen": "פתיחה מחדש",
+  "chatResolvedNote": "סומנה כמטופלת. הודעה חדשה מהסטודנט תפתח אותה מחדש.",
+  "chatStudentInfo": "סטודנט: {name}",
+  "@chatStudentInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBookings": "{count} הזמנות פתוחות",
+  "@chatOpenBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotifTitleStaff": "הודעה חדשה מ-{name}",
+  "@chatNotifTitleStaff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotifTitleStudent": "תגובה חדשה מהצוות"
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app/app_info.dart';
 import '../app/services.dart';
 import '../l10n/l10n.dart';
+import 'chat_screen.dart';
 import 'favorites_screen.dart';
 import '../models/app_user.dart';
 import '../models/reservation.dart';
@@ -140,6 +141,41 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   ],
                   if (!user.isStaff) ...[
+                    Card(
+                      child: InkWell(
+                        key: const Key('profile-chat'),
+                        borderRadius:
+                            BorderRadius.circular(AppTheme.cardRadius),
+                        onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                                builder: (_) => ChatScreen(
+                                    user: user, studentUid: user.uid))),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.chat_bubble_outline_rounded,
+                                  color: AppColors.onTint),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(context.l10n.chatWithStaff,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w800)),
+                              ),
+                              ValueListenableBuilder<int>(
+                                valueListenable: Services.chatNotifier.unread,
+                                builder: (context, n, _) => n > 0
+                                    ? Badge(label: Text('$n'))
+                                    : const SizedBox.shrink(),
+                              ),
+                              const Icon(Icons.chevron_right_rounded,
+                                  color: AppColors.muted),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     Card(
                       child: InkWell(
                         key: const Key('profile-favorites'),

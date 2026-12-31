@@ -97,6 +97,32 @@ class ReminderService {
     );
   }
 
+  static const String chatPayloadPrefix = 'chat:';
+
+  /// F12-8: a new chat message; tapping it opens that chat.
+  Future<void> showChat(
+      {required String studentUid,
+      required String title,
+      required String body,
+      required String channelName}) async {
+    if (!_supported) return;
+    await init();
+    await _plugin.show(
+      id: notificationId('chat-$studentUid', 2),
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          'labai_chat',
+          channelName,
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+      ),
+      payload: '$chatPayloadPrefix$studentUid',
+    );
+  }
+
   /// Removes every scheduled reminder (sign out).
   Future<void> cancelAll() async {
     if (!_supported) return;

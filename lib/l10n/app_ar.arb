@@ -549,5 +549,108 @@
   },
   "notifPermTitle": "الإشعارات متوقفة",
   "notifPermBody": "لتصلك إشعارات عند توفّر جهاز، اسمح بالإشعارات لهذا التطبيق من إعدادات الهاتف. وبدونها سيظهر لك شريط في الشاشة الرئيسية عند فتح التطبيق.",
-  "notifOpenSettings": "فتح الإعدادات"
+  "notifOpenSettings": "فتح الإعدادات",
+  "chatWithStaff": "دردشة مع الطاقم",
+  "chatEmpty": "لا توجد رسائل بعد.",
+  "chatHint": "اكتب رسالة…",
+  "chatCounter": "{count}/{max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSend": "إرسال",
+  "chatAttachBooking": "إرفاق حجز",
+  "chatAttachedBooking": "تم إرفاق حجز",
+  "chatRemoveAttachment": "إزالة المرفق",
+  "chatPickBooking": "اختر حجزًا",
+  "chatNoBookings": "ليس لديك حجوزات بعد.",
+  "chatBookingChip": "حجز: {model} · {range}",
+  "@chatBookingChip": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBookingLoading": "حجز…",
+  "chatEmptyError": "اكتب رسالة أولًا.",
+  "chatTooLong": "يمكن أن تصل الرسالة إلى {max} حرف.",
+  "@chatTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTooltip": "دردشة مع الطاقم، {count} غير مقروءة",
+  "@chatTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxTitle": "صندوق الرسائل",
+  "chatInboxUnread": "{count} غير مقروءة",
+  "@chatInboxUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxEmpty": "لا توجد محادثات هنا.",
+  "chatFilterOpen": "مفتوحة ({count})",
+  "@chatFilterOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFilterResolved": "تمت معالجتها ({count})",
+  "@chatFilterResolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMarkResolved": "تمت المعالجة",
+  "chatReopen": "إعادة فتح",
+  "chatResolvedNote": "تمت معالجتها. رسالة جديدة من الطالب تعيد فتحها.",
+  "chatStudentInfo": "الطالب: {name}",
+  "@chatStudentInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBookings": "{count} حجوزات مفتوحة",
+  "@chatOpenBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotifTitleStaff": "رسالة جديدة من {name}",
+  "@chatNotifTitleStaff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotifTitleStudent": "رد جديد من الطاقم"
 }

@@ -8,7 +8,7 @@ import {
   assertSucceeds,
   assertFails,
 } from '@firebase/rules-unit-testing';
-import { doc, collection, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, getDocs, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { increment, doc, collection, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, getDocs, serverTimestamp, Timestamp } from 'firebase/firestore';
 
 let env;
 const entry = (id, start = '2026-12-20', end = '2026-12-26') =>
@@ -1151,4 +1151,163 @@ test('only the alert flag and notifiedAt can change on a favourite', async () =>
   await assertFails(updateDoc(doc(db, fav('alice')), { notifyWhenAvailable: 'no' }));
   await assertFails(updateDoc(doc(db, fav('alice')), { notifiedAt: new Date('2020-01-01') }));
   await assertFails(updateDoc(doc(db, fav('alice')), { other: 1 }));
+});
+
+// ---------- F12: chat with the staff ----------
+const NAMES = { alice: 'Alice', bob: 'Bob', staff1: 'Sam', admin1: 'Ann', disabled1: 'Dan' };
+const ROLES = { alice: 'student', bob: 'student', staff1: 'staff', admin1: 'admin', disabled1: 'staff' };
+const msgData = (who, text, over = {}) => ({
+  text, senderUid: who, senderName: NAMES[who], senderRole: ROLES[who],
+  createdAt: serverTimestamp(), ...over,
+});
+// What the app does: the chat summary and the message in ONE batch.
+// who writes in the chat of student `chatUid`; `first` creates the chat.
+const sendChat = (who, chatUid, text, { first = false, msg = {}, chat = {}, skipChat = false, id = 'm1' } = {}) => {
+  const db = as(who);
+  const batch = writeBatch(db);
+  const preview = text.length <= 100 ? text : text.slice(0, 100);
+  if (!skipChat) {
+    if (first) {
+      batch.set(doc(db, `chats/${chatUid}`), {
+        studentName: NAMES[chatUid], lastMessageAt: serverTimestamp(), lastMessageText: preview,
+        unreadByStaff: 1, unreadByStudent: 0, status: 'open', ...chat });
+    } else if (who === chatUid) {
+      batch.update(doc(db, `chats/${chatUid}`), {
+        lastMessageAt: serverTimestamp(), lastMessageText: preview, unreadByStaff: increment(1), status: 'open', ...chat });
+    } else {
+      batch.update(doc(db, `chats/${chatUid}`), {
+        lastMessageAt: serverTimestamp(), lastMessageText: preview, unreadByStudent: increment(1), unreadByStaff: 0, ...chat });
+    }
+  }
+  batch.set(doc(db, `chats/${chatUid}/messages/${id}`), msgData(who, text, msg));
+  return batch.commit();
+};
+const seedChat = (over = {}) => env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'chats/alice'), { studentName: 'Alice', lastMessageAt: new Date(), lastMessageText: 'hi',
+    unreadByStaff: 1, unreadByStudent: 0, status: 'open', ...over });
+  await setDoc(doc(db, 'chats/alice/messages/old'), { text: 'hi', senderUid: 'alice', senderName: 'Alice',
+    senderRole: 'student', createdAt: new Date() });
+});
+
+test('a student starts the chat and writes again; staff and admin reply', async () => {
+  await assertSucceeds(sendChat('alice', 'alice', 'Hello', { first: true }));
+  await assertSucceeds(sendChat('alice', 'alice', 'Is the laptop ready?', { id: 'm2' }));
+  await assertSucceeds(sendChat('staff1', 'alice', 'Yes, come at 10', { id: 'm3' }));
+  await assertSucceeds(sendChat('admin1', 'alice', 'Admin here', { id: 'm4' }));
+  const chat = (await getDoc(doc(as('alice'), 'chats/alice'))).data();
+  if (chat.unreadByStaff !== 0 || chat.unreadByStudent !== 2) throw new Error('counters ' + JSON.stringify(chat));
+});
+
+test('a student reads and writes only their own chat', async () => {
+  await seedChat();
+  await assertSucceeds(getDoc(doc(as('alice'), 'chats/alice')));
+  await assertSucceeds(getDocs(collection(as('alice'), 'chats/alice/messages')));
+  await assertFails(getDoc(doc(as('bob'), 'chats/alice')));
+  await assertFails(getDocs(collection(as('bob'), 'chats/alice/messages')));
+  await assertFails(sendChat('bob', 'alice', 'hi from bob'));
+  await assertFails(sendChat('bob', 'alice', 'hi', { first: true, id: 'x' }));
+  await assertFails(getDocs(collection(as('bob'), 'chats')));
+});
+
+test('staff and admin read every chat; a disabled staff member reads and writes none', async () => {
+  await seedChat();
+  await assertSucceeds(getDoc(doc(as('staff1'), 'chats/alice')));
+  await assertSucceeds(getDocs(collection(as('admin1'), 'chats')));
+  await assertSucceeds(getDocs(collection(as('staff1'), 'chats/alice/messages')));
+  await assertFails(getDoc(doc(as('disabled1'), 'chats/alice')));
+  await assertFails(getDocs(collection(as('disabled1'), 'chats')));
+  await assertFails(getDocs(collection(as('disabled1'), 'chats/alice/messages')));
+  await assertFails(sendChat('disabled1', 'alice', 'reply'));
+  await assertFails(updateDoc(doc(as('disabled1'), 'chats/alice'), { unreadByStaff: 0 }));
+});
+
+test('nobody sends in somebody else\'s name or with a role that is not theirs', async () => {
+  await seedChat();
+  await assertFails(sendChat('alice', 'alice', 'I am staff', { msg: { senderRole: 'staff' } }));
+  await assertFails(sendChat('alice', 'alice', 'I am admin', { msg: { senderRole: 'admin' } }));
+  await assertFails(sendChat('alice', 'alice', 'as bob', { msg: { senderUid: 'bob' } }));
+  await assertFails(sendChat('alice', 'alice', 'as sam', { msg: { senderName: 'Sam' } }));
+  await assertFails(sendChat('staff1', 'alice', 'I am admin', { msg: { senderRole: 'admin' } }));
+  await assertFails(sendChat('staff1', 'alice', 'I am a student', { msg: { senderRole: 'student' } }));
+  await assertFails(sendChat('admin1', 'alice', 'as staff', { msg: { senderRole: 'staff' } }));
+  await assertFails(sendChat('staff1', 'alice', 'as ann', { msg: { senderUid: 'admin1', senderName: 'Ann' } }));
+  await assertSucceeds(sendChat('staff1', 'alice', 'honest reply'));
+});
+
+test('a message has 1 to 1000 characters', async () => {
+  await seedChat();
+  await assertFails(sendChat('alice', 'alice', ''));
+  await assertSucceeds(sendChat('alice', 'alice', 'x', { id: 'a' }));
+  await assertSucceeds(sendChat('alice', 'alice', 'y'.repeat(1000), { id: 'b' }));
+  await assertFails(sendChat('alice', 'alice', 'z'.repeat(1001), { id: 'c' }));
+  await assertFails(sendChat('staff1', 'alice', 'z'.repeat(1001), { id: 'd' }));
+});
+
+test('the time is the server time', async () => {
+  await seedChat();
+  await assertFails(sendChat('alice', 'alice', 'old', { msg: { createdAt: new Date('2020-01-01') } }));
+  await assertFails(sendChat('alice', 'alice', 'old', { chat: { lastMessageAt: new Date('2020-01-01') } }));
+  await assertFails(sendChat('staff1', 'alice', 'future', { msg: { createdAt: Timestamp.fromDate(new Date('2099-01-01')) } }));
+});
+
+test('messages are never edited or deleted', async () => {
+  await seedChat();
+  for (const who of ['alice', 'staff1', 'admin1']) {
+    await assertFails(updateDoc(doc(as(who), 'chats/alice/messages/old'), { text: 'changed' }));
+    await assertFails(deleteDoc(doc(as(who), 'chats/alice/messages/old')));
+  }
+  await assertFails(deleteDoc(doc(as('alice'), 'chats/alice')));
+  await assertFails(deleteDoc(doc(as('admin1'), 'chats/alice')));
+});
+
+test('an attached booking must be the student\'s own', async () => {
+  await seedChat();
+  await assertSucceeds(sendChat('alice', 'alice', 'about this', { msg: { reservationId: 'mine' }, id: 'r1' }));
+  await assertFails(sendChat('alice', 'alice', 'about his', { msg: { reservationId: 'other' }, id: 'r2' }));
+  await assertFails(sendChat('alice', 'alice', 'ghost', { msg: { reservationId: 'nope' }, id: 'r3' }));
+  await assertSucceeds(sendChat('staff1', 'alice', 'I see it', { msg: { reservationId: 'mine' }, id: 'r4' }));
+  await assertFails(sendChat('staff1', 'alice', 'other student', { msg: { reservationId: 'other' }, id: 'r5' }));
+});
+
+test('a message needs the chat summary in the same batch, and they must agree', async () => {
+  await seedChat();
+  await assertFails(sendChat('alice', 'alice', 'alone', { skipChat: true }));
+  await assertFails(sendChat('alice', 'alice', 'real text', { chat: { lastMessageText: 'something else' } }));
+  await assertFails(sendChat('alice', 'alice', 'extra', { msg: { extra: 1 } }));
+  await assertSucceeds(sendChat('alice', 'alice', 'a'.repeat(300), { id: 'long' }));
+});
+
+test('read marks, resolve and reopen', async () => {
+  await seedChat({ unreadByStudent: 2 });
+  // students and staff clear only their own counter
+  await assertSucceeds(updateDoc(doc(as('alice'), 'chats/alice'), { unreadByStudent: 0 }));
+  await assertFails(updateDoc(doc(as('alice'), 'chats/alice'), { unreadByStaff: 0 }));
+  await assertFails(updateDoc(doc(as('alice'), 'chats/alice'), { unreadByStudent: 5 }));
+  await assertSucceeds(updateDoc(doc(as('staff1'), 'chats/alice'), { unreadByStaff: 0 }));
+  await assertFails(updateDoc(doc(as('staff1'), 'chats/alice'), { unreadByStudent: 7 }));
+  // only staff resolve
+  await assertSucceeds(updateDoc(doc(as('staff1'), 'chats/alice'), { status: 'resolved' }));
+  await assertFails(updateDoc(doc(as('alice'), 'chats/alice'), { status: 'open' }));
+  await assertFails(updateDoc(doc(as('staff1'), 'chats/alice'), { status: 'weird' }));
+  await assertFails(updateDoc(doc(as('bob'), 'chats/alice'), { status: 'resolved' }));
+  await assertFails(updateDoc(doc(as('alice'), 'chats/alice'), { studentName: 'Someone' }));
+  // a new message from the student reopens it
+  await assertSucceeds(sendChat('alice', 'alice', 'one more thing'));
+  const chat = (await getDoc(doc(as('alice'), 'chats/alice'))).data();
+  if (chat.status !== 'open') throw new Error('not reopened');
+});
+
+test('a student cannot mark their own chat resolved while writing', async () => {
+  await seedChat();
+  await assertFails(sendChat('alice', 'alice', 'trick', { chat: { status: 'resolved' } }));
+  await assertFails(sendChat('alice', 'alice', 'trick2', { chat: { unreadByStaff: 0 } }));
+});
+
+test('the chat is created only by its student, with the right start values', async () => {
+  await assertFails(sendChat('staff1', 'alice', 'hi', { first: true }));
+  await assertFails(sendChat('alice', 'alice', 'hi', { first: true, chat: { unreadByStaff: 9 } }));
+  await assertFails(sendChat('alice', 'alice', 'hi', { first: true, chat: { studentName: 'Bob' } }));
+  await assertFails(sendChat('alice', 'alice', 'hi', { first: true, chat: { status: 'resolved' } }));
+  await assertSucceeds(sendChat('alice', 'alice', 'hi', { first: true }));
 });

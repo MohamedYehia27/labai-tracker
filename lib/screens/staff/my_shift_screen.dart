@@ -7,6 +7,7 @@ import '../../l10n/l10n.dart';
 import '../../models/app_user.dart';
 import '../../models/shift.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/chat_button.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/shift_widgets.dart';
 import '../../widgets/skeleton.dart';
@@ -110,6 +111,8 @@ class _MyShiftScreenState extends State<MyShiftScreen> {
                 MonthSummary(shifts: month),
               ],
               const SizedBox(height: 24),
+              InboxEntry(user: widget.user),
+              const SizedBox(height: 16),
               Text(l.workTasks, style: heading),
               const SizedBox(height: 8),
               StaffTasks(user: widget.user),

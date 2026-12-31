@@ -1166,5 +1166,108 @@
   },
   "notifPermTitle": "Notifications are off",
   "notifPermBody": "To get a notification when a device becomes available, allow notifications for this app in the phone settings. Without it you still see a bar on the home screen when you open the app.",
-  "notifOpenSettings": "Open settings"
+  "notifOpenSettings": "Open settings",
+  "chatWithStaff": "Chat with staff",
+  "chatEmpty": "No messages yet.",
+  "chatHint": "Write a message…",
+  "chatCounter": "{count}/{max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSend": "Send",
+  "chatAttachBooking": "Attach a booking",
+  "chatAttachedBooking": "A booking is attached",
+  "chatRemoveAttachment": "Remove the attachment",
+  "chatPickBooking": "Choose a booking",
+  "chatNoBookings": "You have no bookings yet.",
+  "chatBookingChip": "Booking: {model} · {range}",
+  "@chatBookingChip": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "chatBookingLoading": "Booking…",
+  "chatEmptyError": "Write a message first.",
+  "chatTooLong": "A message can have up to {max} characters.",
+  "@chatTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatTooltip": "Chat with staff, {count} unread",
+  "@chatTooltip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxTitle": "Message inbox",
+  "chatInboxUnread": "{count} unread",
+  "@chatInboxUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatInboxEmpty": "No conversations here.",
+  "chatFilterOpen": "Open ({count})",
+  "@chatFilterOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatFilterResolved": "Resolved ({count})",
+  "@chatFilterResolved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMarkResolved": "Mark as resolved",
+  "chatReopen": "Reopen",
+  "chatResolvedNote": "Marked as resolved. A new message from the student opens it again.",
+  "chatStudentInfo": "Student: {name}",
+  "@chatStudentInfo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenBookings": "{count} open bookings",
+  "@chatOpenBookings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotifTitleStaff": "New message from {name}",
+  "@chatNotifTitleStaff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotifTitleStudent": "New reply from the staff"
 }

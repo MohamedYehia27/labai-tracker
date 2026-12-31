@@ -13,6 +13,7 @@ import '../models/reservation.dart';
 import '../theme/app_colors.dart';
 import '../widgets/messages.dart';
 import '../widgets/reservation_widgets.dart';
+import 'chat_screen.dart';
 
 /// F4-7, F4-8: the booking with the student's personal QR
 /// (`LABAI-R:<reservationId>`) that the staff scans at the office, the price
@@ -73,7 +74,21 @@ class _ReservationConfirmScreenState extends State<ReservationConfirmScreen> {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
-          title: Text(widget.justBooked ? l.bookingConfirmedTitle : l.bookingTitle)),
+        title: Text(widget.justBooked ? l.bookingConfirmedTitle : l.bookingTitle),
+        actions: [
+          if (!widget.user.isStaff)
+            IconButton(
+              key: const Key('booking-chat'),
+              tooltip: l.chatWithStaff,
+              icon: const Icon(Icons.chat_bubble_outline_rounded),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => ChatScreen(
+                      user: widget.user,
+                      studentUid: widget.user.uid,
+                      attachReservationId: widget.reservationId))),
+            ),
+        ],
+      ),
       body: StreamBuilder<Reservation?>(
         stream: _stream,
         builder: (context, snapshot) {
