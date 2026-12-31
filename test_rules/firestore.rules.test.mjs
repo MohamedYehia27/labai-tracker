@@ -13,10 +13,16 @@ import { doc, collection, setDoc, updateDoc, deleteDoc, writeBatch, getDoc, getD
 let env;
 const entry = (id, start = '2026-12-20', end = '2026-12-26') =>
   ({ reservationId: id, start, end, pickedUp: false });
+// The model costs 15 per day and is worth 5000: 7 days = 105, deposit 1000.
+const payOf = (over = {}) => ({
+  method: 'cash', totalAmount: 105, depositAmount: 1000, installments: 1,
+  schedule: [{ number: 1, amount: 105, paid: false, paidAt: null }],
+  depositPaid: false, depositRefund: null, payments: [], ...over,
+});
 const resDoc = (over = {}) => ({
   unitId: 'L-07', modelId: 'latitude-5440', userId: 'alice', userName: 'Alice',
   startDate: '2026-12-20', endDate: '2026-12-26', days: 7, status: 'reserved',
-  payment: { depositPaid: false, schedule: [{ number: 1, amount: 105, paid: false }] },
+  dailyPrice: 15, deviceValue: 5000, payment: payOf(),
   ...over,
 });
 
@@ -45,6 +51,8 @@ beforeEach(async () => {
     await setDoc(doc(db, 'users/admin1/private/auth'), { code: '222222' });
     await setDoc(doc(db, 'users/disabled1'), { fullName: 'Dan', role: 'staff' });
     await setDoc(doc(db, 'users/disabled1/private/auth'), { code: '333333' });
+    await setDoc(doc(db, 'models/latitude-5440'), { name: 'Latitude', dailyPrice: 15, deviceValue: 5000 });
+    await setDoc(doc(db, 'models/cheap'), { name: 'Cheap', dailyPrice: 1, deviceValue: 100 });
     await setDoc(doc(db, 'units/L-07'), {
       modelId: 'latitude-5440', status: 'available',
       bookings: [entry('other', '2026-12-01', '2026-12-03')],
@@ -702,4 +710,98 @@ test('a damage report is only for the student\'s own booking', async () => {
   await assertSucceeds(setDoc(doc(as('alice'), 'damageReports/r1'), report('alice', 'mine')));
   await assertFails(setDoc(doc(as('alice'), 'damageReports/r2'), report('alice', 'other')));
   await assertFails(setDoc(doc(as('bob'), 'damageReports/r3'), report('alice', 'mine')));
+});
+
+// ---------- booking price ----------
+// What the app does to book: the reservation and the unit entry, one batch.
+const book = (id, over, start = '2026-12-20', end = '2026-12-26') => {
+  const db = as('alice');
+  const batch = writeBatch(db);
+  batch.set(doc(db, `reservations/${id}`), resDoc({ startDate: start, endDate: end, ...over }));
+  batch.update(doc(db, 'units/L-07'), {
+    bookings: [entry('other', '2026-12-01', '2026-12-03'), entry(id, start, end)],
+    updatedAt: serverTimestamp(),
+  });
+  return batch.commit();
+};
+const visa = (total, amounts) => payOf({
+  method: 'visa', totalAmount: total, installments: amounts.length,
+  schedule: amounts.map((a, i) => ({ number: i + 1, amount: a, paid: false, paidAt: null })),
+});
+
+test('a booking with the computed price is accepted (cash)', async () => {
+  await assertSucceeds(book('p1', {}));
+});
+
+test('a price lower than the model price is refused', async () => {
+  await assertFails(book('p2', { dailyPrice: 1, payment: payOf({ totalAmount: 7, schedule: [{ number: 1, amount: 7, paid: false, paidAt: null }] }) }));
+  // consistent but not the model's price
+  await assertFails(book('p3', { dailyPrice: 1, deviceValue: 100, payment: payOf({ totalAmount: 7, depositAmount: 20, schedule: [{ number: 1, amount: 7, paid: false, paidAt: null }] }) }));
+  // the real price in the fields but a cheaper total
+  await assertFails(book('p4', { payment: payOf({ totalAmount: 7, schedule: [{ number: 1, amount: 7, paid: false, paidAt: null }] }) }));
+});
+
+test('the deposit must be 20% of the device value', async () => {
+  await assertFails(book('p5', { payment: payOf({ depositAmount: 0 }) }));
+  await assertFails(book('p6', { payment: payOf({ depositAmount: 999 }) }));
+  await assertFails(book('p7', { deviceValue: 100 }));
+});
+
+test('the days must match the dates, also across a year end', async () => {
+  await assertFails(book('p8', { days: 1, payment: payOf({ totalAmount: 15, schedule: [{ number: 1, amount: 15, paid: false, paidAt: null }] }) }));
+  await assertFails(book('p9', { days: 8 }));
+  await assertFails(book('p10', { days: 0 }));
+  // 2026-12-30 to 2027-01-02 is 4 days = 60
+  const four = payOf({ totalAmount: 60, schedule: [{ number: 1, amount: 60, paid: false, paidAt: null }] });
+  await assertSucceeds(book('p11', { days: 4, payment: four }, '2026-12-30', '2027-01-02'));
+  await assertFails(book('p12', { days: 3, payment: payOf({ totalAmount: 45, schedule: [{ number: 1, amount: 45, paid: false, paidAt: null }] }) }, '2026-12-30', '2027-01-02'));
+});
+
+test('a Visa booking: installments split the rent, one per 30 days at most', async () => {
+  // 62 days = 930, 3 installments of 310 (2026-12-20 to 2027-02-19)
+  const a = { days: 62 };
+  await assertSucceeds(book('v1', { ...a, payment: visa(930, [310, 310, 310]) }, '2026-12-20', '2027-02-19'));
+  await assertFails(book('v2', { ...a, payment: visa(930, [310, 310, 310, 0]) }, '2026-12-20', '2027-02-19'));
+  await assertFails(book('v3', { ...a, payment: visa(930, [100, 100, 100, 100, 100, 100, 100, 100, 100, 30]) }, '2026-12-20', '2027-02-19'));
+  await assertFails(book('v4', { ...a, payment: visa(930, [1, 1, 928]) }, '2026-12-20', '2027-02-19'));
+  await assertFails(book('v5', { ...a, payment: visa(930, [930, 0, 0]) }, '2026-12-20', '2027-02-19'));
+});
+
+test('the remainder of an uneven split goes to the last installment', async () => {
+  // 61 days = 915 in 3: 305 each; 62 days in 4 is too many (only 3 months)
+  await assertSucceeds(book('v6', { days: 61, payment: visa(915, [305, 305, 305]) }, '2026-12-20', '2027-02-18'));
+});
+
+test('31 days in 2 installments: 232 then 233', async () => {
+  await assertSucceeds(book('v7', { days: 31, payment: visa(465, [232, 233]) }, '2026-12-20', '2027-01-19'));
+});
+
+test('31 days in 2 installments: the remainder on the first is refused', async () => {
+  await assertFails(book('v8', { days: 31, payment: visa(465, [233, 232]) }, '2026-12-20', '2027-01-19'));
+});
+
+test('cash has exactly one installment, and nothing is marked paid', async () => {
+  await assertFails(book('c1', { payment: payOf({ method: 'cash', installments: 2, schedule: [{ number: 1, amount: 50, paid: false, paidAt: null }, { number: 2, amount: 55, paid: false, paidAt: null }] }) }));
+  await assertFails(book('c2', { payment: payOf({ schedule: [{ number: 1, amount: 105, paid: true, paidAt: null }] }) }));
+  await assertFails(book('c3', { payment: payOf({ depositPaid: true }) }));
+  await assertFails(book('c4', { payment: payOf({ payments: [{ kind: 'deposit', amount: 1000 }] }) }));
+  await assertFails(book('c5', { payment: payOf({ depositRefund: 1000 }) }));
+  await assertFails(book('c6', { payment: payOf({ method: 'bitcoin' }) }));
+  await assertFails(book('c7', { payment: payOf({ extra: 1 }) }));
+});
+
+test('the reservation model must be the unit\'s model', async () => {
+  await assertFails(book('m1', { modelId: 'cheap', dailyPrice: 1, deviceValue: 100,
+    payment: payOf({ totalAmount: 7, depositAmount: 20, schedule: [{ number: 1, amount: 7, paid: false, paidAt: null }] }) }));
+});
+
+test('a model without a price cannot be booked', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'models/latitude-5440'), { name: 'Latitude' });
+  });
+  await assertFails(book('n1', {}));
+});
+
+test('staff can still change payments after the booking', async () => {
+  await assertSucceeds(updateDoc(doc(as('staff1'), 'reservations/mine'), { 'payment.depositPaid': true }));
 });
