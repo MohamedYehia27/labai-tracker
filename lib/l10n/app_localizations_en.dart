@@ -1074,12 +1074,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get disableAction => 'Disable';
-
-  @override
-  String get enableAction => 'Enable';
-
-  @override
   String get newCodeAction => 'New code';
 
   @override
@@ -1309,4 +1303,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickupsAndReturns => 'Pickups and returns';
+
+  @override
+  String get removeStaffAction => 'Remove staff';
+
+  @override
+  String get removeStaffTitle => 'Remove this person?';
+
+  @override
+  String removeStaffBody(String name) {
+    return 'Do you want to remove $name? They will not be able to sign in any more.';
+  }
+
+  @override
+  String staffRemoved(String name) {
+    return '$name was removed.';
+  }
 }

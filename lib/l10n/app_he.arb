@@ -285,8 +285,6 @@
   "memberActive": "פעיל",
   "memberDisabled": "מושבת",
   "addedOn": "נוסף {date}",
-  "disableAction": "השבתה",
-  "enableAction": "הפעלה",
   "newCodeAction": "קוד חדש",
   "newCodeTitle": "ליצור קוד חדש?",
   "newCodeBody": "הקוד הישן של {name} יפסיק לעבוד מיד ויווצר קוד חדש.",
@@ -354,5 +352,9 @@
   "shiftsCount": "מספר משמרות: {count}",
   "workTasks": "משימות עבודה",
   "myShiftsThisMonth": "המשמרות שלי החודש",
-  "pickupsAndReturns": "איסופים והחזרות"
+  "pickupsAndReturns": "איסופים והחזרות",
+  "removeStaffAction": "הסרת עובד",
+  "removeStaffTitle": "להסיר את העובד?",
+  "removeStaffBody": "האם להסיר את {name}? לא יוכל להיכנס יותר.",
+  "staffRemoved": "{name} הוסר."
 }

@@ -847,8 +847,6 @@
       }
     }
   },
-  "disableAction": "Disable",
-  "enableAction": "Enable",
   "newCodeAction": "New code",
   "newCodeTitle": "Generate a new code?",
   "newCodeBody": "The old code of {name} stops working at once and a new one is created.",
@@ -969,5 +967,11 @@
   "@shiftsCount": {"placeholders": {"count": {"type": "int"}}},
   "workTasks": "Work tasks",
   "myShiftsThisMonth": "My shifts this month",
-  "pickupsAndReturns": "Pickups and returns"
+  "pickupsAndReturns": "Pickups and returns",
+  "removeStaffAction": "Remove staff",
+  "removeStaffTitle": "Remove this person?",
+  "removeStaffBody": "Do you want to remove {name}? They will not be able to sign in any more.",
+  "@removeStaffBody": {"placeholders": {"name": {"type": "String"}}},
+  "staffRemoved": "{name} was removed.",
+  "@staffRemoved": {"placeholders": {"name": {"type": "String"}}}
 }

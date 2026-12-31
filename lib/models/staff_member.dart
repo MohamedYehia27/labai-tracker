@@ -11,6 +11,8 @@ class StaffMember {
     this.createdAt,
     this.createdBy = '',
     this.hourlyWage,
+    this.removed = false,
+    this.removedAt,
     String? memberId,
   }) : memberId = memberId ?? code;
 
@@ -25,6 +27,11 @@ class StaffMember {
 
   /// Hourly wage in shekels (admins only can read it), or null if not set.
   final double? hourlyWage;
+
+  /// Removed by an admin: the entry stays (its shifts and wage are needed for
+  /// the payroll) but the person is gone from the staff list and cannot sign in.
+  final bool removed;
+  final DateTime? removedAt;
 
   /// Stays the same when the person gets a new login code.
   final String memberId;
@@ -41,6 +48,8 @@ class StaffMember {
       createdAt: (d['createdAt'] as Timestamp?)?.toDate(),
       createdBy: d['createdBy'] as String? ?? '',
       hourlyWage: (d['hourlyWage'] as num?)?.toDouble(),
+      removed: d['removed'] as bool? ?? false,
+      removedAt: (d['removedAt'] as Timestamp?)?.toDate(),
       memberId: d['memberId'] as String?,
     );
   }

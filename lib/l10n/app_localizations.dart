@@ -1810,18 +1810,6 @@ abstract class AppLocalizations {
   /// **'Added {date}'**
   String addedOn(String date);
 
-  /// No description provided for @disableAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Disable'**
-  String get disableAction;
-
-  /// No description provided for @enableAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable'**
-  String get enableAction;
-
   /// No description provided for @newCodeAction.
   ///
   /// In en, this message translates to:
@@ -2229,6 +2217,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pickups and returns'**
   String get pickupsAndReturns;
+
+  /// No description provided for @removeStaffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove staff'**
+  String get removeStaffAction;
+
+  /// No description provided for @removeStaffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this person?'**
+  String get removeStaffTitle;
+
+  /// No description provided for @removeStaffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to remove {name}? They will not be able to sign in any more.'**
+  String removeStaffBody(String name);
+
+  /// No description provided for @staffRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was removed.'**
+  String staffRemoved(String name);
 }
 
 class _AppLocalizationsDelegate

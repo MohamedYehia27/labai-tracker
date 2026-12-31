@@ -1061,12 +1061,6 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get disableAction => 'השבתה';
-
-  @override
-  String get enableAction => 'הפעלה';
-
-  @override
   String get newCodeAction => 'קוד חדש';
 
   @override
@@ -1292,4 +1286,20 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get pickupsAndReturns => 'איסופים והחזרות';
+
+  @override
+  String get removeStaffAction => 'הסרת עובד';
+
+  @override
+  String get removeStaffTitle => 'להסיר את העובד?';
+
+  @override
+  String removeStaffBody(String name) {
+    return 'האם להסיר את $name? לא יוכל להיכנס יותר.';
+  }
+
+  @override
+  String staffRemoved(String name) {
+    return '$name הוסר.';
+  }
 }

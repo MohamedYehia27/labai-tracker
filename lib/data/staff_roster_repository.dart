@@ -57,8 +57,24 @@ class StaffRosterRepository {
     throw StateError('Could not find a free code');
   }
 
-  Future<void> setActive(String code, bool active) =>
-      _roster.doc(code).update({'active': active});
+  /// Removes a person: every roster entry of theirs (all their codes) is
+  /// disabled and marked removed, with who and when, in one batch. Nothing is
+  /// deleted: their shifts and wage stay for the payroll.
+  Future<void> remove({
+    required Iterable<StaffMember> entries,
+    required String adminUid,
+  }) {
+    final batch = _db.batch();
+    for (final m in entries.where((m) => !m.removed)) {
+      batch.update(_roster.doc(m.code), {
+        'active': false,
+        'removed': true,
+        'removedAt': FieldValue.serverTimestamp(),
+        'removedBy': adminUid,
+      });
+    }
+    return batch.commit();
+  }
 
   /// Sets the hourly wage (shekels); admins only.
   Future<void> setHourlyWage(String code, double wage) =>

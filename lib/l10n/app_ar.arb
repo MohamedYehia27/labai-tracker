@@ -285,8 +285,6 @@
   "memberActive": "فعّال",
   "memberDisabled": "معطّل",
   "addedOn": "أُضيف {date}",
-  "disableAction": "تعطيل",
-  "enableAction": "تفعيل",
   "newCodeAction": "رمز جديد",
   "newCodeTitle": "توليد رمز جديد؟",
   "newCodeBody": "سيتوقف رمز {name} القديم فورًا ويُنشأ رمز جديد.",
@@ -354,5 +352,9 @@
   "shiftsCount": "عدد الورديات: {count}",
   "workTasks": "مهام العمل",
   "myShiftsThisMonth": "وردياتي هذا الشهر",
-  "pickupsAndReturns": "الاستلام والإرجاع"
+  "pickupsAndReturns": "الاستلام والإرجاع",
+  "removeStaffAction": "إزالة الموظف",
+  "removeStaffTitle": "إزالة الموظف؟",
+  "removeStaffBody": "هل تريد إزالة {name}؟ لن يستطيع الدخول بعد الآن",
+  "staffRemoved": "تمت إزالة {name}."
 }

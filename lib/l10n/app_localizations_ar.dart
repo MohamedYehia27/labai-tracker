@@ -1082,12 +1082,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get disableAction => 'تعطيل';
-
-  @override
-  String get enableAction => 'تفعيل';
-
-  @override
   String get newCodeAction => 'رمز جديد';
 
   @override
@@ -1316,4 +1310,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pickupsAndReturns => 'الاستلام والإرجاع';
+
+  @override
+  String get removeStaffAction => 'إزالة الموظف';
+
+  @override
+  String get removeStaffTitle => 'إزالة الموظف؟';
+
+  @override
+  String removeStaffBody(String name) {
+    return 'هل تريد إزالة $name؟ لن يستطيع الدخول بعد الآن';
+  }
+
+  @override
+  String staffRemoved(String name) {
+    return 'تمت إزالة $name.';
+  }
 }

@@ -15,12 +15,12 @@ class Services {
   Services._();
 
   static final LocaleController locale = LocaleController();
-  static final AuthService auth = AuthService();
+  static AuthService auth = AuthService();
 
   /// Not final so widget tests can plug in a fixed catalog.
   static CatalogSource catalog = CatalogRepository();
   static ReservationRepository reservations = ReservationRepository();
-  static final StaffRosterRepository roster = StaffRosterRepository();
+  static StaffRosterRepository roster = StaffRosterRepository();
   static final ShiftRepository shifts = ShiftRepository();
   static final ReminderService reminders = ReminderService();
   static final DamageRepository damage = DamageRepository();

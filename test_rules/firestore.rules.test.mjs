@@ -805,3 +805,68 @@ test('a model without a price cannot be booked', async () => {
 test('staff can still change payments after the booking', async () => {
   await assertSucceeds(updateDoc(doc(as('staff1'), 'reservations/mine'), { 'payment.depositPaid': true }));
 });
+
+// ---------- removing staff ----------
+const removal = (over = {}) => ({
+  active: false, removed: true, removedAt: serverTimestamp(), removedBy: 'admin1', ...over,
+});
+
+test('an admin removes a staff member; the entry stays, disabled, with who and when', async () => {
+  await assertSucceeds(updateDoc(doc(as('admin1'), 'staffRoster/444444'), removal()));
+  const d = (await getDoc(doc(as('admin1'), 'staffRoster/444444'))).data();
+  if (d.removed !== true || d.active !== false || d.removedBy !== 'admin1' || !d.removedAt) {
+    throw new Error('removal not recorded');
+  }
+});
+
+test('a removed member loses their permissions at once, and cannot sign in again', async () => {
+  await assertSucceeds(updateDoc(doc(as('admin1'), 'staffRoster/111111'), removal()));
+  await assertFails(getDoc(doc(as('staff1'), 'reservations/mine')));
+  await assertFails(updateDoc(doc(as('staff1'), 'reservations/mine'), { status: 'active' }));
+  await assertFails(staffLogin('again', 'staff', '111111'));
+});
+
+test('a disabled member can be removed too', async () => {
+  await assertSucceeds(updateDoc(doc(as('admin1'), 'staffRoster/333333'), removal()));
+});
+
+test('only an admin removes: staff and students are refused', async () => {
+  await assertFails(updateDoc(doc(as('staff1'), 'staffRoster/444444'), removal({ removedBy: 'staff1' })));
+  await assertFails(updateDoc(doc(as('alice'), 'staffRoster/444444'), removal({ removedBy: 'alice' })));
+});
+
+test('an admin cannot remove themselves', async () => {
+  await assertFails(updateDoc(doc(as('admin1'), 'staffRoster/222222'), removal()));
+});
+
+test('a removal must be stamped with the admin and the server time', async () => {
+  const db = as('admin1');
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), removal({ removedBy: 'someone' })));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), removal({ removedAt: Timestamp.fromMillis(Date.now() - 1000) })));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), { removed: true, active: false }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), removal({ active: true })));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), removal({ removed: false })));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), removal({ role: 'admin' })));
+});
+
+test('there is no way back: a removed member cannot be enabled, removed again or given another flag', async () => {
+  const db = as('admin1');
+  await updateDoc(doc(db, 'staffRoster/444444'), removal());
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), { active: true }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), { removed: false }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), { removed: false, active: true }));
+  await assertFails(updateDoc(doc(db, 'staffRoster/444444'), removal()));
+  // the roster entry is never deleted
+  await assertFails(deleteDoc(doc(db, 'staffRoster/444444')));
+});
+
+test('a new roster entry cannot be created already removed', async () => {
+  await assertFails(setDoc(doc(as('admin1'), 'staffRoster/555555'),
+    { fullName: 'Rita', role: 'staff', active: true, createdAt: serverTimestamp(), createdBy: 'admin1', removed: true }));
+});
+
+test('the shifts of a removed member stay readable by the admin', async () => {
+  await seedClosedShift('staff1', 'Sam', '111111');
+  await updateDoc(doc(as('admin1'), 'staffRoster/111111'), removal());
+  await assertSucceeds(getDoc(doc(as('admin1'), 'shifts/c1')));
+});

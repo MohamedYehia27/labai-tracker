@@ -110,9 +110,32 @@ class _AdminScreenState extends State<AdminScreen> {
     }
   }
 
-  Future<void> _toggle(StaffMember m) async {
+  /// Removes the person (all their codes) after a confirmation.
+  Future<void> _remove(StaffMember m, List<StaffMember> all) async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.removeStaffTitle),
+        content: Text(l.removeStaffBody(m.fullName)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l.cancel)),
+          FilledButton(
+              style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.unavailable),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l.removeStaffAction)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
     try {
-      await Services.roster.setActive(m.code, !m.active);
+      await Services.roster.remove(
+          entries: all.where((e) => e.memberId == m.memberId),
+          adminUid: widget.user.uid);
+      if (mounted) showMessage(context, l.staffRemoved(m.fullName));
     } catch (e) {
       if (mounted) showMessage(context, friendlyError(context, e), error: true);
     }
@@ -214,7 +237,10 @@ class _AdminScreenState extends State<AdminScreen> {
                     child: SkeletonList(count: 4, itemHeight: 90),
                   );
                 }
-                final members = snapshot.data!;
+                final everyone = snapshot.data!;
+                // Removed people are gone from the list; the payroll still
+                // knows them.
+                final members = everyone.where((m) => !m.removed).toList();
                 if (members.isEmpty) {
                   return EmptyState(
                       icon: Icons.groups_outlined, message: l.noStaffYet);
@@ -228,11 +254,13 @@ class _AdminScreenState extends State<AdminScreen> {
                     separatorBuilder: (_, __) => const SizedBox(height: 10),
                     itemBuilder: (context, i) {
                       final m = members[i];
-                      final self = m.code == own.data;
+                      final self = m.code == own.data ||
+                          everyone.any((e) =>
+                              e.code == own.data && e.memberId == m.memberId);
                       return _MemberCard(
                         member: m,
                         self: self,
-                        onToggle: self ? null : () => _toggle(m),
+                        onRemove: self ? null : () => _remove(m, everyone),
                         onRegenerate: self ? null : () => _regenerate(m),
                         onWage: () => _editWage(m),
                       );
@@ -252,14 +280,14 @@ class _MemberCard extends StatelessWidget {
   const _MemberCard({
     required this.member,
     required this.self,
-    required this.onToggle,
+    required this.onRemove,
     required this.onRegenerate,
     required this.onWage,
   });
 
   final StaffMember member;
   final bool self;
-  final VoidCallback? onToggle;
+  final VoidCallback? onRemove;
   final VoidCallback? onRegenerate;
   final VoidCallback onWage;
 
@@ -313,16 +341,17 @@ class _MemberCard extends StatelessWidget {
                 ),
                 if (!self) ...[
                   TextButton.icon(
-                    onPressed: onToggle,
-                    icon: Icon(m.active
-                        ? Icons.block_rounded
-                        : Icons.check_circle_outline_rounded),
-                    label: Text(m.active ? l.disableAction : l.enableAction),
-                  ),
-                  TextButton.icon(
                     onPressed: onRegenerate,
                     icon: const Icon(Icons.vpn_key_outlined),
                     label: Text(l.newCodeAction),
+                  ),
+                  TextButton.icon(
+                    key: const ValueKey('remove-staff'),
+                    style: TextButton.styleFrom(
+                        foregroundColor: AppColors.unavailable),
+                    onPressed: onRemove,
+                    icon: const Icon(Icons.delete_outline_rounded),
+                    label: Text(l.removeStaffAction),
                   ),
                 ],
               ],

@@ -311,12 +311,25 @@ service cloud.firestore {
         && (!('memberId' in request.resource.data)
             || (request.resource.data.memberId is string
                 && request.resource.data.memberId.matches('[0-9]{6}')));
-      // Enable / disable (never your own code), or change the hourly wage.
+      // Enable / disable (never your own code, never a removed member), or
+      // change the hourly wage.
       allow update: if isAdmin()
+        && resource.data.get('removed', false) == false
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['active'])
         && !(code == get(authPath(request.auth.uid)).data.code
              && request.resource.data.active == false);
+      // Remove a member (admins only, never yourself, once, no way back from
+      // the app): the entry stays, disabled, with who removed it and when.
+      allow update: if isAdmin()
+        && resource.data.get('removed', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['active', 'removed', 'removedAt', 'removedBy'])
+        && request.resource.data.active == false
+        && request.resource.data.removed == true
+        && request.resource.data.removedAt == request.time
+        && request.resource.data.removedBy == request.auth.uid
+        && code != get(authPath(request.auth.uid)).data.code;
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['hourlyWage'])
