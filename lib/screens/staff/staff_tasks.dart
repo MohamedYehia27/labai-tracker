@@ -12,7 +12,9 @@ import '../../widgets/messages.dart';
 import '../../widgets/skeleton.dart';
 import '../../widgets/status_badge.dart';
 import '../scan_flow.dart';
+import '../my_loans_screen.dart' show groupedByBasket;
 import 'group_handover_screen.dart';
+import 'group_return_screen.dart';
 import 'handover_screen.dart';
 import 'receive_return_screen.dart';
 
@@ -102,10 +104,13 @@ class _StaffTasksState extends State<StaffTasks> {
                         color: AppColors.muted, fontWeight: FontWeight.w600)),
               )
             else
-              for (final r in items)
+              for (final c in groupedByBasket(items))
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: _Card(reservation: r, user: widget.user, today: today),
+                  child: c.length > 1
+                      ? _GroupCard(group: c, user: widget.user, today: today)
+                      : _Card(
+                          reservation: c.first, user: widget.user, today: today),
                 ),
           ],
         );
@@ -128,6 +133,94 @@ class StaffTasksScreen extends StatelessWidget {
           children: [StaffTasks(user: user)],
         ),
       );
+}
+
+/// F10: the devices of one basket as ONE card (the list clusters them).
+/// Waiting for pickup it opens the group handover; out on loan it opens the
+/// list of the devices to receive back.
+class _GroupCard extends StatelessWidget {
+  const _GroupCard(
+      {required this.group, required this.user, required this.today});
+
+  final List<Reservation> group;
+  final AppUser user;
+  final DateTime today;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = context.lang;
+    final now = JerusalemTime.now();
+    final first = group.first;
+    final reserved = group.where((r) => r.isReserved).toList();
+    final overdue = group.any((r) => r.isOverdueAt(now));
+    final pickupToday = reserved.any((r) => r.startDate == today);
+    final due = reserved
+        .where((r) => !r.payment.readyForHandover)
+        .fold<int>(0, (s, r) => s + r.payment.dueAtHandover);
+    return Card(
+      child: InkWell(
+        key: Key('group-task-${first.groupId}'),
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => reserved.isNotEmpty
+              ? GroupHandoverScreen(user: user, groupId: first.groupId!)
+              : GroupReturnScreen(user: user, groupId: first.groupId!),
+        )),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.shopping_basket_outlined,
+                      size: 20, color: AppColors.teal),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                        '${l.groupBadge(group.length)} · ${first.userName}',
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w800, fontSize: 15)),
+                  ),
+                  if (overdue)
+                    StatusBadge(label: l.overdue, color: AppColors.unavailable)
+                  else if (pickupToday)
+                    StatusBadge(
+                        label: l.pickupToday,
+                        color: AppColors.terracotta,
+                        filled: true,
+                        foreground: Colors.white),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(group.map((r) => r.titleFor(lang)).join(' · '),
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w700, color: AppColors.muted)),
+              Text(
+                  reserved.isNotEmpty
+                      ? l.bookingRange(formatDay(first.startDate, lang),
+                          formatDay(first.endDate, lang), first.days)
+                      : l.returnAtOfficeBy(formatDayYear(first.endDate, lang)),
+                  style: const TextStyle(
+                      color: AppColors.muted,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12)),
+              if (due > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(l.paymentPending(formatMoney(due)),
+                      style: const TextStyle(
+                          color: AppColors.lowStock,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _Card extends StatelessWidget {

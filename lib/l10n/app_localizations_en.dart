@@ -1474,4 +1474,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errDuplicateUnit =>
       'The same device was scanned twice. Scan each device once.';
+
+  @override
+  String get groupReturnTitle => 'Group return';
+
+  @override
+  String get groupReturnHint =>
+      'Receive each device back one by one: tap a device.';
 }

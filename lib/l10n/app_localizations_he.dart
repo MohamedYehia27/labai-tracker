@@ -1454,4 +1454,10 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get errDuplicateUnit =>
       'אותו מכשיר נסרק פעמיים. סרקו כל מכשיר פעם אחת.';
+
+  @override
+  String get groupReturnTitle => 'החזרה קבוצתית';
+
+  @override
+  String get groupReturnHint => 'קבלו כל מכשיר בנפרד: לחצו על מכשיר.';
 }

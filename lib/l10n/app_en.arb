@@ -1107,5 +1107,7 @@
     }
   },
   "errTooManyInGroup": "A basket holds between 1 and 3 devices.",
-  "errDuplicateUnit": "The same device was scanned twice. Scan each device once."
+  "errDuplicateUnit": "The same device was scanned twice. Scan each device once.",
+  "groupReturnTitle": "Group return",
+  "groupReturnHint": "Receive each device back one by one: tap a device."
 }

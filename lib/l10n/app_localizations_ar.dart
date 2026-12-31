@@ -1478,4 +1478,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errDuplicateUnit =>
       'تم مسح الجهاز نفسه مرتين. امسح كل جهاز مرة واحدة.';
+
+  @override
+  String get groupReturnTitle => 'إرجاع جماعي';
+
+  @override
+  String get groupReturnHint => 'استلم كل جهاز على حدة: اضغط على الجهاز.';
 }

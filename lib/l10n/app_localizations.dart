@@ -2487,6 +2487,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The same device was scanned twice. Scan each device once.'**
   String get errDuplicateUnit;
+
+  /// No description provided for @groupReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group return'**
+  String get groupReturnTitle;
+
+  /// No description provided for @groupReturnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive each device back one by one: tap a device.'**
+  String get groupReturnHint;
 }
 
 class _AppLocalizationsDelegate
