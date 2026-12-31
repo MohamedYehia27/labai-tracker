@@ -356,5 +356,7 @@
   "removeStaffAction": "הסרת עובד",
   "removeStaffTitle": "להסיר את העובד?",
   "removeStaffBody": "האם להסיר את {name}? לא יוכל להיכנס יותר.",
-  "staffRemoved": "{name} הוסר."
+  "staffRemoved": "{name} הוסר.",
+  "accessLostTitle": "הגישה בוטלה",
+  "accessLostBody": "הגישה שלך הוסרה או הושבתה על ידי המנהל. תתבצע יציאה מהחשבון."
 }

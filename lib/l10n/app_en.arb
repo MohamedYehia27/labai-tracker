@@ -973,5 +973,7 @@
   "removeStaffBody": "Do you want to remove {name}? They will not be able to sign in any more.",
   "@removeStaffBody": {"placeholders": {"name": {"type": "String"}}},
   "staffRemoved": "{name} was removed.",
-  "@staffRemoved": {"placeholders": {"name": {"type": "String"}}}
+  "@staffRemoved": {"placeholders": {"name": {"type": "String"}}},
+  "accessLostTitle": "Access removed",
+  "accessLostBody": "Your access was removed or disabled by the admin. You will be signed out."
 }

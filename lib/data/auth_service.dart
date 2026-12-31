@@ -101,6 +101,23 @@ class AuthService {
     }
   }
 
+  /// Does this account still have the staff permissions? A staff or admin
+  /// whose roster entry was disabled or removed (or whose private login code
+  /// is missing, as in very old accounts) is refused by the rules. The probe is
+  /// a read of the person's own `openShifts` marker, which the rules allow only
+  /// to active staff and admins. Offline or any other error counts as "yes",
+  /// so a bad connection never signs anybody out.
+  Future<bool> hasStaffAccess(String uid) async {
+    try {
+      await _db.collection('openShifts').doc(uid).get();
+      return true;
+    } on FirebaseException catch (e) {
+      return e.code != 'permission-denied';
+    } catch (_) {
+      return true;
+    }
+  }
+
   /// Signs out. The next start signs in as a new anonymous user.
   Future<void> signOut() => _auth.signOut();
 

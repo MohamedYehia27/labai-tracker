@@ -1319,4 +1319,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String staffRemoved(String name) {
     return '$name was removed.';
   }
+
+  @override
+  String get accessLostTitle => 'Access removed';
+
+  @override
+  String get accessLostBody =>
+      'Your access was removed or disabled by the admin. You will be signed out.';
 }

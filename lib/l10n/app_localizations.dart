@@ -2241,6 +2241,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} was removed.'**
   String staffRemoved(String name);
+
+  /// No description provided for @accessLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access removed'**
+  String get accessLostTitle;
+
+  /// No description provided for @accessLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your access was removed or disabled by the admin. You will be signed out.'**
+  String get accessLostBody;
 }
 
 class _AppLocalizationsDelegate

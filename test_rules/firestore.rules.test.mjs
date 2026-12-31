@@ -918,3 +918,42 @@ test('a shift left on a break is closed too', async () => {
   await assertSucceeds(pause('staff1'));
   await assertSucceeds(removeWithOpenShift());
 });
+
+// ---------- old accounts and the removed flag ----------
+test('a staff member of an old roster entry (no removed field) reads their shifts and the work tasks', async () => {
+  const { query, where } = await import('firebase/firestore');
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    // exactly the shape of entries created before removing existed
+    await setDoc(doc(ctx.firestore(), 'staffRoster/777777'),
+      { fullName: 'Old', role: 'staff', active: true, createdAt: 1, createdBy: 'admin1' });
+    await setDoc(doc(ctx.firestore(), 'users/old1'), { fullName: 'Old', role: 'staff' });
+    await setDoc(doc(ctx.firestore(), 'users/old1/private/auth'), { code: '777777' });
+  });
+  const db = as('old1');
+  await seedClosedShift('old1', 'Old', '777777', 'o1');
+  await assertSucceeds(getDocs(query(collection(db, 'shifts'), where('uid', '==', 'old1'))));
+  await assertSucceeds(getDocs(query(collection(db, 'reservations'), where('status', 'in', ['reserved', 'active']))));
+  await assertSucceeds(getDoc(doc(db, 'openShifts/old1')));
+  await assertSucceeds(openShift('old1', 'Old', '777777', 's9'));
+});
+
+test('a removed or disabled staff member is refused all of it, and the openShifts probe shows it', async () => {
+  const { query, where } = await import('firebase/firestore');
+  await updateDoc(doc(as('admin1'), 'staffRoster/111111'), removal());
+  const db = as('staff1');
+  await assertFails(getDocs(query(collection(db, 'shifts'), where('uid', '==', 'staff1'))));
+  await assertFails(getDocs(query(collection(db, 'reservations'), where('status', 'in', ['reserved', 'active']))));
+  await assertFails(getDoc(doc(db, 'openShifts/staff1')));
+  await assertFails(getDoc(doc(as('disabled1'), 'openShifts/disabled1')));
+  // an active staff member and an admin pass the probe
+  await assertSucceeds(getDoc(doc(as('admin1'), 'openShifts/admin1')));
+});
+
+test('an account without its private login code is refused (very old accounts)', async () => {
+  const { query, where } = await import('firebase/firestore');
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'users/nocode'), { fullName: 'No', role: 'staff' });
+  });
+  await assertFails(getDocs(query(collection(as('nocode'), 'shifts'), where('uid', '==', 'nocode'))));
+  await assertFails(getDoc(doc(as('nocode'), 'openShifts/nocode')));
+});

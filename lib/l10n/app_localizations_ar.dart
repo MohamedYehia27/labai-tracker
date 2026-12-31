@@ -1326,4 +1326,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String staffRemoved(String name) {
     return 'تمت إزالة $name.';
   }
+
+  @override
+  String get accessLostTitle => 'تم إلغاء الدخول';
+
+  @override
+  String get accessLostBody =>
+      'أُزيل دخولك أو عُطّل من قبل المدير. سيتم تسجيل خروجك.';
 }

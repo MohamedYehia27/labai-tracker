@@ -356,5 +356,7 @@
   "removeStaffAction": "إزالة الموظف",
   "removeStaffTitle": "إزالة الموظف؟",
   "removeStaffBody": "هل تريد إزالة {name}؟ لن يستطيع الدخول بعد الآن",
-  "staffRemoved": "تمت إزالة {name}."
+  "staffRemoved": "تمت إزالة {name}.",
+  "accessLostTitle": "تم إلغاء الدخول",
+  "accessLostBody": "أُزيل دخولك أو عُطّل من قبل المدير. سيتم تسجيل خروجك."
 }

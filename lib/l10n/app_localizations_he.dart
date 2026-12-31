@@ -1302,4 +1302,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String staffRemoved(String name) {
     return '$name הוסר.';
   }
+
+  @override
+  String get accessLostTitle => 'הגישה בוטלה';
+
+  @override
+  String get accessLostBody =>
+      'הגישה שלך הוסרה או הושבתה על ידי המנהל. תתבצע יציאה מהחשבון.';
 }

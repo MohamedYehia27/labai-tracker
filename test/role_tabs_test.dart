@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:labai_tracker/app/services.dart';
+import 'package:labai_tracker/data/auth_service.dart';
 import 'package:labai_tracker/data/reservation_repository.dart';
 import 'package:labai_tracker/l10n/l10n.dart';
 import 'package:labai_tracker/models/app_user.dart';
@@ -16,16 +17,32 @@ class _NoBookings extends Fake implements ReservationRepository {
   Future<void> expireStale(Iterable<Reservation> list) async {}
 }
 
+class _Auth extends Fake implements AuthService {
+  _Auth(this.access);
+
+  final bool access;
+  final probed = <String>[];
+
+  @override
+  Future<bool> hasStaffAccess(String uid) async {
+    probed.add(uid);
+    return access;
+  }
+}
+
 AppUser _user(String uid, String role) =>
     AppUser(uid: uid, fullName: 'Test', studentNo: '', role: role);
 
 Future<void> _signIn(WidgetTester t, AppUser user,
-    {Locale locale = const Locale('en')}) async {
+    {Locale locale = const Locale('en'),
+    Future<void> Function()? onAccessLost}) async {
   await t.pumpWidget(MaterialApp(
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLanguage.supportedLocales,
-    home: HomeShell.forUser(user, pageBuilder: (tab) => Text('page ${tab.name}')),
+    home: HomeShell.forUser(user,
+        pageBuilder: (tab) => Text('page ${tab.name}'),
+        onAccessLost: onAccessLost),
   ));
   await t.pumpAndSettle();
 }
@@ -46,7 +63,10 @@ const _staff = [NavTab.home, NavTab.catalog, NavTab.shift, NavTab.profile];
 const _admin = [NavTab.home, NavTab.catalog, NavTab.admin, NavTab.profile];
 
 void main() {
-  setUp(() => Services.reservations = _NoBookings());
+  setUp(() {
+    Services.reservations = _NoBookings();
+    Services.auth = _Auth(true);
+  });
 
   testWidgets('each account gets the tabs of its own role, also after others',
       (t) async {
@@ -71,6 +91,33 @@ void main() {
     expect(find.text('page home'), findsOneWidget);
     expect(find.text('page shift'), findsNothing);
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('staff whose access was removed are told and signed out',
+      (t) async {
+    final auth = _Auth(false);
+    Services.auth = auth;
+    var signedOut = 0;
+    await _signIn(t, _user('w', 'staff'), onAccessLost: () async => signedOut++);
+    expect(auth.probed, ['w']);
+    expect(find.text('Access removed'), findsOneWidget);
+    expect(signedOut, 0); // only after they read it
+    await t.tap(find.text('Sign out'));
+    await t.pumpAndSettle();
+    expect(signedOut, 1);
+  });
+
+  testWidgets('a working staff member, an admin and a student see no warning',
+      (t) async {
+    final auth = _Auth(true);
+    Services.auth = auth;
+    await _signIn(t, _user('w', 'staff'));
+    await _signIn(t, _user('a', 'admin'));
+    expect(find.text('Access removed'), findsNothing);
+    // a student is never probed
+    await _signIn(t, _user('s', 'student'));
+    expect(auth.probed, ['w', 'a']);
+    expect(find.text('Access removed'), findsNothing);
   });
 
   testWidgets('Arabic labels of the role tabs', (t) async {

@@ -20,21 +20,28 @@ import 'staff/my_shift_screen.dart';
 /// QR scanner. It also keeps the reminders in step with the bookings (F6-5 to
 /// F6-7) and marks bookings that missed their pickup as expired (F6-3).
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.user, this.pageBuilder});
+  const HomeShell(
+      {super.key, required this.user, this.pageBuilder, this.onAccessLost});
 
   /// The shell of one account. Its key holds the user and the role, so no tab
   /// or page is ever carried over to another account.
   static HomeShell forUser(AppUser user,
-          {Widget Function(NavTab tab)? pageBuilder}) =>
+          {Widget Function(NavTab tab)? pageBuilder,
+          Future<void> Function()? onAccessLost}) =>
       HomeShell(
           key: ValueKey('shell-${user.uid}-${user.role}'),
           user: user,
-          pageBuilder: pageBuilder);
+          pageBuilder: pageBuilder,
+          onAccessLost: onAccessLost);
 
   final AppUser user;
 
   /// For tests: replaces the real tab pages.
   final Widget Function(NavTab tab)? pageBuilder;
+
+  /// A staff member or admin whose access was removed or disabled is told and
+  /// signed out. Defaults to [Services.signOut]; replaced in tests.
+  final Future<void> Function()? onAccessLost;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -46,10 +53,41 @@ class _HomeShellState extends State<HomeShell> {
   StreamSubscription<List<Reservation>>? _sub;
   List<Reservation> _latest = const [];
   Timer? _tick;
+  bool _checking = false;
+
+  /// Staff and admins: if the rules no longer accept this account, say so and
+  /// sign out instead of showing "permission denied" on every screen.
+  Future<void> _checkAccess() async {
+    if (!widget.user.isStaff || _checking) return;
+    _checking = true;
+    try {
+      if (await Services.auth.hasStaffAccess(widget.user.uid) || !mounted) {
+        return;
+      }
+      final l = context.l10n;
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          title: Text(l.accessLostTitle),
+          content: Text(l.accessLostBody),
+          actions: [
+            FilledButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(l.logoutAction)),
+          ],
+        ),
+      );
+      await (widget.onAccessLost ?? Services.signOut)();
+    } finally {
+      _checking = false;
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    _checkAccess();
     Services.reminders.init().catchError((_) {});
     _sub = Services.reservations.watchMine(widget.user.uid).listen((list) {
       _latest = list;
@@ -58,7 +96,10 @@ class _HomeShellState extends State<HomeShell> {
     Services.locale.addListener(_refresh);
     // Re-check every few minutes so the 21:00 deadline is noticed while the
     // app stays open.
-    _tick = Timer.periodic(const Duration(minutes: 5), (_) => _refresh());
+    _tick = Timer.periodic(const Duration(minutes: 5), (_) {
+      _refresh();
+      _checkAccess();
+    });
   }
 
   void _refresh() {
