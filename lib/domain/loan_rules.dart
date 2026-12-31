@@ -31,6 +31,16 @@ class LoanRules {
     return code.trim();
   }
 
+  /// The id in [ids] that [raw] stands for, spelled as stored, or null.
+  /// Case and the `LABAI:` prefix do not matter.
+  static String? matchUnitId(String raw, Iterable<String> ids) {
+    final code = normalizeCode(raw);
+    for (final id in ids) {
+      if (id.toUpperCase() == code) return id;
+    }
+    return null;
+  }
+
   /// FR-13: a damage report is accepted only within 24 hours of pickup.
   static bool canReportDamage(DateTime handedOverAt, DateTime now) =>
       !now.isBefore(handedOverAt) &&

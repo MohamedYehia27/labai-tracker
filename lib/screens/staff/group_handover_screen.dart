@@ -11,6 +11,7 @@ import '../../theme/app_colors.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/primary_cta_button.dart';
 import '../../widgets/reservation_widgets.dart';
+import '../../data/unit_lookup.dart';
 import '../scan_screen.dart';
 
 /// F10: the staff scanned a group QR (`LABAI-G:<id>`). All the student's
@@ -65,7 +66,14 @@ class _GroupHandoverScreenState extends State<GroupHandoverScreen> {
       ),
     ));
     if (raw == null || !mounted) return;
-    final code = LoanRules.normalizeCode(raw);
+    final code = await resolveUnitId(raw);
+    if (!mounted) return;
+    if (code == null) {
+      showMessage(
+          context, context.l10n.codeNotRecognised(LoanRules.normalizeCode(raw)),
+          error: true);
+      return;
+    }
     final usedBy = _scanned.entries
         .where((e) => e.value == code && e.key != r.id)
         .firstOrNull;

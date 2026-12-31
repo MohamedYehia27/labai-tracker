@@ -12,6 +12,7 @@ import '../../theme/app_colors.dart';
 import '../../widgets/messages.dart';
 import '../../widgets/primary_cta_button.dart';
 import '../../widgets/reservation_widgets.dart';
+import '../../data/unit_lookup.dart';
 import '../scan_screen.dart';
 
 /// F5-3 to F5-6: the staff opened a student's reservation QR. Step 1: record
@@ -63,7 +64,15 @@ class _HandoverScreenState extends State<HandoverScreen> {
       ),
     ));
     if (raw == null || !mounted) return;
-    final code = LoanRules.normalizeCode(raw);
+    final resolved = await resolveUnitId(raw);
+    if (!mounted) return;
+    if (resolved == null) {
+      showMessage(
+          context, context.l10n.codeNotRecognised(LoanRules.normalizeCode(raw)),
+          error: true);
+      return;
+    }
+    final code = resolved;
     await _run(() async {
       await Services.reservations.handOver(
         reservationId: r.id,

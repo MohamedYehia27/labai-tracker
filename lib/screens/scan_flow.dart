@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../models/enums.dart';
 import '../widgets/messages.dart';
+import '../data/unit_lookup.dart';
 import 'group_confirm_screen.dart';
 import 'model_details_screen.dart';
 import 'reservation_confirm_screen.dart';
@@ -42,10 +43,11 @@ Future<void> routeScannedCode(
       return;
     }
     final code = LoanRules.normalizeCode(raw);
+    final unitId = await resolveUnitId(raw);
     final catalog =
         Services.catalog.latest ?? await Services.catalog.watch().first;
     final unit =
-        catalog.units.where((u) => u.id.toUpperCase() == code).firstOrNull;
+        catalog.units.where((u) => u.id == unitId).firstOrNull;
     if (!context.mounted) return;
     if (unit == null) {
       showMessage(context, context.l10n.codeNotRecognised(code), error: true);
