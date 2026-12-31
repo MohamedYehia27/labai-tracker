@@ -492,5 +492,62 @@
   "errTooManyInGroup": "הסל מכיל בין מכשיר אחד ל-3 מכשירים.",
   "errDuplicateUnit": "אותו מכשיר נסרק פעמיים. סרקו כל מכשיר פעם אחת.",
   "groupReturnTitle": "החזרה קבוצתית",
-  "groupReturnHint": "קבלו כל מכשיר בנפרד: לחצו על מכשיר."
+  "groupReturnHint": "קבלו כל מכשיר בנפרד: לחצו על מכשיר.",
+  "favTooltipAdd": "הוסף למועדפים",
+  "favTooltipRemove": "הסר מהמועדפים",
+  "favoritesTitle": "מועדפים",
+  "favoritesEmpty": "אין עדיין מועדפים",
+  "favoritesEmptyHint": "לחצו על הלב במכשיר כדי לשמור אותו כאן.",
+  "favoritesCount": "{count} מתוך {max} מועדפים",
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableNow": "{free} מתוך {total} זמינים כעת",
+  "@favAvailableNow": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "favNotifySwitch": "עדכנו אותי כשיהיה זמין",
+  "favNotifyNote": "נשלח לך התראה כשיהיה זמין.",
+  "favLimitReached": "אפשר לשמור עד {max} מועדפים. הסירו אחד קודם.",
+  "@favLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableBanner": "{model} זמין כעת",
+  "@favAvailableBanner": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAvailableTitle": "זמין כעת",
+  "notifAvailableBody": "{model} זמין כעת. לחצו כדי לפתוח.",
+  "@notifAvailableBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPermTitle": "ההתראות כבויות",
+  "notifPermBody": "כדי לקבל התראה כשמכשיר מתפנה, אפשרו התראות לאפליקציה בהגדרות הטלפון. גם בלי זה יופיע סרגל במסך הבית כשתפתחו את האפליקציה.",
+  "notifOpenSettings": "פתיחת הגדרות"
 }

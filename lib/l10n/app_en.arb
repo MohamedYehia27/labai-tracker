@@ -1109,5 +1109,62 @@
   "errTooManyInGroup": "A basket holds between 1 and 3 devices.",
   "errDuplicateUnit": "The same device was scanned twice. Scan each device once.",
   "groupReturnTitle": "Group return",
-  "groupReturnHint": "Receive each device back one by one: tap a device."
+  "groupReturnHint": "Receive each device back one by one: tap a device.",
+  "favTooltipAdd": "Add to favorites",
+  "favTooltipRemove": "Remove from favorites",
+  "favoritesTitle": "Favorites",
+  "favoritesEmpty": "No favorites yet",
+  "favoritesEmptyHint": "Tap the heart on a device to keep it here.",
+  "favoritesCount": "{count} of {max} favorites",
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableNow": "{free} of {total} available now",
+  "@favAvailableNow": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "favNotifySwitch": "Notify me when available",
+  "favNotifyNote": "We'll send you a notification when it's available.",
+  "favLimitReached": "You can keep up to {max} favorites. Remove one first.",
+  "@favLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableBanner": "{model} is available now",
+  "@favAvailableBanner": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAvailableTitle": "Now available",
+  "notifAvailableBody": "{model} is available now. Tap to open it.",
+  "@notifAvailableBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPermTitle": "Notifications are off",
+  "notifPermBody": "To get a notification when a device becomes available, allow notifications for this app in the phone settings. Without it you still see a bar on the home screen when you open the app.",
+  "notifOpenSettings": "Open settings"
 }

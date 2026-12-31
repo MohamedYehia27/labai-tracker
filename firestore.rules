@@ -339,6 +339,34 @@ service cloud.firestore {
                           roleOf(getAfter(userPath(uid)).data));
         allow update, delete: if false;
       }
+
+      // F11: the student's favourite models, and whether to be told when one
+      // becomes available. Only the student themself reads and writes them;
+      // staff and admins have no favourites and never touch a student's.
+      // (The limit of 20 per student is kept by the app: rules cannot count.)
+      match /favorites/{modelId} {
+        function isStudentSelf() {
+          return isOwner(uid)
+            && exists(userPath(uid))
+            && roleOf(get(userPath(uid)).data) == 'student';
+        }
+
+        allow read: if isStudentSelf();
+        allow create: if isStudentSelf()
+          && request.resource.data.keys()
+               .hasOnly(['notifyWhenAvailable', 'createdAt', 'notifiedAt'])
+          && request.resource.data.notifyWhenAvailable is bool
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.get('notifiedAt', null) == null
+          && exists(/databases/$(database)/documents/models/$(modelId));
+        allow update: if isStudentSelf()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['notifyWhenAvailable', 'notifiedAt'])
+          && request.resource.data.notifyWhenAvailable is bool
+          && (request.resource.data.get('notifiedAt', null) == null
+              || request.resource.data.notifiedAt == request.time);
+        allow delete: if isStudentSelf();
+      }
     }
 
     // ---- staffRoster: admins only ----

@@ -10,6 +10,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../domain/cart_rules.dart';
 import '../widgets/cart_button.dart';
+import '../widgets/favorite_button.dart';
 import '../widgets/catalog_builder.dart';
 import '../widgets/category_visuals.dart';
 import '../widgets/equipment_card.dart';
@@ -156,6 +157,9 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
                         ),
                       ),
                       const Spacer(),
+                      FavoriteButton(
+                          modelId: model.id, available: free > 0, onDark: true),
+                      const SizedBox(width: 8),
                       CartButton(user: widget.user),
                     ],
                   ),
@@ -378,6 +382,11 @@ class _ModelDetailsScreenState extends State<ModelDetailsScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (free == 0 && !widget.user.isStaff)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: NotifySwitch(modelId: model.id),
+                  ),
                 Row(
                   children: [
                     const Icon(Icons.payments_outlined,

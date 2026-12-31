@@ -1484,4 +1484,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get groupReturnHint => 'استلم كل جهاز على حدة: اضغط على الجهاز.';
+
+  @override
+  String get favTooltipAdd => 'أضف إلى المفضلة';
+
+  @override
+  String get favTooltipRemove => 'أزل من المفضلة';
+
+  @override
+  String get favoritesTitle => 'المفضلة';
+
+  @override
+  String get favoritesEmpty => 'لا توجد مفضلة بعد';
+
+  @override
+  String get favoritesEmptyHint => 'اضغط على القلب في أي جهاز ليظهر هنا.';
+
+  @override
+  String favoritesCount(int count, int max) {
+    return '$count من $max مفضلة';
+  }
+
+  @override
+  String favAvailableNow(int free, int total) {
+    return '$free من $total متاحة الآن';
+  }
+
+  @override
+  String get favNotifySwitch => 'أعلمني عندما يتوفّر';
+
+  @override
+  String get favNotifyNote => 'سنرسل لك إشعارًا عندما يتوفّر.';
+
+  @override
+  String favLimitReached(int max) {
+    return 'يمكنك حفظ $max موديلًا في المفضلة كحد أقصى. أزل واحدًا أولًا.';
+  }
+
+  @override
+  String favAvailableBanner(String model) {
+    return '$model متاح الآن';
+  }
+
+  @override
+  String get notifAvailableTitle => 'متاح الآن';
+
+  @override
+  String notifAvailableBody(String model) {
+    return '$model متاح الآن. اضغط لفتحه.';
+  }
+
+  @override
+  String get notifPermTitle => 'الإشعارات متوقفة';
+
+  @override
+  String get notifPermBody =>
+      'لتصلك إشعارات عند توفّر جهاز، اسمح بالإشعارات لهذا التطبيق من إعدادات الهاتف. وبدونها سيظهر لك شريط في الشاشة الرئيسية عند فتح التطبيق.';
+
+  @override
+  String get notifOpenSettings => 'فتح الإعدادات';
 }

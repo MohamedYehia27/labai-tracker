@@ -5,6 +5,7 @@ import '../l10n/l10n.dart';
 import '../models/catalog.dart';
 import '../theme/app_colors.dart';
 import 'category_visuals.dart';
+import 'favorite_button.dart';
 import 'status_badge.dart';
 
 /// "6 of 8 free", coloured by availability.
@@ -260,7 +261,8 @@ class EquipmentRow extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 4),
+                FavoriteButton(modelId: model.id, available: free > 0),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,

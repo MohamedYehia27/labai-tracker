@@ -1092,3 +1092,63 @@ test('staff hand over every reservation of a group in one batch; a student canno
 test('a single booking without a group still works', async () => {
   await assertSucceeds(book('single1', {}));
 });
+
+// ---------- F11: favourites ----------
+const fav = (uid, model = 'latitude-5440') => `users/${uid}/favorites/${model}`;
+const favDoc = (over = {}) => ({ notifyWhenAvailable: true, createdAt: serverTimestamp(), notifiedAt: null, ...over });
+
+test('a student creates, reads, updates and deletes their own favourite', async () => {
+  const db = as('alice');
+  await assertSucceeds(setDoc(doc(db, fav('alice')), favDoc()));
+  await assertSucceeds(getDoc(doc(db, fav('alice'))));
+  await assertSucceeds(updateDoc(doc(db, fav('alice')), { notifyWhenAvailable: false, notifiedAt: serverTimestamp() }));
+  await assertSucceeds(updateDoc(doc(db, fav('alice')), { notifyWhenAvailable: true, notifiedAt: null }));
+  await assertSucceeds(deleteDoc(doc(db, fav('alice'))));
+});
+
+test("a student reads and writes nobody else's favourites", async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), fav('alice')), { notifyWhenAvailable: true, createdAt: new Date(), notifiedAt: null });
+  });
+  const bob = as('bob');
+  await assertFails(getDoc(doc(bob, fav('alice'))));
+  await assertFails(setDoc(doc(bob, fav('alice', 'cheap')), favDoc()));
+  await assertFails(updateDoc(doc(bob, fav('alice')), { notifyWhenAvailable: false }));
+  await assertFails(deleteDoc(doc(bob, fav('alice'))));
+});
+
+test("staff and admins neither read nor write a student's favourites, nor keep their own", async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), fav('alice')), { notifyWhenAvailable: true, createdAt: new Date(), notifiedAt: null });
+  });
+  for (const who of ['staff1', 'admin1']) {
+    const db = as(who);
+    await assertFails(getDoc(doc(db, fav('alice'))));
+    await assertFails(setDoc(doc(db, fav('alice', 'cheap')), favDoc()));
+    await assertFails(updateDoc(doc(db, fav('alice')), { notifyWhenAvailable: false }));
+    await assertFails(deleteDoc(doc(db, fav('alice'))));
+    await assertFails(setDoc(doc(db, fav(who)), favDoc()));
+  }
+});
+
+test('signed-out users have no access to favourites', async () => {
+  await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), fav('alice'))));
+});
+
+test('a favourite must have the right shape and an existing model', async () => {
+  const db = as('alice');
+  await assertFails(setDoc(doc(db, fav('alice')), favDoc({ extra: 1 })));
+  await assertFails(setDoc(doc(db, fav('alice')), favDoc({ notifyWhenAvailable: 'yes' })));
+  await assertFails(setDoc(doc(db, fav('alice')), favDoc({ createdAt: new Date('2020-01-01') })));
+  await assertFails(setDoc(doc(db, fav('alice')), favDoc({ notifiedAt: serverTimestamp() })));
+  await assertFails(setDoc(doc(db, fav('alice', 'no-such-model')), favDoc()));
+});
+
+test('only the alert flag and notifiedAt can change on a favourite', async () => {
+  const db = as('alice');
+  await assertSucceeds(setDoc(doc(db, fav('alice')), favDoc()));
+  await assertFails(updateDoc(doc(db, fav('alice')), { createdAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(db, fav('alice')), { notifyWhenAvailable: 'no' }));
+  await assertFails(updateDoc(doc(db, fav('alice')), { notifiedAt: new Date('2020-01-01') }));
+  await assertFails(updateDoc(doc(db, fav('alice')), { other: 1 }));
+});

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app/app_info.dart';
 import '../app/services.dart';
 import '../l10n/l10n.dart';
+import 'favorites_screen.dart';
 import '../models/app_user.dart';
 import '../models/reservation.dart';
 import '../theme/app_colors.dart';
@@ -137,6 +138,36 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 24),
+                  ],
+                  if (!user.isStaff) ...[
+                    Card(
+                      child: InkWell(
+                        key: const Key('profile-favorites'),
+                        borderRadius:
+                            BorderRadius.circular(AppTheme.cardRadius),
+                        onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                                builder: (_) => FavoritesScreen(user: user))),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.favorite_border_rounded,
+                                  color: AppColors.onTint),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(context.l10n.favoritesTitle,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w800)),
+                              ),
+                              const Icon(Icons.chevron_right_rounded,
+                                  color: AppColors.muted),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                   ],
                   Card(
                     child: InkWell(

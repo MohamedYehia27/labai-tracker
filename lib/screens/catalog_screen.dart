@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../models/app_user.dart';
 import '../widgets/cart_button.dart';
+import 'favorites_screen.dart';
 import '../models/catalog.dart';
 import '../models/localized_text.dart';
 import '../theme/app_colors.dart';
@@ -250,6 +251,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 ),
                 if (!widget.user.isStaff) ...[
                   const SizedBox(width: 12),
+                  IconButton(
+                    key: const Key('open-favorites'),
+                    tooltip: context.l10n.favoritesTitle,
+                    icon: const Icon(Icons.favorite_border_rounded),
+                    onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) => FavoritesScreen(user: widget.user))),
+                  ),
                   CartButton(user: widget.user, onDark: false),
                 ],
               ],

@@ -2499,6 +2499,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receive each device back one by one: tap a device.'**
   String get groupReturnHint;
+
+  /// No description provided for @favTooltipAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get favTooltipAdd;
+
+  /// No description provided for @favTooltipRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get favTooltipRemove;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get favoritesEmpty;
+
+  /// No description provided for @favoritesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on a device to keep it here.'**
+  String get favoritesEmptyHint;
+
+  /// No description provided for @favoritesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} favorites'**
+  String favoritesCount(int count, int max);
+
+  /// No description provided for @favAvailableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{free} of {total} available now'**
+  String favAvailableNow(int free, int total);
+
+  /// No description provided for @favNotifySwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me when available'**
+  String get favNotifySwitch;
+
+  /// No description provided for @favNotifyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send you a notification when it\'s available.'**
+  String get favNotifyNote;
+
+  /// No description provided for @favLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep up to {max} favorites. Remove one first.'**
+  String favLimitReached(int max);
+
+  /// No description provided for @favAvailableBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} is available now'**
+  String favAvailableBanner(String model);
+
+  /// No description provided for @notifAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Now available'**
+  String get notifAvailableTitle;
+
+  /// No description provided for @notifAvailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} is available now. Tap to open it.'**
+  String notifAvailableBody(String model);
+
+  /// No description provided for @notifPermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notifPermTitle;
+
+  /// No description provided for @notifPermBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To get a notification when a device becomes available, allow notifications for this app in the phone settings. Without it you still see a bar on the home screen when you open the app.'**
+  String get notifPermBody;
+
+  /// No description provided for @notifOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get notifOpenSettings;
 }
 
 class _AppLocalizationsDelegate

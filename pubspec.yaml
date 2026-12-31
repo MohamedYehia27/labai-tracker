@@ -24,6 +24,7 @@ dependencies:
   qr_flutter: ^4.1.0
   timezone: ^0.11.2
   flutter_local_notifications: 21.0.0
+  app_settings: ^9.1.0
 
 dev_dependencies:
   flutter_test:

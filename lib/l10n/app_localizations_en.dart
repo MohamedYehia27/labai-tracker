@@ -1481,4 +1481,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get groupReturnHint =>
       'Receive each device back one by one: tap a device.';
+
+  @override
+  String get favTooltipAdd => 'Add to favorites';
+
+  @override
+  String get favTooltipRemove => 'Remove from favorites';
+
+  @override
+  String get favoritesTitle => 'Favorites';
+
+  @override
+  String get favoritesEmpty => 'No favorites yet';
+
+  @override
+  String get favoritesEmptyHint => 'Tap the heart on a device to keep it here.';
+
+  @override
+  String favoritesCount(int count, int max) {
+    return '$count of $max favorites';
+  }
+
+  @override
+  String favAvailableNow(int free, int total) {
+    return '$free of $total available now';
+  }
+
+  @override
+  String get favNotifySwitch => 'Notify me when available';
+
+  @override
+  String get favNotifyNote =>
+      'We\'ll send you a notification when it\'s available.';
+
+  @override
+  String favLimitReached(int max) {
+    return 'You can keep up to $max favorites. Remove one first.';
+  }
+
+  @override
+  String favAvailableBanner(String model) {
+    return '$model is available now';
+  }
+
+  @override
+  String get notifAvailableTitle => 'Now available';
+
+  @override
+  String notifAvailableBody(String model) {
+    return '$model is available now. Tap to open it.';
+  }
+
+  @override
+  String get notifPermTitle => 'Notifications are off';
+
+  @override
+  String get notifPermBody =>
+      'To get a notification when a device becomes available, allow notifications for this app in the phone settings. Without it you still see a bar on the home screen when you open the app.';
+
+  @override
+  String get notifOpenSettings => 'Open settings';
 }

@@ -7,6 +7,7 @@ import '../models/catalog.dart';
 import '../models/reservation.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/availability_banners.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/catalog_builder.dart';
 import '../widgets/category_tile.dart';
@@ -98,6 +99,7 @@ class HomeTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                AvailabilityBanners(user: user, catalog: catalog),
                 _SectionTitle(context.l10n.categoriesTitle),
                 const SizedBox(height: 12),
                 GridView.count(

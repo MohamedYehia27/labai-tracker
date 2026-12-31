@@ -21,6 +21,11 @@ class ReminderService {
   final FlutterLocalNotificationsPlugin _plugin;
   bool _ready = false;
 
+  /// F11: called with the payload of a tapped notification (`model:<id>`).
+  void Function(String payload)? onPayload;
+
+  static const String modelPayloadPrefix = 'model:';
+
   static const int pickupHour = 8;
   static const int returnHour = 9;
 
@@ -35,12 +40,61 @@ class ReminderService {
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       ),
+      onDidReceiveNotificationResponse: (response) {
+        final payload = response.payload;
+        if (payload != null) onPayload?.call(payload);
+      },
     );
     await _plugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
     _ready = true;
+  }
+
+  /// F11: false when the student refused the notification permission.
+  Future<bool> notificationsEnabled() async {
+    if (!_supported) return true;
+    await init();
+    return await _plugin
+            .resolvePlatformSpecificImplementation<
+                AndroidFlutterLocalNotificationsPlugin>()
+            ?.areNotificationsEnabled() ??
+        true;
+  }
+
+  /// F11: the payload of the notification that started the app, if any.
+  Future<String?> launchPayload() async {
+    if (!_supported) return null;
+    await init();
+    final details = await _plugin.getNotificationAppLaunchDetails();
+    return details?.didNotificationLaunchApp == true
+        ? details?.notificationResponse?.payload
+        : null;
+  }
+
+  /// F11-4: "[model] is available now"; tapping it opens the model page.
+  Future<void> showAvailable(
+      {required String modelId,
+      required String title,
+      required String body,
+      required String channelName}) async {
+    if (!_supported) return;
+    await init();
+    await _plugin.show(
+      id: notificationId('avail-$modelId', 3),
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          'labai_availability',
+          channelName,
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+      ),
+      payload: '$modelPayloadPrefix$modelId',
+    );
   }
 
   /// Removes every scheduled reminder (sign out).

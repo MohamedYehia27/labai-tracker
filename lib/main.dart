@@ -27,6 +27,7 @@ class LabAiApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) => MaterialApp(
+        navigatorKey: Services.navigatorKey,
         title: appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(controller.code),

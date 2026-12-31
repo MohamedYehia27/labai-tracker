@@ -1460,4 +1460,63 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get groupReturnHint => 'קבלו כל מכשיר בנפרד: לחצו על מכשיר.';
+
+  @override
+  String get favTooltipAdd => 'הוסף למועדפים';
+
+  @override
+  String get favTooltipRemove => 'הסר מהמועדפים';
+
+  @override
+  String get favoritesTitle => 'מועדפים';
+
+  @override
+  String get favoritesEmpty => 'אין עדיין מועדפים';
+
+  @override
+  String get favoritesEmptyHint => 'לחצו על הלב במכשיר כדי לשמור אותו כאן.';
+
+  @override
+  String favoritesCount(int count, int max) {
+    return '$count מתוך $max מועדפים';
+  }
+
+  @override
+  String favAvailableNow(int free, int total) {
+    return '$free מתוך $total זמינים כעת';
+  }
+
+  @override
+  String get favNotifySwitch => 'עדכנו אותי כשיהיה זמין';
+
+  @override
+  String get favNotifyNote => 'נשלח לך התראה כשיהיה זמין.';
+
+  @override
+  String favLimitReached(int max) {
+    return 'אפשר לשמור עד $max מועדפים. הסירו אחד קודם.';
+  }
+
+  @override
+  String favAvailableBanner(String model) {
+    return '$model זמין כעת';
+  }
+
+  @override
+  String get notifAvailableTitle => 'זמין כעת';
+
+  @override
+  String notifAvailableBody(String model) {
+    return '$model זמין כעת. לחצו כדי לפתוח.';
+  }
+
+  @override
+  String get notifPermTitle => 'ההתראות כבויות';
+
+  @override
+  String get notifPermBody =>
+      'כדי לקבל התראה כשמכשיר מתפנה, אפשרו התראות לאפליקציה בהגדרות הטלפון. גם בלי זה יופיע סרגל במסך הבית כשתפתחו את האפליקציה.';
+
+  @override
+  String get notifOpenSettings => 'פתיחת הגדרות';
 }

@@ -492,5 +492,62 @@
   "errTooManyInGroup": "تحتوي السلة على جهاز واحد إلى 3 أجهزة.",
   "errDuplicateUnit": "تم مسح الجهاز نفسه مرتين. امسح كل جهاز مرة واحدة.",
   "groupReturnTitle": "إرجاع جماعي",
-  "groupReturnHint": "استلم كل جهاز على حدة: اضغط على الجهاز."
+  "groupReturnHint": "استلم كل جهاز على حدة: اضغط على الجهاز.",
+  "favTooltipAdd": "أضف إلى المفضلة",
+  "favTooltipRemove": "أزل من المفضلة",
+  "favoritesTitle": "المفضلة",
+  "favoritesEmpty": "لا توجد مفضلة بعد",
+  "favoritesEmptyHint": "اضغط على القلب في أي جهاز ليظهر هنا.",
+  "favoritesCount": "{count} من {max} مفضلة",
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableNow": "{free} من {total} متاحة الآن",
+  "@favAvailableNow": {
+    "placeholders": {
+      "free": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "favNotifySwitch": "أعلمني عندما يتوفّر",
+  "favNotifyNote": "سنرسل لك إشعارًا عندما يتوفّر.",
+  "favLimitReached": "يمكنك حفظ {max} موديلًا في المفضلة كحد أقصى. أزل واحدًا أولًا.",
+  "@favLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "favAvailableBanner": "{model} متاح الآن",
+  "@favAvailableBanner": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAvailableTitle": "متاح الآن",
+  "notifAvailableBody": "{model} متاح الآن. اضغط لفتحه.",
+  "@notifAvailableBody": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPermTitle": "الإشعارات متوقفة",
+  "notifPermBody": "لتصلك إشعارات عند توفّر جهاز، اسمح بالإشعارات لهذا التطبيق من إعدادات الهاتف. وبدونها سيظهر لك شريط في الشاشة الرئيسية عند فتح التطبيق.",
+  "notifOpenSettings": "فتح الإعدادات"
 }

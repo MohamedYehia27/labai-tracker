@@ -12,6 +12,8 @@ import 'catalog_screen.dart';
 import 'home_tab.dart';
 import 'my_loans_screen.dart';
 import 'profile_screen.dart';
+import '../services/reminder_service.dart';
+import 'model_details_screen.dart';
 import 'scan_flow.dart';
 import 'admin_screen.dart';
 import 'staff/my_shift_screen.dart';
@@ -87,7 +89,10 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
-    if (!widget.user.isStaff) Services.cart.attach(widget.user.uid);
+    if (!widget.user.isStaff) {
+      Services.cart.attach(widget.user.uid);
+      if (widget.pageBuilder == null) _startFavorites();
+    }
     _checkAccess();
     Services.reminders.init().catchError((_) {});
     _sub = Services.reservations.watchMine(widget.user.uid).listen((list) {
@@ -101,6 +106,27 @@ class _HomeShellState extends State<HomeShell> {
       _refresh();
       _checkAccess();
     });
+  }
+
+  /// F11: favourites, the availability watcher and the tap on its
+  /// notification (opens the model page).
+  void _startFavorites() {
+    Services.favorites.attach(widget.user.uid);
+    Services.reminders.onPayload = _openPayload;
+    Services.availability.start();
+    Services.reminders
+        .launchPayload()
+        .then((p) {
+          if (p != null) _openPayload(p);
+        })
+        .catchError((_) {});
+  }
+
+  void _openPayload(String payload) {
+    if (!payload.startsWith(ReminderService.modelPayloadPrefix)) return;
+    final id = payload.substring(ReminderService.modelPayloadPrefix.length);
+    Services.navigatorKey.currentState?.push(MaterialPageRoute(
+        builder: (_) => ModelDetailsScreen(user: widget.user, modelId: id)));
   }
 
   void _refresh() {
